@@ -1,0 +1,57 @@
+@startuml
+title Sequence Diagram - Thêm sản phẩm vào giỏ hàng
+
+skinparam shadowing false
+autonumber
+
+actor "Người dùng" as User
+boundary "CartController" as Controller
+control "CartService" as Service
+entity "IProductRepository" as Repository
+database "DBConnection" as DBConnection
+
+User -> Controller : POST /cart/items\n(productId, quantity)
+activate Controller
+Controller -> Service : addProductToCart(productId, quantity)
+activate Service
+
+Service -> Service : validate quantity > 0
+alt Số lượng không hợp lệ
+  Service --> Controller : Lỗi số lượng
+  Controller --> User : Số lượng không hợp lệ
+else Số lượng hợp lệ
+  Service -> Repository : findById(productId)
+  activate Repository
+  Repository -> DBConnection : getProducts()
+  activate DBConnection
+  DBConnection --> Repository : List<Product>
+  deactivate DBConnection
+  Repository --> Service : Product / null
+  deactivate Repository
+
+  alt Không tìm thấy sản phẩm
+    Service --> Controller : Không tìm thấy
+    Controller --> User : Không tìm thấy sản phẩm
+  else Sản phẩm tồn tại
+    Service -> Service : check product.stock >= quantity
+    alt Không đủ tồn kho
+      Service --> Controller : Không đủ hàng
+      Controller --> User : Không đủ tồn kho
+    else Đủ tồn kho
+      Service -> Repository : updateStock(productId, stock - quantity)
+      activate Repository
+      Repository -> DBConnection : update(product)
+      activate DBConnection
+      DBConnection --> Repository : Đã cập nhật
+      deactivate DBConnection
+      Repository --> Service : Thành công
+      deactivate Repository
+      Service --> Controller : CartItemDto
+      Controller --> User : Thêm thành công
+    end
+  end
+end
+
+deactivate Service
+deactivate Controller
+@enduml
