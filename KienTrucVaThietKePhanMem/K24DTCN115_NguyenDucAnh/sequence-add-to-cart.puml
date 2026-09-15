@@ -10,7 +10,7 @@ control "ProductService" as Service
 entity "ProductRepository" as Repository
 database "DBConnection" as DBConnection
 
-User -> Controller : POST /product/cart\n(productId, quantity)
+User -> Controller : addToCart(productId, quantity)
 activate Controller
 Controller -> Service : reserveStock(productId, quantity)
 activate Service
@@ -22,7 +22,7 @@ alt Số lượng không hợp lệ
 else Số lượng hợp lệ
   Service -> Repository : findById(productId)
   activate Repository
-  Repository -> DBConnection : getProducts()
+  Repository -> DBConnection : products()
   activate DBConnection
   DBConnection --> Repository : List<Product>
   deactivate DBConnection
@@ -38,12 +38,14 @@ else Số lượng hợp lệ
       Service --> Controller : Không đủ hàng
       Controller --> User : Không đủ tồn kho
     else Đủ tồn kho
-      Service -> Repository : updateStock(productId, stock - quantity)
+      Service -> Service : product.decreaseStock(quantity)
+      Service -> Repository : update(product)
       activate Repository
-      Repository -> DBConnection : update(product)
+      Repository -> DBConnection : products()
       activate DBConnection
-      DBConnection --> Repository : Đã cập nhật
+      DBConnection --> Repository : List<Product>
       deactivate DBConnection
+      Repository -> Repository : set(index, product)
       Repository --> Service : Thành công
       deactivate Repository
       Service --> Controller : Product đã cập nhật

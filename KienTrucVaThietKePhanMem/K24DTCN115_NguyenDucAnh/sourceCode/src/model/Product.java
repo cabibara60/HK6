@@ -3,9 +3,7 @@ package model;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-/**
- * Entity ánh xạ khái niệm tới bảng Product.
- */
+/** Entity biểu diễn sản phẩm trong hệ thống. */
 public final class Product {
 
     private Long id;

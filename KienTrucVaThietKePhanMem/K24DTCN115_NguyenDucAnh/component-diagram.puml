@@ -9,50 +9,54 @@ left to right direction
 actor "Khách hàng / Nhân viên" as User
 
 package "Presentation" {
-  [UI] as Web
+  [Main / Console UI] as UI
   [ProductController] as ProductController
-  [CartController] as CartController
-  Web --> ProductController
-  Web --> CartController
+  UI --> ProductController
 }
 
 package "Business" {
-  interface "IProductService" as IProductService
-  [ProductService] as ProductService
-  [Inventory Validation] as InventoryValidation
+  interface "ProductService" as ProductService
+  [ProductServiceImpl] as ProductServiceImpl
 
-  ProductService ..|> IProductService
-  ProductService --> InventoryValidation
+  ProductServiceImpl ..|> ProductService
 }
 
 package "Data" {
-  interface "IProductRepository" as IProductRepository
-  [ProductRepository] as ProductRepository
+  interface "ProductRepository" as ProductRepository
+  [ProductRepositoryImpl] as ProductRepositoryImpl
   [DBConnection] as DBConnection
 
-  ProductRepository ..|> IProductRepository
-  ProductRepository --> DBConnection
+  ProductRepositoryImpl ..|> ProductRepository
+  ProductRepositoryImpl --> DBConnection
 }
 
-database "List<Product>\nDữ liệu từ DB" as ProductData
-component "DI Container" as DI
+package "Model" {
+  [Product] as Product
+}
 
-User --> Web : HTTP request
-ProductController --> IProductService
-CartController --> IProductService
-ProductService --> IProductRepository
+database "List<Product>\nDữ liệu Database" as ProductData
+component "DI Container\nServiceCollection / ServiceProvider" as DI
+
+User --> UI : nhập lựa chọn
+ProductController --> ProductService
+ProductServiceImpl --> ProductRepository
 DBConnection --> ProductData : đọc / cập nhật
+ProductServiceImpl --> Product
+ProductRepositoryImpl --> Product
+DBConnection --> Product
 
-DI ..> Web : tạo object graph
+DI ..> UI : tạo object graph
 
 note bottom of DI
-  Đăng ký Scoped:
-  - ProductService
-  - ProductRepository
+  Transient:
+  - ProductController
+  - ProductService -> ProductServiceImpl
+  Scoped:
+  - ProductRepository -> ProductRepositoryImpl
   - DBConnection
 end note
 
-note bottom of IProductService
+note bottom of ProductService
   Presentation phụ thuộc abstraction của Business Logic.
   Business Logic phụ thuộc abstraction của Data Access.
 end note
