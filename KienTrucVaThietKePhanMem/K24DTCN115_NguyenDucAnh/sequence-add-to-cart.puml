@@ -5,14 +5,14 @@ skinparam shadowing false
 autonumber
 
 actor "Người dùng" as User
-boundary "CartController" as Controller
-control "CartService" as Service
-entity "IProductRepository" as Repository
+boundary "ProductController" as Controller
+control "ProductService" as Service
+entity "ProductRepository" as Repository
 database "DBConnection" as DBConnection
 
-User -> Controller : POST /cart/items\n(productId, quantity)
+User -> Controller : POST /product/cart\n(productId, quantity)
 activate Controller
-Controller -> Service : addProductToCart(productId, quantity)
+Controller -> Service : reserveStock(productId, quantity)
 activate Service
 
 Service -> Service : validate quantity > 0
@@ -46,7 +46,7 @@ else Số lượng hợp lệ
       deactivate DBConnection
       Repository --> Service : Thành công
       deactivate Repository
-      Service --> Controller : CartItemDto
+      Service --> Controller : Product đã cập nhật
       Controller --> User : Thêm thành công
     end
   end

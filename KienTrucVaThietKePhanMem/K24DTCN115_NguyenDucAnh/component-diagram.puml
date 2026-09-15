@@ -18,28 +18,20 @@ package "Presentation" {
 
 package "Business" {
   interface "IProductService" as IProductService
-  interface "ICartService" as ICartService
   [ProductService] as ProductService
-  [CartService] as CartService
   [Inventory Validation] as InventoryValidation
 
   ProductService ..|> IProductService
-  CartService ..|> ICartService
   ProductService --> InventoryValidation
-  CartService --> InventoryValidation
 }
 
 package "Data" {
   interface "IProductRepository" as IProductRepository
-  interface "ICartRepository" as ICartRepository
   [ProductRepository] as ProductRepository
-  [CartRepository] as CartRepository
   [DBConnection] as DBConnection
 
   ProductRepository ..|> IProductRepository
-  CartRepository ..|> ICartRepository
   ProductRepository --> DBConnection
-  CartRepository --> DBConnection
 }
 
 database "List<Product>\nDữ liệu từ DB" as ProductData
@@ -47,22 +39,20 @@ component "DI Container" as DI
 
 User --> Web : HTTP request
 ProductController --> IProductService
-CartController --> ICartService
+CartController --> IProductService
 ProductService --> IProductRepository
-CartService --> IProductRepository
-CartService --> ICartRepository
 DBConnection --> ProductData : đọc / cập nhật
 
 DI ..> Web : tạo object graph
 
 note bottom of DI
   Đăng ký Scoped:
-  - ProductService, CartService
-  - ProductRepository, CartRepository
+  - ProductService
+  - ProductRepository
   - DBConnection
 end note
 
-note bottom of ICartService
+note bottom of IProductService
   Presentation phụ thuộc abstraction của Business Logic.
   Business Logic phụ thuộc abstraction của Data Access.
 end note

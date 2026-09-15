@@ -4,12 +4,13 @@ import model.Product;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
-public final class InMemoryProductRepository implements ProductRepository {
+public final class ProductRepositoryImpl implements ProductRepository {
     private final DBConnection connection;
 
-    public InMemoryProductRepository(DBConnection connection) {
+    public ProductRepositoryImpl(DBConnection connection) {
         this.connection = connection;
     }
 
@@ -24,7 +25,7 @@ public final class InMemoryProductRepository implements ProductRepository {
     @Override
     public Optional<Product> findById(long id) {
         return connection.products().stream()
-                .filter(product -> product.getId() == id)
+                .filter(product -> Objects.equals(product.getId(), id))
                 .findFirst();
     }
 
@@ -36,7 +37,7 @@ public final class InMemoryProductRepository implements ProductRepository {
     @Override
     public void update(Product product) {
         for (int index = 0; index < connection.products().size(); index++) {
-            if (connection.products().get(index).getId() == product.getId()) {
+            if (Objects.equals(connection.products().get(index).getId(), product.getId())) {
                 connection.products().set(index, product);
                 return;
             }
