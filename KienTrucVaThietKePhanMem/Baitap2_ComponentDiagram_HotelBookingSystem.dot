@@ -1,0 +1,47 @@
+digraph ComponentDiagram {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.45", ranksep="0.8", fontname="Times New Roman", label="UML Component Diagram - Hotel Booking System", labelloc=t, fontsize=20];
+  node [shape=component, style="rounded,filled", fillcolor="#EAF2F8", color="#1F4E78", fontname="Times New Roman", fontsize=12, margin="0.16,0.10"];
+  edge [color="#34495E", fontname="Times New Roman", fontsize=9, arrowsize=0.8];
+
+  customer [shape=plaintext, label="Actor: Customer"];
+  admin [shape=plaintext, label="Actor: Administrator"];
+  customerApp [label="<<component>>\nCustomer Web/Mobile App"];
+  adminApp [label="<<component>>\nAdmin Application"];
+  gateway [label="<<component>>\nAPI Gateway", fillcolor="#D6EAF8"];
+
+  userSvc [label="<<component>>\nUser Service"];
+  hotelSvc [label="<<component>>\nHotel Service"];
+  roomSvc [label="<<component>>\nRoom Service"];
+  bookingSvc [label="<<component>>\nBooking Service", fillcolor="#D5F5E3"];
+  paymentSvc [label="<<component>>\nPayment Service", fillcolor="#FCF3CF"];
+  notificationSvc [label="<<component>>\nNotification Service", fillcolor="#F5EEF8"];
+
+  db [shape=cylinder, label="Shared Database\nUsers, Hotels, Rooms, Prices,\nBookings, Payments", fillcolor="#FDEBD0"];
+  paymentGateway [shape=box3d, label="External\nPayment Gateway", fillcolor="#FADBD8"];
+  emailSms [shape=box3d, label="External\nEmail/SMS Service", fillcolor="#E8DAEF"];
+
+  customer -> customerApp [label="uses"];
+  admin -> adminApp [label="uses"];
+  customerApp -> gateway [label="HTTPS / REST API"];
+  adminApp -> gateway [label="HTTPS / REST API"];
+
+  gateway -> userSvc [label="IUserAPI"];
+  gateway -> hotelSvc [label="IHotelAPI"];
+  gateway -> roomSvc [label="IRoomAPI"];
+  gateway -> bookingSvc [label="IBookingAPI"];
+  gateway -> paymentSvc [label="IPaymentAPI"];
+
+  bookingSvc -> roomSvc [label="checkAvailability()"];
+  bookingSvc -> paymentSvc [label="createPayment()"];
+  paymentSvc -> paymentGateway [label="payment request"];
+  paymentGateway -> paymentSvc [label="payment result", style=dashed];
+  paymentSvc -> bookingSvc [label="payment status", style=dashed];
+  bookingSvc -> notificationSvc [label="booking event"];
+  notificationSvc -> emailSms [label="send message"];
+
+  userSvc -> db [label="users"];
+  hotelSvc -> db [label="hotels"];
+  roomSvc -> db [label="rooms / prices"];
+  bookingSvc -> db [label="bookings"];
+  paymentSvc -> db [label="payments"];
+}
