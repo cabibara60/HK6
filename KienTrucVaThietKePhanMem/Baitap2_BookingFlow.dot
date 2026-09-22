@@ -1,0 +1,29 @@
+digraph BookingFlow {
+  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.38", ranksep="0.55", fontname="Times New Roman", label="Luồng đặt phòng", labelloc=t, fontsize=25];
+  node [shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#1F4E78", penwidth=1.6, fontname="Times New Roman", fontsize=17, margin="0.25,0.16"];
+  edge [color="#34495E", penwidth=1.4, fontname="Times New Roman", fontsize=12, arrowsize=0.9];
+  customer [shape=plaintext, label="Customer", fontsize=18];
+  customerApp [label="Customer Web/Mobile App"];
+  gateway [label="API Gateway", fillcolor="#D6EAF8"];
+  booking [label="Booking Service", fillcolor="#D5F5E3"];
+  room [label="Room Service"];
+  payment [label="Payment Service", fillcolor="#FCF3CF"];
+  paymentGateway [label="Payment Gateway", fillcolor="#FADBD8"];
+  notification [label="Notification Service", fillcolor="#F5EEF8"];
+  email [label="Email/SMS Service", fillcolor="#E8DAEF"];
+  confirmed [shape=box, label="Booking confirmed", fillcolor="#D5F5E3"];
+
+  customer -> customerApp [label="1. select room"];
+  customerApp -> gateway [label="2. booking request"];
+  gateway -> booking [label="3. IBookingAPI"];
+  booking -> room [label="4. check availability"];
+  room -> booking [label="5. available + price", style=dashed];
+  booking -> payment [label="6. create payment"];
+  payment -> paymentGateway [label="7. payment request"];
+  paymentGateway -> payment [label="8. payment result", style=dashed];
+  payment -> booking [label="9. payment status", style=dashed];
+  booking -> confirmed [label="10. update status"];
+  confirmed -> notification [label="11. booking event"];
+  notification -> email [label="12. send confirmation"];
+  email -> customer [label="13. confirmation", style=dashed];
+}
