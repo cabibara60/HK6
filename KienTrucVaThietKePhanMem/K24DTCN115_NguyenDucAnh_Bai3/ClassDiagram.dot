@@ -1,0 +1,38 @@
+digraph ClassDiagram {
+ graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.45", ranksep="0.65", fontname="Times New Roman", label="Class Diagram - Design Patterns for Hotel Booking System", labelloc=t, fontsize=24];
+ node [shape=record, style="filled", fillcolor="#EAF2F8", color="#1F4E78", fontname="Times New Roman", fontsize=12, margin="0.12,0.08"];
+ edge [color="#34495E", fontname="Times New Roman", fontsize=10, arrowsize=0.8];
+
+ config [label="{HotelSystemConfig|− INSTANCE: HotelSystemConfig\l− systemName: String\l− vatRate: double\l− serviceFeeRate: double\l|getInstance(): HotelSystemConfig\l}", fillcolor="#D5F5E3"];
+ payment [label="{«interface» Payment|pay(amount): String\l}"];
+ cash [label="{CashPayment|pay(amount): String\l}"];
+ card [label="{CreditCardPayment|pay(amount): String\l}"];
+ wallet [label="{EWalletPayment|pay(amount): String\l}"];
+ creator [label="{«abstract» PaymentCreator|createPayment(): Payment\lprocess(amount): String\l}", fillcolor="#FCF3CF"];
+ cashCreator [label="{CashPaymentCreator|createPayment(): Payment\l}"];
+ cardCreator [label="{CreditCardPaymentCreator|createPayment(): Payment\l}"];
+ walletCreator [label="{EWalletPaymentCreator|createPayment(): Payment\l}"];
+ factory [label="{PaymentFactory|creatorFor(method): PaymentCreator\l}", fillcolor="#FCF3CF"];
+ booking [label="{Booking|customer: String\lroom: String\lcheckIn/checkOut: LocalDate\lextraServices: List\lpaymentMethod: String\l|summary(): String\l}"];
+ builder [label="{BookingBuilder|setCustomer()\lsetRoom()\lsetCheckIn() / setCheckOut()\laddService()\lsetDiscountCode()\lsetPayment()\lbuild(): Booking\l}", fillcolor="#D6EAF8"];
+ package [label="{RoomPackage|name: String\lroomType: String\lservices: List\l|clone(): RoomPackage\laddService()\l}", fillcolor="#F5EEF8"];
+ registry [label="{RoomPackageRegistry|prototypes: Map\l|create(name): RoomPackage\lprototype(name): RoomPackage\l}"];
+ main [label="{Main|main(args): void\l}"];
+
+ cash -> payment [arrowhead=empty, label="implements"];
+ card -> payment [arrowhead=empty, label="implements"];
+ wallet -> payment [arrowhead=empty, label="implements"];
+ cashCreator -> creator [arrowhead=empty, label="extends"];
+ cardCreator -> creator [arrowhead=empty, label="extends"];
+ walletCreator -> creator [arrowhead=empty, label="extends"];
+ cashCreator -> cash [style=dashed, label="creates"];
+ cardCreator -> card [style=dashed, label="creates"];
+ walletCreator -> wallet [style=dashed, label="creates"];
+ factory -> creator [style=dashed, label="selects creator"];
+ builder -> booking [style=dashed, label="builds"];
+ registry -> package [style=dashed, label="clones"];
+ main -> config [style=dashed, label="uses Singleton"];
+ main -> factory [style=dashed, label="uses Factory"];
+ main -> builder [style=dashed, label="uses Builder"];
+ main -> registry [style=dashed, label="uses Prototype"];
+}
