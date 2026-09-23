@@ -1,4 +1,4 @@
-package hotel;
+package hotel.config;
 
 import java.time.LocalTime;
 

@@ -1,4 +1,12 @@
-package hotel;
+package hotel.app;
+
+import hotel.booking.Booking;
+import hotel.booking.BookingBuilder;
+import hotel.config.HotelSystemConfig;
+import hotel.payment.PaymentCreator;
+import hotel.payment.PaymentFactory;
+import hotel.roompackage.RoomPackage;
+import hotel.roompackage.RoomPackageRegistry;
 
 import java.time.LocalDate;
 

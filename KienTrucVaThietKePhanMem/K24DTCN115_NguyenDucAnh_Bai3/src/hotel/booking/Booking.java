@@ -1,4 +1,4 @@
-package hotel;
+package hotel.booking;
 
 import java.time.LocalDate;
 import java.util.List;

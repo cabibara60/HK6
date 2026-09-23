@@ -1,4 +1,4 @@
-package hotel;
+package hotel.roompackage;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package hotel;
+package hotel.payment;
 
 public abstract class PaymentCreator {
     protected abstract Payment createPayment();
