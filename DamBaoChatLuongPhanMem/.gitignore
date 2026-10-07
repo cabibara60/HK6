@@ -1,0 +1,16 @@
+# Kết quả và thư mục tự sinh giữ ở máy, không đưa vào Git.
+/KetQua_BaiTapNhom_AI_Testing/
+/_work/
+/output/
+/outputs/
+/artifacts/
+/test-results/
+/playwright-report/
+/coverage/
+**/node_modules/
+**/__pycache__/
+*.pyc
+*.pyo
+*.tmp
+
+# Chỉ giữ tài liệu gốc và hướng dẫn bàn giao trong repository.
