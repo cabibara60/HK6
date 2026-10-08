@@ -1,5 +1,45 @@
-# Kết quả và thư mục tự sinh giữ ở máy, không đưa vào Git.
-/KetQua_BaiTapNhom_AI_Testing/
+# Theo dõi tài liệu nộp bài; bỏ qua source, công cụ và tệp trung gian.
+/KetQua_BaiTapNhom_AI_Testing/*
+!/KetQua_BaiTapNhom_AI_Testing/README_NHANH.md
+!/KetQua_BaiTapNhom_AI_Testing/01_BaoCao/
+/KetQua_BaiTapNhom_AI_Testing/01_BaoCao/*
+!/KetQua_BaiTapNhom_AI_Testing/01_BaoCao/*.docx
+!/KetQua_BaiTapNhom_AI_Testing/02_TestCase/
+/KetQua_BaiTapNhom_AI_Testing/02_TestCase/*
+!/KetQua_BaiTapNhom_AI_Testing/02_TestCase/*.xlsx
+!/KetQua_BaiTapNhom_AI_Testing/03_Review/
+/KetQua_BaiTapNhom_AI_Testing/03_Review/*
+!/KetQua_BaiTapNhom_AI_Testing/03_Review/*.xlsx
+!/KetQua_BaiTapNhom_AI_Testing/04_DuLieu_AI/
+/KetQua_BaiTapNhom_AI_Testing/04_DuLieu_AI/*
+!/KetQua_BaiTapNhom_AI_Testing/04_DuLieu_AI/*.json
+!/KetQua_BaiTapNhom_AI_Testing/06_CaNhan/
+/KetQua_BaiTapNhom_AI_Testing/06_CaNhan/*
+!/KetQua_BaiTapNhom_AI_Testing/06_CaNhan/*.docx
+!/KetQua_BaiTapNhom_AI_Testing/06_CaNhan/*.xlsx
+!/KetQua_BaiTapNhom_AI_Testing/08_TrinhBay/
+/KetQua_BaiTapNhom_AI_Testing/08_TrinhBay/*
+!/KetQua_BaiTapNhom_AI_Testing/08_TrinhBay/*.pptx
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/
+/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/*
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/UI/
+/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/UI/*
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/UI/TC-*.png
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/ai_experiment_results.json
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/ai_experiment_summary.json
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/api_results.json
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/api_requests.jsonl
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/ai_requests.jsonl
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/ui_requests.json
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/ui_results.json
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/unit_handler_manifest.json
+!/KetQua_BaiTapNhom_AI_Testing/05_MinhChung/unit_results.json
+!/KetQua_BaiTapNhom_AI_Testing/09_Nop_Bai/
+/KetQua_BaiTapNhom_AI_Testing/09_Nop_Bai/*
+!/KetQua_BaiTapNhom_AI_Testing/09_Nop_Bai/AI_Testing_JuiceShop_Nhom5_2026-10-08.zip
+*.inspect.ndjson
+~$*
+*.bak
 /_work/
 /output/
 /outputs/
@@ -13,4 +53,4 @@
 *.pyo
 *.tmp
 
-# Chỉ giữ tài liệu gốc và hướng dẫn bàn giao trong repository.
+# Source, công cụ sinh tài liệu, bản sao log thô và runtime giữ ở máy.

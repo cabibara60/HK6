@@ -1,0 +1,137 @@
+[
+  {
+    "id": "UT-AUTH-001",
+    "title": "whoami anonymous",
+    "source": "routes/currentUser.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.676Z"
+  },
+  {
+    "id": "UT-AUTH-002",
+    "title": "whoami standard",
+    "source": "routes/currentUser.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.679Z"
+  },
+  {
+    "id": "UT-AUTH-003",
+    "title": "whoami fields",
+    "source": "routes/currentUser.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.680Z"
+  },
+  {
+    "id": "UT-PROD-001",
+    "title": "createProductReviews persist",
+    "source": "routes/createProductReviews.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.681Z"
+  },
+  {
+    "id": "UT-PROD-002",
+    "title": "createProductReviews forged",
+    "source": "routes/createProductReviews.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.682Z"
+  },
+  {
+    "id": "UT-PROD-003",
+    "title": "createProductReviews storage_error",
+    "source": "routes/createProductReviews.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.684Z"
+  },
+  {
+    "id": "UT-CART-001",
+    "title": "quantityCheck quantity=2",
+    "source": "routes/basketItems.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.685Z"
+  },
+  {
+    "id": "UT-CART-002",
+    "title": "quantityCheck quantity=21",
+    "source": "routes/basketItems.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.686Z"
+  },
+  {
+    "id": "UT-CART-003",
+    "title": "quantityCheck quantity=6",
+    "source": "routes/basketItems.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.687Z"
+  },
+  {
+    "id": "UT-PAY-001",
+    "title": "address own",
+    "source": "routes/address.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.688Z"
+  },
+  {
+    "id": "UT-PAY-002",
+    "title": "address foreign",
+    "source": "routes/address.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.689Z"
+  },
+  {
+    "id": "UT-PAY-003",
+    "title": "address delete",
+    "source": "routes/address.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.690Z"
+  },
+  {
+    "id": "UT-FDB-001",
+    "title": "verifyCaptcha correct",
+    "source": "routes/captcha.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.691Z"
+  },
+  {
+    "id": "UT-FDB-002",
+    "title": "verifyCaptcha wrong",
+    "source": "routes/captcha.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.692Z"
+  },
+  {
+    "id": "UT-FDB-003",
+    "title": "verifyCaptcha missing",
+    "source": "routes/captcha.js",
+    "status": "Pass",
+    "actual": "Assert nhánh handler đạt",
+    "execution": "Handler gốc đã biên dịch; dependency được mock; không phải coverage toàn dự án",
+    "executed_utc": "2026-10-08T02:02:04.693Z"
+  }
+]

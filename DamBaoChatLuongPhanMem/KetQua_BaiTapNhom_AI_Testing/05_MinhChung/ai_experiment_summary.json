@@ -1,0 +1,39 @@
+{
+  "run_id": "20261008T015818-92099c",
+  "source_tag": "v20.2.0",
+  "design": "Cùng 60 bản ghi, 12 tình huống mỗi phân hệ, cùng oracle; nội dung khác ở tên và diễn đạt có nghĩa.",
+  "summary": {
+    "AI": {
+      "records": 60,
+      "scenario_categories": 60,
+      "outcomes": {
+        "Accepted": 47,
+        "Rejected": 11,
+        "Server Error": 2,
+        "Blocked": 0
+      },
+      "oracle_match": 41,
+      "invalid_accepted": 17,
+      "server_request_time_ms": 2213.13
+    },
+    "RULE": {
+      "records": 60,
+      "scenario_categories": 60,
+      "outcomes": {
+        "Accepted": 46,
+        "Rejected": 12,
+        "Server Error": 2,
+        "Blocked": 0
+      },
+      "oracle_match": 42,
+      "invalid_accepted": 16,
+      "server_request_time_ms": 2184.64
+    }
+  },
+  "limitations": [
+    "Cả hai tập tạo trong cùng phiên Codex; không có nhóm đối chứng người thật.",
+    "Không đo thời gian sinh dữ liệu hay chất lượng model độc lập.",
+    "HTTP Accepted không đồng nghĩa dữ liệu đúng theo SRS.",
+    "Thứ tự AI trước RULE có thể ảnh hưởng thời gian request; không dùng độ trễ để kết luận tốc độ AI."
+  ]
+}
