@@ -1,0 +1,794 @@
+[
+  {
+    "id": "DATA-AI-AUTH-01",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "valid",
+    "payload": {
+      "email": "nguyen.minh.an@example.test",
+      "password": "Sqa@2026!abc"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-02",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "boundary_min",
+    "payload": {
+      "password": "Nguyễ"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-03",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "boundary_max",
+    "payload": {
+      "password": "Nguyễn Minh An đại diện bộ phận mua nước"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-04",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "below_min",
+    "payload": {
+      "password": "Nguy"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-05",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "above_max",
+    "payload": {
+      "password": "Nguyễn Minh An đại diện bộ phận mua nước "
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu above_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-06",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "empty",
+    "payload": {
+      "email": ""
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu empty cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-07",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "missing",
+    "payload": {
+      "password": "Sqa@2026!abc"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu missing cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-08",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "wrong_type",
+    "payload": {
+      "email": 123
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu wrong_type cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-09",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "unicode",
+    "payload": {
+      "email": "nguyễn.minh.an@example.test"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu unicode cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-10",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "long",
+    "payload": {
+      "password": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua "
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu long cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-11",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "ownership",
+    "payload": {
+      "token": "invalid-sqa-token"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu ownership cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-AUTH-12",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "category": "state",
+    "payload": {
+      "email": "nguyen.minh.an@example.test",
+      "password": "Wrong123"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-AUTH-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "AUTH — Kiểm tra dữ liệu state cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-01",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "valid",
+    "payload": {
+      "q": "Apple"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-02",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "boundary_min",
+    "payload": {
+      "q": ""
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-03",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "boundary_max",
+    "payload": {
+      "q": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện "
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-04",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "below_min",
+    "payload": {
+      "q": " "
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-05",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "above_max",
+    "payload": {
+      "q": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện b"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu above_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-06",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "empty",
+    "payload": {
+      "message": ""
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu empty cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-07",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "missing",
+    "payload": {
+      "author": "nguyen.minh.an@example.test"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu missing cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-08",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "wrong_type",
+    "payload": {
+      "q": 123
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu wrong_type cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-09",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "unicode",
+    "payload": {
+      "message": "Nước ép táo ngon, đóng gói cẩn thận và giao đúng hẹn."
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu unicode cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-10",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "long",
+    "payload": {
+      "message": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận "
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu long cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-11",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "ownership",
+    "payload": {
+      "author": "tran.thu.ha@example.test"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu ownership cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PROD-12",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "category": "state",
+    "payload": {
+      "productId": 999999
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PROD-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PROD — Kiểm tra dữ liệu state cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-01",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "valid",
+    "payload": {
+      "quantity": 1
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-02",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "boundary_min",
+    "payload": {
+      "quantity": 1
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-03",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "boundary_max",
+    "payload": {
+      "quantity": 100
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-04",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "below_min",
+    "payload": {
+      "quantity": 0
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-05",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "above_max",
+    "payload": {
+      "quantity": 999999
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu above_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-06",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "empty",
+    "payload": {
+      "quantity": ""
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu empty cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-07",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "missing",
+    "payload": {
+      "ProductId": 1
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu missing cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-08",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "wrong_type",
+    "payload": {
+      "quantity": "abc"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu wrong_type cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-09",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "unicode",
+    "payload": {
+      "quantity": "một"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu unicode cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-10",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "long",
+    "payload": {
+      "quantity": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu long cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-11",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "ownership",
+    "payload": {
+      "BasketId": "{other_bid}"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu ownership cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-CART-12",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "category": "state",
+    "payload": {
+      "quantity": 1.5
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-CART-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "CART — Kiểm tra dữ liệu state cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-01",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "valid",
+    "payload": {
+      "fullName": "Nguyễn Minh An",
+      "mobileNum": 1234567890,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-02",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "boundary_min",
+    "payload": {
+      "fullName": "N",
+      "zipCode": "1"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-03",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "boundary_max",
+    "payload": {
+      "fullName": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ p",
+      "zipCode": "88888888"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-04",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "below_min",
+    "payload": {
+      "mobileNum": 999999
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-05",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "above_max",
+    "payload": {
+      "fullName": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ ph"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu above_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-06",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "empty",
+    "payload": {
+      "fullName": ""
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu empty cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-07",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "missing",
+    "payload": {
+      "zipCode": "700000"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu missing cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-08",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "wrong_type",
+    "payload": {
+      "mobileNum": "abc"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu wrong_type cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-09",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "unicode",
+    "payload": {
+      "fullName": "Đặng Ánh Dương"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu unicode cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-10",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "long",
+    "payload": {
+      "streetAddress": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ ph"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu long cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-11",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "ownership",
+    "payload": {
+      "addressId": "{other_address_id}"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu ownership cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-PAY-12",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "category": "state",
+    "payload": {
+      "expMonth": 13,
+      "expYear": 2079
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-PAY-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "PAY — Kiểm tra dữ liệu state cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-01",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "valid",
+    "payload": {
+      "comment": "Tôi muốn biết thời gian giao nước ép táo đến Quận 1.",
+      "rating": 3
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-02",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "boundary_min",
+    "payload": {
+      "rating": 1
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-03",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "boundary_max",
+    "payload": {
+      "rating": 5
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-04",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "below_min",
+    "payload": {
+      "rating": 0
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-05",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "above_max",
+    "payload": {
+      "rating": 6
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu above_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-06",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "empty",
+    "payload": {
+      "comment": ""
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu empty cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-07",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "missing",
+    "payload": {
+      "rating": 3
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu missing cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-08",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "wrong_type",
+    "payload": {
+      "rating": "abc"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu wrong_type cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-09",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "unicode",
+    "payload": {
+      "comment": "Tôi muốn đổi địa chỉ giao nước ép táo sang Quận 3."
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu unicode cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-10",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "long",
+    "payload": {
+      "comment": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận "
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu long cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-11",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "ownership",
+    "payload": {
+      "UserId": "{other_uid}"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu ownership cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-AI-FDB-12",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "category": "state",
+    "payload": {
+      "captchaId": 999999,
+      "captcha": "wrong"
+    },
+    "source": "AI sinh trong phiên Codex theo PROMPT-FDB-01",
+    "review": "Đã đối chiếu cấu trúc; dùng fixture để bổ sung trường bắt buộc. Biên password và search là giả thuyết UI, không phải giới hạn server.",
+    "approved": true,
+    "description": "FDB — Kiểm tra dữ liệu state cho quy trình mua nước ép"
+  }
+]

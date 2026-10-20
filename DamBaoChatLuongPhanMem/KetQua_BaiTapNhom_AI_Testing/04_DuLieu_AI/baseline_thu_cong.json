@@ -1,0 +1,211 @@
+[
+  {
+    "id": "DATA-MANUAL-AUTH-01",
+    "module": "AUTH",
+    "category": "valid",
+    "payload": {
+      "email": "nguyen.minh.an@example.test",
+      "password": "Sqa@2026!abc"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "AUTH — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-AUTH-02",
+    "module": "AUTH",
+    "category": "boundary_min",
+    "payload": {
+      "password": "Nguyễ"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "AUTH — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-AUTH-03",
+    "module": "AUTH",
+    "category": "boundary_max",
+    "payload": {
+      "password": "Nguyễn Minh An đại diện bộ phận mua nước"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "AUTH — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-AUTH-04",
+    "module": "AUTH",
+    "category": "below_min",
+    "payload": {
+      "password": "Nguy"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "AUTH — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PROD-01",
+    "module": "PROD",
+    "category": "valid",
+    "payload": {
+      "q": "Apple"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PROD — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PROD-02",
+    "module": "PROD",
+    "category": "boundary_min",
+    "payload": {
+      "q": ""
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PROD — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PROD-03",
+    "module": "PROD",
+    "category": "boundary_max",
+    "payload": {
+      "q": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện "
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PROD — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PROD-04",
+    "module": "PROD",
+    "category": "below_min",
+    "payload": {
+      "q": " "
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PROD — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-CART-01",
+    "module": "CART",
+    "category": "valid",
+    "payload": {
+      "quantity": 1
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "CART — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-CART-02",
+    "module": "CART",
+    "category": "boundary_min",
+    "payload": {
+      "quantity": 1
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "CART — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-CART-03",
+    "module": "CART",
+    "category": "boundary_max",
+    "payload": {
+      "quantity": 100
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "CART — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-CART-04",
+    "module": "CART",
+    "category": "below_min",
+    "payload": {
+      "quantity": 0
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "CART — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PAY-01",
+    "module": "PAY",
+    "category": "valid",
+    "payload": {
+      "fullName": "Nguyễn Minh An",
+      "mobileNum": 1234567890,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PAY — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PAY-02",
+    "module": "PAY",
+    "category": "boundary_min",
+    "payload": {
+      "fullName": "N",
+      "zipCode": "1"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PAY — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PAY-03",
+    "module": "PAY",
+    "category": "boundary_max",
+    "payload": {
+      "fullName": "Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ phận mua nước ép Nguyễn Minh An đại diện bộ p",
+      "zipCode": "88888888"
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PAY — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-PAY-04",
+    "module": "PAY",
+    "category": "below_min",
+    "payload": {
+      "mobileNum": 999999
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "PAY — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-FDB-01",
+    "module": "FDB",
+    "category": "valid",
+    "payload": {
+      "comment": "Tôi muốn biết thời gian giao nước ép táo đến Quận 1.",
+      "rating": 3
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "FDB — Kiểm tra dữ liệu valid cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-FDB-02",
+    "module": "FDB",
+    "category": "boundary_min",
+    "payload": {
+      "rating": 1
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "FDB — Kiểm tra dữ liệu boundary_min cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-FDB-03",
+    "module": "FDB",
+    "category": "boundary_max",
+    "payload": {
+      "rating": 5
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "FDB — Kiểm tra dữ liệu boundary_max cho quy trình mua nước ép"
+  },
+  {
+    "id": "DATA-MANUAL-FDB-04",
+    "module": "FDB",
+    "category": "below_min",
+    "payload": {
+      "rating": 0
+    },
+    "source": "Baseline theo quy tắc từ đặc tả; do trợ lý dựng, chưa đo với người dùng độc lập",
+    "description": "FDB — Kiểm tra dữ liệu below_min cho quy trình mua nước ép"
+  }
+]
