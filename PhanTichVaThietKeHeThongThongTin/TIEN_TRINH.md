@@ -277,3 +277,15 @@ Nguồn mới được đối chiếu ngày 27/10/2026; nguồn cũ giữ mã [1
 - Giữ 28 bảng, 18 sơ đồ, đầu mục, chú thích và 15 tài liệu tham khảo. Đối chiếu thông tin sinh viên, các bảng Bài 1, ảnh nhúng, header/footer; giữ nguyên nội dung.
 - Co hình theo tỷ lệ và bỏ ngắt trang cứng ở nhiều mục. Word render 31 trang; số trang giảm ít vì giãn dòng 1,5 theo mẫu và giữ đủ sơ đồ. Đã xem toàn bộ trang, không có trang trắng.
 - Bài 1 nguyên vẹn. SHA-256 bản cuối: `7773173250e5f5be90e071a59458afd74ad48109fe1891f18e832f36101f1aa0`. Đã dọn bản kiểm tra tạm.
+
+### TIẾP TỤC DEMO VÀ SỬA GIAO DIỆN — 28/10/2026
+
+- Đã nối tiếp chat `Hoàn thiện báo cáo web xem phim` (01a15990-a946-7a10-9baa-1cc63d69171d). Yêu cầu gần nhất: giữ giao diện repo mẫu, dùng thanh tìm kiếm phía trên, project đơn giản, đúng entity trong Word và chỉ một video demo.
+- Project tại `movie-demo/`; React + TypeScript, backend Java/Spring Boot, PostgreSQL. Ba entity hiện có: Movie, Genre, PlaybackSession. Lượt này chỉ sửa frontend, tài nguyên logo và tài liệu hướng dẫn.
+- Header dùng logo từ truong210120/rophim; chỉ còn một ô tìm tên phim. Header và bộ lọc thể loại/năm dùng chung trạng thái. Xóa bộ lọc hoặc về trang chủ xóa cả từ khóa.
+- Thay banner chữ giới thiệu tự thiết kế bằng banner phim nổi bật theo bố cục mẫu, lấy dữ liệu từ API; nút phát mở trang xem hiện có. Đây là bản điều chỉnh cho phạm vi bài tập, chưa phải bản sao toàn bộ frontend Next.js của repo mẫu.
+- Đã kiểm tra: TypeScript/Vite build thành công; tìm `mùa hạ` trả một phim; reset xóa từ khóa; kết hợp `mùa hạ` + Phiêu lưu + 2026 trả đúng `Đi qua mùa hạ`; banner mở video 30 giây, video phát với trạng thái `Đang phát`.
+- Kiểm tra viewport 390x844: một ô từ khóa, không tràn ngang. Đã trả viewport về mặc định sau kiểm tra.
+- Docker Compose: db và backend healthy, web running. Địa chỉ hiện tại: http://localhost:8088. Trang trả HTTP 200; video hỗ trợ Range, phản hồi HTTP 206 cho bytes 0-1023, đúng 1024 byte. Để lại ba container demo đang chạy.
+- Hai file Word được giữ nguyên trong lượt này. SHA-256 `Nguyễn Đức Anh  K24DTCN115.docx`: DD585E40E801AD358A028A5F36F21FF854C16D6F82EE25DB78715A63ACB3BF69. SHA-256 `N02 Nguyễn Đức Anh - K24DTCN115.docx`: 7773173250E5F5BE90E071A59458AFD74AD48109FE1891F18E832F36101F1AA0.
+- Đã cập nhật README và THIRD_PARTY của demo. Không commit/push; không chạy lại toàn bộ bộ kiểm thử backend, vì không sửa backend trong lượt này.
