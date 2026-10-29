@@ -1,0 +1,9 @@
+**/target
+**/node_modules
+**/dist
+**/.npm-cache
+**/src/main/resources/static
+.tools
+.run
+.git
+.env

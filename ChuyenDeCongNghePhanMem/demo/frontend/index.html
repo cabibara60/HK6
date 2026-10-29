@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#183d68" />
+  <title>Đặt phòng học · PTIT</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <a class="skip-link" href="#booking-form">Đến biểu mẫu đặt phòng</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">P</span><span>PHÒNG HỌC<span class="brand-sub">LỊCH SỬ DỤNG · PTIT</span></span></a>
+      <nav aria-label="Điều hướng chính"><a class="nav-active" href="#rooms-heading">Đặt phòng</a><a href="#agenda-heading">Lịch sử dụng</a></nav>
+      <div class="profile"><span class="avatar" id="avatar" aria-hidden="true">…</span><span><strong id="profile-name">Đang kết nối…</strong><small>Người đặt · Hồ sơ mẫu</small></span></div>
+    </div>
+  </header>
+  <main>
+    <div class="page-intro"><div><p class="eyebrow">KHÔNG GIAN CHO BUỔI HỌC TIẾP THEO</p><h1>Đặt phòng học<span>.</span></h1><p class="intro-copy">Chọn phòng và khung giờ để đăng ký sử dụng.</p></div><div class="date-label"><span class="date-dot"></span><span id="today-label"></span></div></div>
+    <section class="rooms-section" aria-labelledby="rooms-heading">
+      <div class="section-title"><h2 id="rooms-heading"><span class="step">01</span>Chọn phòng học</h2><span class="muted" id="room-count">Đang tải danh sách phòng</span></div>
+      <div class="room-grid" id="rooms" aria-busy="true"></div>
+    </section>
+    <div class="connection-error" id="connection-error" role="alert" hidden><div><strong>Chưa kết nối được máy chủ</strong><p>Kiểm tra ứng dụng và PostgreSQL đang chạy, rồi thử tải lại.</p></div><button class="button button-secondary" id="retry-load" type="button">Tải lại</button></div>
+    <div class="booking-layout">
+      <section class="form-panel" aria-labelledby="form-heading">
+        <div class="panel-heading"><h2 id="form-heading"><span class="step">02</span>Thông tin đặt phòng</h2><span class="room-tag" id="selected-room-tag">Chưa chọn phòng</span></div>
+        <form id="booking-form">
+          <fieldset id="booking-fields" disabled>
+            <legend class="sr-only">Thông tin yêu cầu đặt phòng</legend>
+            <div class="form-grid">
+              <div class="field"><label for="startsAt">Thời gian bắt đầu <span aria-hidden="true">*</span></label><input id="startsAt" name="startsAt" type="datetime-local" required aria-describedby="startsAt-error" /><small class="field-error" id="startsAt-error"></small></div>
+              <div class="field"><label for="endsAt">Thời gian kết thúc <span aria-hidden="true">*</span></label><input id="endsAt" name="endsAt" type="datetime-local" required aria-describedby="endsAt-error" /><small class="field-error" id="endsAt-error"></small></div>
+            </div>
+            <p class="timezone-note">Thời gian được tính theo giờ Việt Nam (UTC+07:00).</p>
+            <div class="field attendees-field"><label for="attendeeCount">Số người tham gia <span aria-hidden="true">*</span></label><div class="attendees-row"><input id="attendeeCount" name="attendeeCount" type="number" min="1" step="1" value="10" required aria-describedby="capacity-note attendeeCount-error" /><span class="muted" id="capacity-note"></span></div><small class="field-error" id="attendeeCount-error"></small></div>
+            <div class="field purpose-field"><div class="label-row"><label for="purpose">Mục đích sử dụng <span aria-hidden="true">*</span></label><span class="counter" id="purpose-count">0 / 200</span></div><textarea id="purpose" name="purpose" rows="3" maxlength="200" required placeholder="Ví dụ: Học nhóm môn Chuyên đề Công nghệ phần mềm" aria-describedby="purpose-error purpose-count"></textarea><small class="field-error" id="purpose-error"></small></div>
+            <div class="result-message" id="result" role="status" aria-live="polite" hidden></div>
+            <div class="submit-row"><p>Phiếu được xác nhận ngay khi ghi nhận thành công.</p><button class="button button-primary" id="submit-button" type="submit">Đặt phòng <span aria-hidden="true">↗</span></button></div>
+          </fieldset>
+        </form>
+      </section>
+      <aside class="agenda-panel" aria-labelledby="agenda-heading">
+        <div class="agenda-heading"><div><p class="eyebrow">LỊCH ĐÃ GHI NHẬN</p><h2 id="agenda-heading">Phòng <span id="agenda-room">—</span></h2></div><button class="icon-button" id="refresh-agenda" type="button" aria-label="Tải lại lịch phòng" title="Tải lại lịch phòng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 7a7 7 0 0 1 11.5-1L20 9M4 15l2.4 3A7 7 0 0 0 17.9 17"/></svg></button></div>
+        <label class="sr-only" for="agenda-date">Ngày xem lịch phòng</label><input type="date" id="agenda-date" />
+        <div id="agenda-list" class="agenda-list" aria-live="polite"></div>
+        <div class="agenda-note"><span class="status-dot"></span><p>Hai lượt sử dụng có thể nối tiếp nhau, ví dụ 09:00–10:00 và 10:00–11:00.</p></div>
+      </aside>
+    </div>
+    <section class="how-it-works" aria-label="Lưu ý khi đặt phòng"><span class="note-number">i</span><p>Phòng chỉ được xác nhận khi còn trống trong toàn bộ khung giờ. Nếu trùng lịch, bạn có thể điều chỉnh thời gian hoặc chọn phòng khác.</p></section>
+    <footer><span>Chuyên đề Công nghệ phần mềm · Demo đặt phòng</span><span>Nguyễn Đức Anh · K24DTCN115</span></footer>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
