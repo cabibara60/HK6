@@ -1,0 +1,40 @@
+package vn.edu.sporthub.equipment;
+
+import jakarta.persistence.*;
+
+import lombok.*;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "equipment_types")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class EquipmentType {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(nullable = false)
+    private int totalQuantity;
+
+    @Column(nullable = false, precision = 14, scale = 0)
+    private BigDecimal rentalPrice;
+
+    @Column(nullable = false)
+    private boolean active;
+
+    public EquipmentType(String name, int quantity, BigDecimal price) {
+        update(name, quantity, price, true);
+    }
+
+    public void update(String name, int quantity, BigDecimal price, boolean active) {
+        this.name = name.trim();
+        this.totalQuantity = quantity;
+        this.rentalPrice = price;
+        this.active = active;
+    }
+}

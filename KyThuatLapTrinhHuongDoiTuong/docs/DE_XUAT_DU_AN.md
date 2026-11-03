@@ -1,10 +1,13 @@
 # SportHub — Đặt sân thể thao và thuê dụng cụ
 
-Trạng thái: đã chốt đề tài; phạm vi và kiến trúc bên dưới là đề xuất để thống nhất trước khi lập kế hoạch triển khai.
+Trạng thái: đã chốt đề tài và triển khai MVP backend/frontend. Tài liệu này giữ yêu cầu và các đề xuất gốc; hướng dẫn chạy hiện hành ở [Context](context.md), bằng chứng ở [Context](context.md).
+
+Quyết định mới nhất 2026-11-03: bài cá nhân, giữ code đơn giản; Spring Data JPA + Gradle; backend/frontend tách source nhưng đóng gói chung bằng một Dockerfile gốc; cấu hình local trực tiếp trong application.yml và compose.yaml; gửi email/VNPay để sau. Những mô tả về Maven, .env hoặc chưa có source bên dưới là lịch sử, không thay thế trạng thái ở [context.md](context.md).
 
 ## 0. Đọc trước khi tiếp tục trên máy khác
 
-- Cập nhật tài liệu: 2026-10-27, múi giờ Asia/Ho_Chi_Minh.
+- Cập nhật tài liệu: 2026-11-03, múi giờ Asia/Ho_Chi_Minh.
+- Thiết kế code chi tiết: [THIET_KE_CODE.md](THIET_KE_CODE.md); trạng thái và hướng dẫn bàn giao: [context.md](context.md). Hiện vẫn ở giai đoạn tài liệu, chưa có ứng dụng triển khai.
 - Đây là tài liệu yêu cầu và bàn giao độc lập với lịch sử chat. Không cần truy cập hội thoại cũ để hiểu dự án.
 - Đường dẫn tương đối từ gốc repository: `KyThuatLapTrinhHuongDoiTuong/DE_XUAT_DU_AN.md`. Không phụ thuộc đường dẫn ổ F: của máy tác giả.
 - Đọc mục 1 để biết quyết định của người dùng; mục 12 để biết câu hỏi còn mở; mục 13–19 để lập kế hoạch; mục 20 để tiếp tục công việc.
@@ -387,3 +390,4 @@ Chuyển toàn bộ repository hoặc tối thiểu thư mục dự án; chỉ g
 | Ngày | Đã làm | Đã kiểm chứng | Chưa làm / bước kế tiếp |
 |---|---|---|---|
 | 2026-10-27 | Ghi nhận bài cá nhân; mở rộng yêu cầu, mặc định nghiệp vụ, dữ liệu, API, tiêu chí nghiệm thu và hướng dẫn tiếp tục | Rà soát độc lập bằng agent chỉ đọc file: phát hiện một khoảng trống về đơn đã bắt đầu chưa nhận sân; đã bổ sung định nghĩa phân bổ hiệu lực và DATA-04. Kiểm tra cấu trúc/chỉ mục/đường dẫn bằng script; không có bằng chứng ứng dụng | Chưa lập trình, chưa build/test/Compose; cần duyệt thiết kế và lập kế hoạch |
+| 2026-11-03 | Bổ sung thiết kế package/lớp/DTO, transaction, API và thứ tự triển khai trong THIET_KE_CODE.md; tạo context.md | Đối chiếu thiết kế với quy tắc và endpoint của đề xuất; chưa có bằng chứng runtime | Xác nhận phạm vi triển khai/rubric và các mặc định; chưa tạo source ứng dụng |

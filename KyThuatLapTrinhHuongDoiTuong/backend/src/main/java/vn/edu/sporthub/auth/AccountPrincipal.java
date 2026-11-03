@@ -1,0 +1,50 @@
+package vn.edu.sporthub.auth;
+
+import org.springframework.security.core.*;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import vn.edu.sporthub.user.*;
+
+import java.util.Collection;
+import java.util.List;
+
+public record AccountPrincipal(
+        Long id, String fullName, String email, String passwordHash, Role role, boolean active)
+        implements UserDetails {
+    public static AccountPrincipal from(User u) {
+        return new AccountPrincipal(
+                u.getId(),
+                u.getFullName(),
+                u.getEmail(),
+                u.getPasswordHash(),
+                u.getRole(),
+                u.isActive());
+    }
+
+    public boolean admin() {
+        return role == Role.ADMIN;
+    }
+
+    public String getUsername() {
+        return email;
+    }
+
+    public String getPassword() {
+        return passwordHash;
+    }
+
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role));
+    }
+
+    public boolean isEnabled() {
+        return active;
+    }
+
+    public UserResponse response() {
+        return new UserResponse(id, fullName, email, role);
+    }
+
+    public record UserResponse(Long id, String fullName, String email, Role role) {}
+}
