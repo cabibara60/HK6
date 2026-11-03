@@ -1,0 +1,1315 @@
+[
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/api/SecurityQuestions/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-019",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/api/SecurityQuestions/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-AUTH-020",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/api/Addresss",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "POST",
+    "url": "/api/Addresss/",
+    "status": 201
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/api/Addresss",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "DELETE",
+    "url": "/api/Addresss/34",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-020",
+    "method": "GET",
+    "url": "/api/Addresss",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/api/Deliverys/null",
+    "status": 400
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/api/Cards",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/rest/wallet/balance",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-021",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/api/Deliverys/null",
+    "status": 400
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/api/Cards",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/rest/wallet/balance",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "POST",
+    "url": "/api/Cards/",
+    "status": 201
+  },
+  {
+    "test_id": "TC-PAY-022",
+    "method": "GET",
+    "url": "/api/Cards",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/api/Addresss",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/api/Deliverys",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-023",
+    "method": "GET",
+    "url": "/api/Addresss/35",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/api/Addresss",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/api/Deliverys",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/api/Addresss/36",
+    "status": 200
+  },
+  {
+    "test_id": "TC-PAY-024",
+    "method": "GET",
+    "url": "/api/Addresss",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-017",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-018",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-019",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-020",
+    "method": "POST",
+    "url": "/api/Feedbacks/",
+    "status": 401
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "POST",
+    "url": "/api/Feedbacks/",
+    "status": 201
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-021",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "POST",
+    "url": "/api/Feedbacks/",
+    "status": 201
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-022",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-023",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "fixture": "CAPTCHA âm thực do server sinh; cung cấp lại response GET cho UI",
+    "captchaId": 98
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/admin/application-version",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/user/whoami",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/admin/application-configuration",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/languages",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/basket/13",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/api/Challenges/?name=Score%20Board",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "POST",
+    "url": "/api/Feedbacks/",
+    "status": 201
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/user/whoami?fields=id,email",
+    "status": 200
+  },
+  {
+    "test_id": "TC-FDB-024",
+    "method": "GET",
+    "url": "/rest/captcha/",
+    "status": 200
+  }
+]

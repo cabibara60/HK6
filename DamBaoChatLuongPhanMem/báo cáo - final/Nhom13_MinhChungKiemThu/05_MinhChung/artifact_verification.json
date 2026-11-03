@@ -1,0 +1,331 @@
+{
+  "pdf": [
+    {
+      "file": "_work\\QA_Office\\Excel_Review.pdf",
+      "pages": 1,
+      "fonts": [
+        "Arial",
+        "Arial,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": false
+    },
+    {
+      "file": "_work\\QA_Office\\Excel_ThanhVien3.pdf",
+      "pages": 1,
+      "fonts": [
+        "Arial",
+        "Arial,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Excel_Toi.pdf",
+      "pages": 1,
+      "fonts": [
+        "Arial",
+        "Arial,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Excel_TongHop.pdf",
+      "pages": 1,
+      "fonts": [
+        "Arial",
+        "Arial,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Thành viên 1_BaoCaoCaNhan\\Thành viên 1_BaoCaoCaNhan.pdf",
+      "pages": 4,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Thành viên 2_BaoCaoCaNhan\\Thành viên 2_BaoCaoCaNhan.pdf",
+      "pages": 4,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Thành viên 3_BaoCaoCaNhan\\Thành viên 3_BaoCaoCaNhan.pdf",
+      "pages": 4,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Thành viên 4_BaoCaoCaNhan\\Thành viên 4_BaoCaoCaNhan.pdf",
+      "pages": 4,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Tôi_BaoCaoCaNhan\\Tôi_BaoCaoCaNhan.pdf",
+      "pages": 4,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Tôi_BaoCaoNhom\\Tôi_BaoCaoNhom.pdf",
+      "pages": 12,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold",
+        "Times New Roman,Italic"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Tôi_KeHoachKiemThu\\Tôi_KeHoachKiemThu.pdf",
+      "pages": 5,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    },
+    {
+      "file": "_work\\QA_Office\\Tôi_SRS_BoSung\\Tôi_SRS_BoSung.pdf",
+      "pages": 7,
+      "fonts": [
+        "Times New Roman",
+        "Times New Roman,Bold"
+      ],
+      "replacement_characters": 0,
+      "text_outside_page": [],
+      "has_vietnamese": true
+    }
+  ],
+  "xlsx": [
+    {
+      "file": "02_TestCase\\Tôi_TongHop_TestCase_5ThanhVien.xlsx",
+      "sheets": [
+        "Tổng hợp",
+        "Tôi",
+        "Thành viên 1",
+        "Thành viên 2",
+        "Thành viên 3",
+        "Thành viên 4",
+        "Defects",
+        "Traceability",
+        "Unit bổ sung",
+        "Thí nghiệm AI",
+        "Dữ liệu",
+        "Hướng dẫn"
+      ],
+      "fonts": [
+        "Arial",
+        "Carlito"
+      ],
+      "formulas": 37,
+      "formula_errors": [],
+      "cached_totals": [
+        120,
+        80,
+        40,
+        97,
+        23,
+        0,
+        15
+      ]
+    },
+    {
+      "file": "03_Review\\Tôi_Review_Nhom_Va_CaNhan.xlsx",
+      "sheets": [
+        "Tổng quan",
+        "Cả nhóm",
+        "Tôi",
+        "Thành viên 1",
+        "Thành viên 2",
+        "Thành viên 3",
+        "Thành viên 4"
+      ],
+      "fonts": [
+        "Arial"
+      ],
+      "formulas": 0,
+      "formula_errors": []
+    },
+    {
+      "file": "06_CaNhan\\Thành viên 1_TestCase.xlsx",
+      "sheets": [
+        "Test case"
+      ],
+      "fonts": [
+        "Arial"
+      ],
+      "formulas": 0,
+      "formula_errors": []
+    },
+    {
+      "file": "06_CaNhan\\Thành viên 2_TestCase.xlsx",
+      "sheets": [
+        "Test case"
+      ],
+      "fonts": [
+        "Arial"
+      ],
+      "formulas": 0,
+      "formula_errors": []
+    },
+    {
+      "file": "06_CaNhan\\Thành viên 3_TestCase.xlsx",
+      "sheets": [
+        "Test case"
+      ],
+      "fonts": [
+        "Arial"
+      ],
+      "formulas": 0,
+      "formula_errors": []
+    },
+    {
+      "file": "06_CaNhan\\Thành viên 4_TestCase.xlsx",
+      "sheets": [
+        "Test case"
+      ],
+      "fonts": [
+        "Arial"
+      ],
+      "formulas": 0,
+      "formula_errors": []
+    },
+    {
+      "file": "06_CaNhan\\Tôi_TestCase.xlsx",
+      "sheets": [
+        "Test case"
+      ],
+      "fonts": [
+        "Arial"
+      ],
+      "formulas": 0,
+      "formula_errors": []
+    }
+  ],
+  "original_hashes": {
+    "Yeu cau bai tap nhom - Kiem dinh TX (3.2026) v2.docx": true,
+    "SQA Report 1.xlsx": true,
+    "Dam bao chat luong phan mem - Dao Ngoc Phong v1.pptx": true,
+    "Checklist (Review).rar": true,
+    "Checklist (Review)\\02clpm11 (Xem xet ke hoach du an).xls": true,
+    "Checklist (Review)\\03clpm20 (Danh gia noi bo).xls": true,
+    "Checklist (Review)\\04clpm10 (Kiem tra truoc ban giao).xls": true,
+    "Checklist (Review)\\05clpm11 (Danh gia Baseline).xls": true,
+    "Checklist (Review)\\06clpm11 (Xem xet ket thuc giai doan).xls": true,
+    "Checklist (Review)\\07clpm11 (Xem xet URD).xls": true,
+    "Checklist (Review)\\08clpm11 (Xem xet SRS).xls": true,
+    "Checklist (Review)\\09clpm11 (Xem xet tai lieu thiet ke).xls": true,
+    "Checklist (Review)\\10clpm11 (Xem xet tai lieu thiet ke chi tiet).xls": true,
+    "Checklist (Review)\\11clpm11 (Xem xet ke hoach test).xls": true,
+    "Checklist (Review)\\12clpm11 (Xem xet Testcase).xls": true,
+    "Checklist (Review)\\13clpm11 (Xem xet kiem soat cau hinh).xls": true,
+    "Checklist (Review)\\14clpm11 (Xem xet tai lieu UM).xls": true,
+    "Checklist (Review)\\15clpm11 (Xem xet tai lieu IM).xls": true,
+    "Checklist (Review)\\16clpm10 (Xem xet code).xls": true
+  },
+  "case_checks": {
+    "count": 120,
+    "unique_ids": 120,
+    "per_member": {
+      "Tôi": 24,
+      "Thành viên 1": 24,
+      "Thành viên 2": 24,
+      "Thành viên 3": 24,
+      "Thành viên 4": 24
+    },
+    "states": {
+      "Pass": 97,
+      "Fail": 23
+    },
+    "requirements": 20,
+    "defects": 10,
+    "review_rows": 124,
+    "unit": 15
+  },
+  "ui_images": [
+    "05_MinhChung\\UI\\TC-AUTH-017.png",
+    "05_MinhChung\\UI\\TC-AUTH-018.png",
+    "05_MinhChung\\UI\\TC-AUTH-019.png",
+    "05_MinhChung\\UI\\TC-AUTH-020.png",
+    "05_MinhChung\\UI\\TC-AUTH-021.png",
+    "05_MinhChung\\UI\\TC-AUTH-022.png",
+    "05_MinhChung\\UI\\TC-AUTH-023.png",
+    "05_MinhChung\\UI\\TC-AUTH-024.png",
+    "05_MinhChung\\UI\\TC-PROD-017.png",
+    "05_MinhChung\\UI\\TC-PROD-018.png",
+    "05_MinhChung\\UI\\TC-PROD-019.png",
+    "05_MinhChung\\UI\\TC-PROD-020.png",
+    "05_MinhChung\\UI\\TC-PROD-021.png",
+    "05_MinhChung\\UI\\TC-PROD-022.png",
+    "05_MinhChung\\UI\\TC-PROD-023.png",
+    "05_MinhChung\\UI\\TC-PROD-024.png",
+    "05_MinhChung\\UI\\TC-CART-017.png",
+    "05_MinhChung\\UI\\TC-CART-018.png",
+    "05_MinhChung\\UI\\TC-CART-019.png",
+    "05_MinhChung\\UI\\TC-CART-020.png",
+    "05_MinhChung\\UI\\TC-CART-021.png",
+    "05_MinhChung\\UI\\TC-CART-022.png",
+    "05_MinhChung\\UI\\TC-CART-023.png",
+    "05_MinhChung\\UI\\TC-CART-024.png",
+    "05_MinhChung\\UI\\TC-PAY-017.png",
+    "05_MinhChung\\UI\\TC-PAY-018.png",
+    "05_MinhChung\\UI\\TC-PAY-019.png",
+    "05_MinhChung\\UI\\TC-PAY-020.png",
+    "05_MinhChung\\UI\\TC-PAY-021.png",
+    "05_MinhChung\\UI\\TC-PAY-022.png",
+    "05_MinhChung\\UI\\TC-PAY-023.png",
+    "05_MinhChung\\UI\\TC-PAY-024.png",
+    "05_MinhChung\\UI\\TC-FDB-017.png",
+    "05_MinhChung\\UI\\TC-FDB-018.png",
+    "05_MinhChung\\UI\\TC-FDB-019.png",
+    "05_MinhChung\\UI\\TC-FDB-020.png",
+    "05_MinhChung\\UI\\TC-FDB-021.png",
+    "05_MinhChung\\UI\\TC-FDB-022.png",
+    "05_MinhChung\\UI\\TC-FDB-023.png",
+    "05_MinhChung\\UI\\TC-FDB-024.png"
+  ],
+  "slide_images": 12,
+  "notes": [
+    "DOCX packaged renderer unavailable: LibreOffice absent; native Word PDF export used.",
+    "Artifact-tool PNG renderer exited with code 1 on this Windows host; native Excel PDF export used.",
+    "Native PowerPoint export used for slide QA; source PPTX remains editable."
+  ]
+}

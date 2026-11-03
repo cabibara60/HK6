@@ -1,0 +1,877 @@
+[
+  {
+    "id": "DATA-RULE-AUTH-01",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "valid",
+    "payload": {
+      "email": "an.rule.0@example.com",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-02",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "email_invalid",
+    "payload": {
+      "email": "nguyen.minh.an",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-03",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password4",
+    "payload": {
+      "email": "an.rule.2@example.com",
+      "password": "An26"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-04",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password5",
+    "payload": {
+      "email": "an.rule.3@example.com",
+      "password": "An260"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-05",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password40",
+    "payload": {
+      "email": "an.rule.4@example.com",
+      "password": "NuocEpAn2026NuocEpAn2026NuocEpAn2026Nuoc"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-06",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password41",
+    "payload": {
+      "email": "an.rule.5@example.com",
+      "password": "NuocEpAn2026NuocEpAn2026NuocEpAn2026NuocE"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-07",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "empty_password",
+    "payload": {
+      "email": "an.rule.6@example.com",
+      "password": ""
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-08",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "missing_email",
+    "payload": {
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-09",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "email_plus",
+    "payload": {
+      "email": "an+nuocep.rule.8@example.com",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-10",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "email_spaces",
+    "payload": {
+      "email": " nguyen.minh.an@example.com ",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-11",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "null_email",
+    "payload": {
+      "email": null,
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-AUTH-12",
+    "origin": "RULE",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "unicode_password",
+    "payload": {
+      "email": "an.rule.11@example.com",
+      "password": "NướcÉpTáo2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-01",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "empty",
+    "payload": {
+      "q": ""
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-02",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "apple",
+    "payload": {
+      "q": "Apple"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-03",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "lower",
+    "payload": {
+      "q": "apple"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-04",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "missing",
+    "payload": {
+      "q": "NuocEpKhongTonTai2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-05",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "unicode",
+    "payload": {
+      "q": "Nước ép táo"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-06",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "apostrophe",
+    "payload": {
+      "q": "Nước ép của An's"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-07",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "len199",
+    "payload": {
+      "q": "Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-08",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "len200",
+    "payload": {
+      "q": "Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep "
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-09",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "len201",
+    "payload": {
+      "q": "Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep t"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-10",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "spaces",
+    "payload": {
+      "q": "   "
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-11",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "undefined",
+    "payload": {
+      "q": "undefined"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PROD-12",
+    "origin": "RULE",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "emoji",
+    "payload": {
+      "q": "Nước ép táo 🍎"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-01",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "one",
+    "payload": {
+      "quantity": 1
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-02",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "two",
+    "payload": {
+      "quantity": 2
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-03",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "zero",
+    "payload": {
+      "quantity": 0
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-04",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "negative",
+    "payload": {
+      "quantity": -1
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-05",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "fraction",
+    "payload": {
+      "quantity": 1.5
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-06",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "overstock",
+    "payload": {
+      "quantity": 100000
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-07",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "word",
+    "payload": {
+      "quantity": "hai chai"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-08",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "null",
+    "payload": {
+      "quantity": null
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-09",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "numeric_string",
+    "payload": {
+      "quantity": "2"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-10",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "empty_string",
+    "payload": {
+      "quantity": ""
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-11",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "negative_fraction",
+    "payload": {
+      "quantity": -0.5
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-CART-12",
+    "origin": "RULE",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "three",
+    "payload": {
+      "quantity": 3
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-01",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "valid",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-02",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip0",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-03",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip1",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "7",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-04",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip8",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "70000001",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-05",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip9",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000001",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-06",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "street0",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-07",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "street160",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguy",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-08",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "street161",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễ",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-09",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_below",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 999999,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-10",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_min",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 1000000,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-11",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_max",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 9999999999,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-PAY-12",
+    "origin": "RULE",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_above",
+    "payload": {
+      "fullName": "Nguyen Minh An",
+      "mobileNum": 10000000000,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-01",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "valid",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 5
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-02",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "empty",
+    "payload": {
+      "comment": "",
+      "rating": 3
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-03",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "unicode",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 4
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-04",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "len160",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.Toi muon dat nuoc ep tao giao den Quan 1.Toi muon dat nuoc ep tao giao den Quan 1.Toi muon dat nuoc ep tao giao den Qua",
+      "rating": 4
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-05",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "len161",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.Toi muon dat nuoc ep tao giao den Quan 1.Toi muon dat nuoc ep tao giao den Quan 1.Toi muon dat nuoc ep tao giao den Quan",
+      "rating": 4
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-06",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating0",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 0
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-07",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating1",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 1
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-08",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating5",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 5
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-09",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating6",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 6
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-10",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "fraction",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": 1.5
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-11",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "null_rating",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": null
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-RULE-FDB-12",
+    "origin": "RULE",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "word_rating",
+    "payload": {
+      "comment": "Toi muon dat nuoc ep tao giao den Quan 1.",
+      "rating": "rất hài lòng"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh bằng quy tắc xác định trong build_catalog.py; không phải nhóm đối chứng người thật",
+    "generation_time_seconds": null
+  }
+]

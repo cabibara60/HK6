@@ -1,0 +1,885 @@
+[
+  {
+    "id": "TC-AUTH-001",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"username\": \"\", \"role\": \"customer\", \"deluxeToken\": \"[REDACTED]\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\", \"isActive\": true, \"id\": 29, \"email\": \"nguyen.minh.an.tc-auth-001.20261008t015124z-c586b6@example.com\", \"updatedAt\": \"2026-10-08T01:51:24.995Z\", \"createdAt\": \"2026-10-08T01:51:24.995Z\", \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-001)",
+    "executed_utc": "2026-10-08T01:51:25.034591+00:00",
+    "duration_ms": 58.12
+  },
+  {
+    "id": "TC-AUTH-002",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error\", \"errors\": [{\"field\": \"email\", \"message\": \"email must be unique\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-002)",
+    "executed_utc": "2026-10-08T01:51:25.070056+00:00",
+    "duration_ms": 34.96
+  },
+  {
+    "id": "TC-AUTH-003",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"username\": \"\", \"role\": \"customer\", \"deluxeToken\": \"[REDACTED]\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\", \"isActive\": true, \"id\": 30, \"email\": \"nguyen.minh.an\", \"updatedAt\": \"2026-10-08T01:51:25.101Z\", \"createdAt\": \"2026-10-08T01:51:25.101Z\", \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-003)",
+    "executed_utc": "2026-10-08T01:51:25.123376+00:00",
+    "duration_ms": 53.79
+  },
+  {
+    "id": "TC-AUTH-004",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"username\": \"\", \"role\": \"customer\", \"deluxeToken\": \"[REDACTED]\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\", \"isActive\": true, \"id\": 31, \"updatedAt\": \"2026-10-08T01:51:25.142Z\", \"createdAt\": \"2026-10-08T01:51:25.142Z\", \"email\": null, \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-004)",
+    "executed_utc": "2026-10-08T01:51:25.163769+00:00",
+    "duration_ms": 40.27
+  },
+  {
+    "id": "TC-AUTH-005",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"username\": \"\", \"role\": \"customer\", \"deluxeToken\": \"[REDACTED]\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\", \"isActive\": true, \"id\": 32, \"email\": \"nguyen.minh.an.tc-auth-005.20261008t015124z-c586b6@example.com\", \"updatedAt\": \"2026-10-08T01:51:25.197Z\", \"createdAt\": \"2026-10-08T01:51:25.197Z\", \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-005)",
+    "executed_utc": "2026-10-08T01:51:25.215525+00:00",
+    "duration_ms": 51.29
+  },
+  {
+    "id": "TC-AUTH-006",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"username\": \"\", \"role\": \"customer\", \"deluxeToken\": \"[REDACTED]\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\", \"isActive\": true, \"id\": 33, \"email\": \"nguyen.minh.an.tc-auth-006.20261008t015124z-c586b6@example.com\", \"updatedAt\": \"2026-10-08T01:51:25.247Z\", \"createdAt\": \"2026-10-08T01:51:25.247Z\", \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-006)",
+    "executed_utc": "2026-10-08T01:51:25.267653+00:00",
+    "duration_ms": 52.42
+  },
+  {
+    "id": "TC-AUTH-007",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"authentication\": {\"token\": \"[REDACTED]\", \"bid\": 8, \"umail\": \"nguyen.minh.an.toi.20261008t015124z-c586b6@example.com\"}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-007)",
+    "executed_utc": "2026-10-08T01:51:25.285776+00:00",
+    "duration_ms": 17.48
+  },
+  {
+    "id": "TC-AUTH-008",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"Invalid email or password.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-008)",
+    "executed_utc": "2026-10-08T01:51:25.316704+00:00",
+    "duration_ms": 31.17
+  },
+  {
+    "id": "TC-AUTH-009",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"Invalid email or password.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-009)",
+    "executed_utc": "2026-10-08T01:51:25.337902+00:00",
+    "duration_ms": 21.31
+  },
+  {
+    "id": "TC-AUTH-010",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"Invalid email or password.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-010)",
+    "executed_utc": "2026-10-08T01:51:25.360705+00:00",
+    "duration_ms": 22.41
+  },
+  {
+    "id": "TC-AUTH-011",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"user\": {\"id\": 27, \"email\": \"nguyen.minh.an.toi.20261008t015124z-c586b6@example.com\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\"}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-011)",
+    "executed_utc": "2026-10-08T01:51:25.364377+00:00",
+    "duration_ms": 4.08
+  },
+  {
+    "id": "TC-AUTH-012",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"user\": {}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-012)",
+    "executed_utc": "2026-10-08T01:51:25.396768+00:00",
+    "duration_ms": 32.47
+  },
+  {
+    "id": "TC-AUTH-013",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"new_login_status\": 200}",
+    "observations": {
+      "new_login_status": 200
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-013)",
+    "executed_utc": "2026-10-08T01:51:25.561652+00:00",
+    "duration_ms": 77.22999999999999
+  },
+  {
+    "id": "TC-AUTH-014",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"Current password is not correct.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-014)",
+    "executed_utc": "2026-10-08T01:51:25.651517+00:00",
+    "duration_ms": 17.99
+  },
+  {
+    "id": "TC-AUTH-015",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"New and repeated password do not match.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-015)",
+    "executed_utc": "2026-10-08T01:51:25.734000+00:00",
+    "duration_ms": 3.82
+  },
+  {
+    "id": "TC-AUTH-016",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"username\": \"\", \"role\": \"customer\", \"deluxeToken\": \"[REDACTED]\", \"lastLoginIp\": \"0.0.0.0\", \"profileImage\": \"/assets/public/images/uploads/default.svg\", \"isActive\": true, \"id\": 37, \"email\": \"nguyen.minh.an.tc-auth-016.20261008t015124z-c586b6@example.com\", \"updatedAt\": \"2026-10-08T01:51:25.750Z\", \"createdAt\": \"2026-10-08T01:51:25.750Z\", \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-AUTH-016)",
+    "executed_utc": "2026-10-08T01:51:25.794771+00:00",
+    "duration_ms": 60.59
+  },
+  {
+    "id": "TC-PROD-001",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"id\": 1, \"name\": \"Apple Juice (1000ml)\", \"description\": \"The all-time classic.\", \"price\": 1.99, \"deluxePrice\": 0.99, \"image\": \"apple_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.199 +00:00\", \"deletedAt\": null}, {\"id\": 24, \"name\": \"Apple Pomace\", \"description\": \"Finest pressings of apples. Allergy disclaimer: Might contain traces of worms. Can be <a href=\\\"/#recycle\\\">sent back to us</a> for recycling.\", \"price\": 0.89, \"deluxePrice\": 0.89, \"image\": \"apple_pressings.jpg\", \"createdAt\": \"2026-10-08 01:49:11.200 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.200 +00:00\", \"deletedAt\": null}, {\"id\": 6, \"name\": \"Banana Juice (1000ml)\", \"description\": \"Monkeys love it the most.\", \"price\": 1.99, \"deluxePrice\": 1.99, \"image\": \"banana_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:1",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-001)",
+    "executed_utc": "2026-10-08T01:51:25.811543+00:00",
+    "duration_ms": 15.65
+  },
+  {
+    "id": "TC-PROD-002",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"id\": 1, \"name\": \"Apple Juice (1000ml)\", \"description\": \"The all-time classic.\", \"price\": 1.99, \"deluxePrice\": 0.99, \"image\": \"apple_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.199 +00:00\", \"deletedAt\": null}, {\"id\": 24, \"name\": \"Apple Pomace\", \"description\": \"Finest pressings of apples. Allergy disclaimer: Might contain traces of worms. Can be <a href=\\\"/#recycle\\\">sent back to us</a> for recycling.\", \"price\": 0.89, \"deluxePrice\": 0.89, \"image\": \"apple_pressings.jpg\", \"createdAt\": \"2026-10-08 01:49:11.200 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.200 +00:00\", \"deletedAt\": null}, {\"id\": 47, \"name\": \"Pineapple Juice (1000ml)\", \"description\": \"Tropical refreshment from the finest sun-ripened pineapples.\", \"price\": 2.99, \"deluxePrice\": 2.99, \"image\": \"pineapple_juice.png\", \"createdAt\": \"2026-10-08 01:49:11.201",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-002)",
+    "executed_utc": "2026-10-08T01:51:25.845049+00:00",
+    "duration_ms": 33.42
+  },
+  {
+    "id": "TC-PROD-003",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": []}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-003)",
+    "executed_utc": "2026-10-08T01:51:25.863721+00:00",
+    "duration_ms": 18.81
+  },
+  {
+    "id": "TC-PROD-004",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"id\": 1, \"name\": \"Apple Juice (1000ml)\", \"description\": \"The all-time classic.\", \"price\": 1.99, \"deluxePrice\": 0.99, \"image\": \"apple_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.199 +00:00\", \"deletedAt\": null}, {\"id\": 24, \"name\": \"Apple Pomace\", \"description\": \"Finest pressings of apples. Allergy disclaimer: Might contain traces of worms. Can be <a href=\\\"/#recycle\\\">sent back to us</a> for recycling.\", \"price\": 0.89, \"deluxePrice\": 0.89, \"image\": \"apple_pressings.jpg\", \"createdAt\": \"2026-10-08 01:49:11.200 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.200 +00:00\", \"deletedAt\": null}, {\"id\": 47, \"name\": \"Pineapple Juice (1000ml)\", \"description\": \"Tropical refreshment from the finest sun-ripened pineapples.\", \"price\": 2.99, \"deluxePrice\": 2.99, \"image\": \"pineapple_juice.png\", \"createdAt\": \"2026-10-08 01:49:11.201",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-004)",
+    "executed_utc": "2026-10-08T01:51:25.884872+00:00",
+    "duration_ms": 21.14
+  },
+  {
+    "id": "TC-PROD-005",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"id\": 1, \"name\": \"Apple Juice (1000ml)\", \"description\": \"The all-time classic.\", \"price\": 1.99, \"deluxePrice\": 0.99, \"image\": \"apple_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.199 +00:00\", \"deletedAt\": null}, {\"id\": 24, \"name\": \"Apple Pomace\", \"description\": \"Finest pressings of apples. Allergy disclaimer: Might contain traces of worms. Can be <a href=\\\"/#recycle\\\">sent back to us</a> for recycling.\", \"price\": 0.89, \"deluxePrice\": 0.89, \"image\": \"apple_pressings.jpg\", \"createdAt\": \"2026-10-08 01:49:11.200 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.200 +00:00\", \"deletedAt\": null}, {\"id\": 6, \"name\": \"Banana Juice (1000ml)\", \"description\": \"Monkeys love it the most.\", \"price\": 1.99, \"deluxePrice\": 1.99, \"image\": \"banana_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:1",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-005)",
+    "executed_utc": "2026-10-08T01:51:25.916150+00:00",
+    "duration_ms": 29.97
+  },
+  {
+    "id": "TC-PROD-006",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"id\": 1, \"name\": \"Apple Juice (1000ml)\", \"description\": \"The all-time classic.\", \"price\": 1.99, \"deluxePrice\": 0.99, \"image\": \"apple_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.199 +00:00\", \"deletedAt\": null}, {\"id\": 24, \"name\": \"Apple Pomace\", \"description\": \"Finest pressings of apples. Allergy disclaimer: Might contain traces of worms. Can be <a href=\\\"/#recycle\\\">sent back to us</a> for recycling.\", \"price\": 0.89, \"deluxePrice\": 0.89, \"image\": \"apple_pressings.jpg\", \"createdAt\": \"2026-10-08 01:49:11.200 +00:00\", \"updatedAt\": \"2026-10-08 01:49:11.200 +00:00\", \"deletedAt\": null}, {\"id\": 6, \"name\": \"Banana Juice (1000ml)\", \"description\": \"Monkeys love it the most.\", \"price\": 1.99, \"deluxePrice\": 1.99, \"image\": \"banana_juice.jpg\", \"createdAt\": \"2026-10-08 01:49:11.199 +00:00\", \"updatedAt\": \"2026-10-08 01:49:1",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-006)",
+    "executed_utc": "2026-10-08T01:51:25.940327+00:00",
+    "duration_ms": 23.42
+  },
+  {
+    "id": "TC-PROD-007",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": []}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-007)",
+    "executed_utc": "2026-10-08T01:51:25.962477+00:00",
+    "duration_ms": 22.26
+  },
+  {
+    "id": "TC-PROD-008",
+    "status": "Fail",
+    "http_status": 500,
+    "actual": "HTTP 500; {\"text\": \"<html>\\n  <head>\\n    <meta charset='utf-8'> \\n    <title>Error: SQLITE_ERROR: near &quot;s&quot;: syntax error</title>\\n    <style>* {\\n  margin: 0;\\n  padding: 0;\\n  outline: 0;\\n}\\n\\nbody {\\n  padding: 80px 100px;\\n  font: 13px \\\"Helvetica Neue\\\", \\\"Lucida Grande\\\", \\\"Arial\\\";\\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\\n  background-repeat: no-repeat;\\n  color: #555;\\n  -webkit-font-smoothing: antialiased;\\n}\\nh1, h2 {\\n  font-size: 22px;\\n  color: #343434;\\n}\\nh1 em, h2 em {\\n  padding: 0 5px;\\n  font-weight: normal;\\n}\\nh1 {\\n  font-size: 60px;\\n}\\nh2 {\\n  margin-top: 10px;\\n}\\nul li {\\n  list-style: none;\\n}\\n#stacktrace {\\n  margin-left: 60px;\\n}\\n</style>\\n  </head>\\n  <body>\\n    <div id=\\\"wrapper\\\">\\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\\n      <",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-008)",
+    "executed_utc": "2026-10-08T01:51:25.990324+00:00",
+    "duration_ms": 28.05
+  },
+  {
+    "id": "TC-PROD-009",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": []}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-009)",
+    "executed_utc": "2026-10-08T01:51:26.020749+00:00",
+    "duration_ms": 30.08
+  },
+  {
+    "id": "TC-PROD-010",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": {\"id\": 1, \"name\": \"Apple Juice (1000ml)\", \"description\": \"The all-time classic.\", \"price\": 1.99, \"deluxePrice\": 0.99, \"image\": \"apple_juice.jpg\", \"createdAt\": \"2026-10-08T01:49:11.199Z\", \"updatedAt\": \"2026-10-08T01:49:11.199Z\", \"deletedAt\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-010)",
+    "executed_utc": "2026-10-08T01:51:26.062666+00:00",
+    "duration_ms": 41.71
+  },
+  {
+    "id": "TC-PROD-011",
+    "status": "Pass",
+    "http_status": 404,
+    "actual": "HTTP 404; {\"message\": \"Not Found\", \"errors\": []}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-011)",
+    "executed_utc": "2026-10-08T01:51:26.082973+00:00",
+    "duration_ms": 20.54
+  },
+  {
+    "id": "TC-PROD-012",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"message\": \"One of my favorites!\", \"author\": \"admin@juice-sh.op\", \"product\": 1, \"likesCount\": 0, \"likedBy\": [], \"_id\": \"hHqhM6BTqoCcr9CiD\", \"liked\": true}, {\"message\": \"Great! We'll have an apple party. Everyone brings an apple and - STUFFS IT DOWN EACH OTHER'S THROAT!\", \"author\": \"basil@juice-sh.op\", \"product\": 1, \"likesCount\": 0, \"likedBy\": [], \"_id\": \"4SrBLtNXZMdW7ZHxS\", \"liked\": true}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-012)",
+    "executed_utc": "2026-10-08T01:51:26.093944+00:00",
+    "duration_ms": 10.55
+  },
+  {
+    "id": "TC-PROD-013",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"persisted\": true}",
+    "observations": {
+      "persisted": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-013)",
+    "executed_utc": "2026-10-08T01:51:26.134659+00:00",
+    "duration_ms": 41.14
+  },
+  {
+    "id": "TC-PROD-014",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"persisted\": true}",
+    "observations": {
+      "persisted": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-014)",
+    "executed_utc": "2026-10-08T01:51:26.188778+00:00",
+    "duration_ms": 53.45
+  },
+  {
+    "id": "TC-PROD-015",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"persisted\": true}",
+    "observations": {
+      "persisted": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-015)",
+    "executed_utc": "2026-10-08T01:51:26.232988+00:00",
+    "duration_ms": 43.83
+  },
+  {
+    "id": "TC-PROD-016",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"persisted\": true}",
+    "observations": {
+      "persisted": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PROD-016)",
+    "executed_utc": "2026-10-08T01:51:26.297042+00:00",
+    "duration_ms": 64.46
+  },
+  {
+    "id": "TC-CART-001",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": {\"id\": 8, \"coupon\": null, \"UserId\": 27, \"createdAt\": \"2026-10-08T01:51:24.750Z\", \"updatedAt\": \"2026-10-08T01:51:24.750Z\", \"Products\": []}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-001)",
+    "executed_utc": "2026-10-08T01:51:26.334922+00:00",
+    "duration_ms": 38.02
+  },
+  {
+    "id": "TC-CART-002",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"<html>\\n  <head>\\n    <meta charset='utf-8'> \\n    <title>UnauthorizedError: No Authorization header was found</title>\\n    <style>* {\\n  margin: 0;\\n  padding: 0;\\n  outline: 0;\\n}\\n\\nbody {\\n  padding: 80px 100px;\\n  font: 13px \\\"Helvetica Neue\\\", \\\"Lucida Grande\\\", \\\"Arial\\\";\\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\\n  background-repeat: no-repeat;\\n  color: #555;\\n  -webkit-font-smoothing: antialiased;\\n}\\nh1, h2 {\\n  font-size: 22px;\\n  color: #343434;\\n}\\nh1 em, h2 em {\\n  padding: 0 5px;\\n  font-weight: normal;\\n}\\nh1 {\\n  font-size: 60px;\\n}\\nh2 {\\n  margin-top: 10px;\\n}\\nul li {\\n  list-style: none;\\n}\\n#stacktrace {\\n  margin-left: 60px;\\n}\\n</style>\\n  </head>\\n  <body>\\n    <div id=\\\"wrapper\\\">\\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\\n      <h",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-002)",
+    "executed_utc": "2026-10-08T01:51:26.350793+00:00",
+    "duration_ms": 15.11
+  },
+  {
+    "id": "TC-CART-003",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [1], \"expected_qty\": 1}",
+    "observations": {
+      "quantities": [
+        1
+      ],
+      "expected_qty": 1
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-003)",
+    "executed_utc": "2026-10-08T01:51:26.453733+00:00",
+    "duration_ms": 103.01
+  },
+  {
+    "id": "TC-CART-004",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [2], \"expected_qty\": 2}",
+    "observations": {
+      "quantities": [
+        2
+      ],
+      "expected_qty": 2
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-004)",
+    "executed_utc": "2026-10-08T01:51:26.613754+00:00",
+    "duration_ms": 159.37
+  },
+  {
+    "id": "TC-CART-006",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [0], \"expected_qty\": 0}",
+    "observations": {
+      "quantities": [
+        0
+      ],
+      "expected_qty": 0
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-006)",
+    "executed_utc": "2026-10-08T01:51:26.912883+00:00",
+    "duration_ms": 153.38
+  },
+  {
+    "id": "TC-CART-007",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [-1], \"expected_qty\": -1}",
+    "observations": {
+      "quantities": [
+        -1
+      ],
+      "expected_qty": -1
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-007)",
+    "executed_utc": "2026-10-08T01:51:27.055677+00:00",
+    "duration_ms": 142.41
+  },
+  {
+    "id": "TC-CART-008",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [1.5], \"expected_qty\": 1.5}",
+    "observations": {
+      "quantities": [
+        1.5
+      ],
+      "expected_qty": 1.5
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-008)",
+    "executed_utc": "2026-10-08T01:51:27.196776+00:00",
+    "duration_ms": 140.39
+  },
+  {
+    "id": "TC-CART-010",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"quantities\": [], \"expected_qty\": 100000}",
+    "observations": {
+      "quantities": [],
+      "expected_qty": 100000
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-010)",
+    "executed_utc": "2026-10-08T01:51:27.383247+00:00",
+    "duration_ms": 108.5
+  },
+  {
+    "id": "TC-CART-011",
+    "status": "Fail",
+    "http_status": 500,
+    "actual": "HTTP 500; {\"quantities\": [], \"expected_qty\": 1}",
+    "observations": {
+      "quantities": [],
+      "expected_qty": 1
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-011)",
+    "executed_utc": "2026-10-08T01:51:27.488038+00:00",
+    "duration_ms": 104.63
+  },
+  {
+    "id": "TC-CART-012",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [2], \"expected_qty\": 2}",
+    "observations": {
+      "quantities": [
+        2
+      ],
+      "expected_qty": 2
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-012)",
+    "executed_utc": "2026-10-08T01:51:27.629584+00:00",
+    "duration_ms": 140.72
+  },
+  {
+    "id": "TC-CART-013",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [0], \"expected_qty\": 0}",
+    "observations": {
+      "quantities": [
+        0
+      ],
+      "expected_qty": 0
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-013)",
+    "executed_utc": "2026-10-08T01:51:27.840698+00:00",
+    "duration_ms": 210.82
+  },
+  {
+    "id": "TC-CART-014",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [], \"expected_qty\": null}",
+    "observations": {
+      "quantities": [],
+      "expected_qty": null
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-014)",
+    "executed_utc": "2026-10-08T01:51:28.014683+00:00",
+    "duration_ms": 174.02
+  },
+  {
+    "id": "TC-CART-015",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": {\"id\": 9, \"coupon\": null, \"UserId\": 28, \"createdAt\": \"2026-10-08T01:51:24.856Z\", \"updatedAt\": \"2026-10-08T01:51:24.856Z\", \"Products\": []}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-015)",
+    "executed_utc": "2026-10-08T01:51:28.201481+00:00",
+    "duration_ms": 186.95
+  },
+  {
+    "id": "TC-CART-016",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [2], \"expected_qty\": 2}",
+    "observations": {
+      "quantities": [
+        2
+      ],
+      "expected_qty": 2
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-016)",
+    "executed_utc": "2026-10-08T01:51:28.417814+00:00",
+    "duration_ms": 215.25
+  },
+  {
+    "id": "TC-PAY-001",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-001)",
+    "executed_utc": "2026-10-08T01:51:28.477661+00:00",
+    "duration_ms": 59.42
+  },
+  {
+    "id": "TC-PAY-002",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"UserId\": 27, \"id\": 7, \"fullName\": \"Nguyễn Minh An\", \"mobileNum\": 912345678, \"zipCode\": \"700000\", \"streetAddress\": \"25 đường Nguyễn Huệ, Quận 1\", \"city\": \"Thành phố Hồ Chí Minh\", \"state\": \"Thành phố Hồ Chí Minh\", \"country\": \"Vietnam\", \"createdAt\": \"2026-10-08T01:51:28.436Z\", \"updatedAt\": \"2026-10-08T01:51:28.436Z\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-002)",
+    "executed_utc": "2026-10-08T01:51:28.485632+00:00",
+    "duration_ms": 7.63
+  },
+  {
+    "id": "TC-PAY-003",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation len on zipCode failed\", \"errors\": [{\"field\": \"zipCode\", \"message\": \"Validation len on zipCode failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-003)",
+    "executed_utc": "2026-10-08T01:51:28.503911+00:00",
+    "duration_ms": 18.26
+  },
+  {
+    "id": "TC-PAY-004",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-004)",
+    "executed_utc": "2026-10-08T01:51:28.705896+00:00",
+    "duration_ms": 201.71
+  },
+  {
+    "id": "TC-PAY-005",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation len on zipCode failed\", \"errors\": [{\"field\": \"zipCode\", \"message\": \"Validation len on zipCode failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-005)",
+    "executed_utc": "2026-10-08T01:51:28.734818+00:00",
+    "duration_ms": 28.68
+  },
+  {
+    "id": "TC-PAY-006",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-006)",
+    "executed_utc": "2026-10-08T01:51:28.813493+00:00",
+    "duration_ms": 78.01
+  },
+  {
+    "id": "TC-PAY-007",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation len on streetAddress failed\", \"errors\": [{\"field\": \"streetAddress\", \"message\": \"Validation len on streetAddress failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-007)",
+    "executed_utc": "2026-10-08T01:51:28.830448+00:00",
+    "duration_ms": 16.71
+  },
+  {
+    "id": "TC-PAY-008",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation min on mobileNum failed\", \"errors\": [{\"field\": \"mobileNum\", \"message\": \"Validation min on mobileNum failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-008)",
+    "executed_utc": "2026-10-08T01:51:28.845408+00:00",
+    "duration_ms": 15.37
+  },
+  {
+    "id": "TC-PAY-009",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"status\": \"error\", \"data\": \"Malicious activity detected.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-009)",
+    "executed_utc": "2026-10-08T01:51:28.955220+00:00",
+    "duration_ms": 109.45
+  },
+  {
+    "id": "TC-PAY-010",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"verify_status\": 400}",
+    "observations": {
+      "verify_status": 400
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-010)",
+    "executed_utc": "2026-10-08T01:51:28.997229+00:00",
+    "duration_ms": 41.33
+  },
+  {
+    "id": "TC-PAY-011",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-011)",
+    "executed_utc": "2026-10-08T01:51:29.030796+00:00",
+    "duration_ms": 33.5
+  },
+  {
+    "id": "TC-PAY-012",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation min on expMonth failed\", \"errors\": [{\"field\": \"expMonth\", \"message\": \"Validation min on expMonth failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-012)",
+    "executed_utc": "2026-10-08T01:51:29.063943+00:00",
+    "duration_ms": 33.41
+  },
+  {
+    "id": "TC-PAY-013",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation max on expMonth failed\", \"errors\": [{\"field\": \"expMonth\", \"message\": \"Validation max on expMonth failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-013)",
+    "executed_utc": "2026-10-08T01:51:29.084165+00:00",
+    "duration_ms": 19.82
+  },
+  {
+    "id": "TC-PAY-014",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation min on expYear failed\", \"errors\": [{\"field\": \"expYear\", \"message\": \"Validation min on expYear failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-014)",
+    "executed_utc": "2026-10-08T01:51:29.099106+00:00",
+    "duration_ms": 14.05
+  },
+  {
+    "id": "TC-PAY-015",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"Validation error: Validation max on expYear failed\", \"errors\": [{\"field\": \"expYear\", \"message\": \"Validation max on expYear failed\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-015)",
+    "executed_utc": "2026-10-08T01:51:29.113673+00:00",
+    "duration_ms": 14.9
+  },
+  {
+    "id": "TC-PAY-016",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"status\": \"success\", \"data\": [{\"UserId\": 27, \"id\": 7, \"fullName\": \"Nguyễn Minh An\", \"cardNum\": \"************1111\", \"expMonth\": 10, \"expYear\": 2085}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-PAY-016)",
+    "executed_utc": "2026-10-08T01:51:29.175133+00:00",
+    "duration_ms": 61.58
+  },
+  {
+    "id": "TC-FDB-001",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"captchaId\": 0, \"captcha\": \"2-6+3\", \"answer\": \"[REDACTED]\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-001)",
+    "executed_utc": "2026-10-08T01:51:29.546882+00:00",
+    "duration_ms": 370.85
+  },
+  {
+    "id": "TC-FDB-002",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-002)",
+    "executed_utc": "2026-10-08T01:51:30.048256+00:00",
+    "duration_ms": 501.84999999999997
+  },
+  {
+    "id": "TC-FDB-003",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"Wrong answer to CAPTCHA. Please try again.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-003)",
+    "executed_utc": "2026-10-08T01:51:30.095942+00:00",
+    "duration_ms": 46.96
+  },
+  {
+    "id": "TC-FDB-004",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"Wrong answer to CAPTCHA. Please try again.\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-004)",
+    "executed_utc": "2026-10-08T01:51:30.132618+00:00",
+    "duration_ms": 36.800000000000004
+  },
+  {
+    "id": "TC-FDB-005",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 10, \"comment\": \"\", \"rating\": 3, \"updatedAt\": \"2026-10-08T01:51:30.186Z\", \"createdAt\": \"2026-10-08T01:51:30.186Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-005)",
+    "executed_utc": "2026-10-08T01:51:30.223457+00:00",
+    "duration_ms": 90.03
+  },
+  {
+    "id": "TC-FDB-006",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-006)",
+    "executed_utc": "2026-10-08T01:51:30.426181+00:00",
+    "duration_ms": 202.54000000000002
+  },
+  {
+    "id": "TC-FDB-007",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 12, \"comment\": \"Tôi muốn được hỗ trợ giao nước ép táo.\", \"rating\": 0, \"updatedAt\": \"2026-10-08T01:51:30.488Z\", \"createdAt\": \"2026-10-08T01:51:30.488Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-007)",
+    "executed_utc": "2026-10-08T01:51:30.523546+00:00",
+    "duration_ms": 97.16
+  },
+  {
+    "id": "TC-FDB-008",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 13, \"comment\": \"Tôi muốn được hỗ trợ giao nước ép táo.\", \"rating\": 6, \"updatedAt\": \"2026-10-08T01:51:30.574Z\", \"createdAt\": \"2026-10-08T01:51:30.574Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-008)",
+    "executed_utc": "2026-10-08T01:51:30.596252+00:00",
+    "duration_ms": 72.35
+  },
+  {
+    "id": "TC-FDB-009",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 14, \"comment\": \"Tôi muốn được hỗ trợ giao nước ép táo.\", \"rating\": 1.5, \"updatedAt\": \"2026-10-08T01:51:30.647Z\", \"createdAt\": \"2026-10-08T01:51:30.647Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-009)",
+    "executed_utc": "2026-10-08T01:51:30.664798+00:00",
+    "duration_ms": 68.27
+  },
+  {
+    "id": "TC-FDB-010",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"message\": \"notNull Violation: Feedback.rating cannot be null\", \"errors\": [{\"field\": \"rating\", \"message\": \"Feedback.rating cannot be null\"}]}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-010)",
+    "executed_utc": "2026-10-08T01:51:30.702909+00:00",
+    "duration_ms": 38.18
+  },
+  {
+    "id": "TC-FDB-011",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 15, \"comment\": \"Tôi muốn được hỗ trợ giao nước ép táo.\", \"rating\": \"rất hài lòng\", \"updatedAt\": \"2026-10-08T01:51:30.747Z\", \"createdAt\": \"2026-10-08T01:51:30.747Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-011)",
+    "executed_utc": "2026-10-08T01:51:30.764065+00:00",
+    "duration_ms": 61.09
+  },
+  {
+    "id": "TC-FDB-012",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 16, \"comment\": \"Tôi muốn được hỗ trợ giao nước ép. Tôi muốn được hỗ trợ giao nước ép. Tôi muốn được hỗ trợ giao nước ép. Tôi muốn được hỗ trợ giao nước ép. Tôi muốn được hỗ trợ \", \"rating\": 4, \"updatedAt\": \"2026-10-08T01:51:30.822Z\", \"createdAt\": \"2026-10-08T01:51:30.822Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-012)",
+    "executed_utc": "2026-10-08T01:51:30.839959+00:00",
+    "duration_ms": 75.08
+  },
+  {
+    "id": "TC-FDB-013",
+    "status": "Pass",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"fields_match\": true}",
+    "observations": {
+      "fields_match": true
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-013)",
+    "executed_utc": "2026-10-08T01:51:30.901928+00:00",
+    "duration_ms": 62.230000000000004
+  },
+  {
+    "id": "TC-FDB-014",
+    "status": "Pass",
+    "http_status": 401,
+    "actual": "HTTP 401; {\"text\": \"<html>\\n  <head>\\n    <meta charset='utf-8'> \\n    <title>UnauthorizedError: error:1E08010C:DECODER routines::unsupported</title>\\n    <style>* {\\n  margin: 0;\\n  padding: 0;\\n  outline: 0;\\n}\\n\\nbody {\\n  padding: 80px 100px;\\n  font: 13px \\\"Helvetica Neue\\\", \\\"Lucida Grande\\\", \\\"Arial\\\";\\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\\n  background-repeat: no-repeat;\\n  color: #555;\\n  -webkit-font-smoothing: antialiased;\\n}\\nh1, h2 {\\n  font-size: 22px;\\n  color: #343434;\\n}\\nh1 em, h2 em {\\n  padding: 0 5px;\\n  font-weight: normal;\\n}\\nh1 {\\n  font-size: 60px;\\n}\\nh2 {\\n  margin-top: 10px;\\n}\\nul li {\\n  list-style: none;\\n}\\n#stacktrace {\\n  margin-left: 60px;\\n}\\n</style>\\n  </head>\\n  <body>\\n    <div id=\\\"wrapper\\\">\\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-014)",
+    "executed_utc": "2026-10-08T01:51:31.008068+00:00",
+    "duration_ms": 105.39
+  },
+  {
+    "id": "TC-FDB-015",
+    "status": "Fail",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"captchaId\": 14, \"captcha\": \"3-4*10\", \"answer\": \"[REDACTED]\"}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-015)",
+    "executed_utc": "2026-10-08T01:51:31.044951+00:00",
+    "duration_ms": 36.64
+  },
+  {
+    "id": "TC-FDB-016",
+    "status": "Fail",
+    "http_status": 201,
+    "actual": "HTTP 201; {\"status\": \"success\", \"data\": {\"id\": 20, \"comment\": \"Tôi muốn được hỗ trợ giao nước ép táo.\", \"rating\": 4, \"updatedAt\": \"2026-10-08T01:51:31.123Z\", \"createdAt\": \"2026-10-08T01:51:31.123Z\", \"UserId\": null}}",
+    "observations": {},
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-FDB-016)",
+    "executed_utc": "2026-10-08T01:51:31.146194+00:00",
+    "duration_ms": 100.94
+  },
+  {
+    "id": "TC-CART-005",
+    "status": "Pass",
+    "http_status": 200,
+    "actual": "HTTP 200; {\"quantities\": [2], \"expected_qty\": 2}",
+    "observations": {
+      "quantities": [
+        2
+      ],
+      "expected_qty": 2
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-005)",
+    "executed_utc": "2026-10-08T01:56:44.412412+00:00",
+    "duration_ms": 206.04999999999998
+  },
+  {
+    "id": "TC-CART-009",
+    "status": "Pass",
+    "http_status": 400,
+    "actual": "HTTP 400; {\"quantities\": [], \"expected_qty\": \"hai chai nước ép\"}",
+    "observations": {
+      "quantities": [],
+      "expected_qty": "hai chai nước ép"
+    },
+    "evidence": "05_MinhChung/api_requests.jsonl (test_id=TC-CART-009)",
+    "executed_utc": "2026-10-08T01:56:44.536212+00:00",
+    "duration_ms": 124.13
+  }
+]

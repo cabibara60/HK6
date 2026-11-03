@@ -1,0 +1,12 @@
+{
+  "version": "20.2.0",
+  "sha256": {
+    "routes/currentUser.js": "27efa0973dd94127a2938b34a2017edcce5923b2fde861f79dd3dda8a3e25e42",
+    "routes/createProductReviews.js": "0b7f775e2d81048ad72fea283dac33220be396867b5e425120a64078337c7464",
+    "routes/basketItems.js": "8c6ce79d9a8dcdbd6db71a6218aee48a5f0a9e47fce4c470af6281493950f7e1",
+    "routes/address.js": "78cc488e9aecde138bedec3b6ba1aff05506d8be736c58574b6ddfe2ee08091e",
+    "routes/captcha.js": "08ad66b457fe40a4eb4a71d64bd6ea1fe694ce1e3eb3398c291e06f34c41efca"
+  },
+  "mocks": true,
+  "coverage_percent": null
+}

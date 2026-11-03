@@ -1,0 +1,877 @@
+[
+  {
+    "id": "DATA-AI-AUTH-01",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "valid",
+    "payload": {
+      "email": "an.ai.0@example.com",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-02",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "email_invalid",
+    "payload": {
+      "email": "nguyen.minh.an",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-03",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password4",
+    "payload": {
+      "email": "an.ai.2@example.com",
+      "password": "An26"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-04",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password5",
+    "payload": {
+      "email": "an.ai.3@example.com",
+      "password": "An260"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-05",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password40",
+    "payload": {
+      "email": "an.ai.4@example.com",
+      "password": "NuocEpAn2026NuocEpAn2026NuocEpAn2026Nuoc"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-06",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "password41",
+    "payload": {
+      "email": "an.ai.5@example.com",
+      "password": "NuocEpAn2026NuocEpAn2026NuocEpAn2026NuocE"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-07",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "empty_password",
+    "payload": {
+      "email": "an.ai.6@example.com",
+      "password": ""
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-08",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "missing_email",
+    "payload": {
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-09",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "email_plus",
+    "payload": {
+      "email": "an+nuocep.ai.8@example.com",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-10",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "email_spaces",
+    "payload": {
+      "email": " nguyen.minh.an@example.com ",
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-11",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "null_email",
+    "payload": {
+      "email": null,
+      "password": "NuocEpAn2026"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-AUTH-12",
+    "origin": "AI",
+    "owner": "Tôi",
+    "module": "AUTH",
+    "scenario": "unicode_password",
+    "payload": {
+      "email": "an.ai.11@example.com",
+      "password": "NướcÉpTáo2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-01",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "empty",
+    "payload": {
+      "q": ""
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-02",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "apple",
+    "payload": {
+      "q": "Apple"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-03",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "lower",
+    "payload": {
+      "q": "apple"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-04",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "missing",
+    "payload": {
+      "q": "NuocEpKhongTonTai2026"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-05",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "unicode",
+    "payload": {
+      "q": "Nước ép táo"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-06",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "apostrophe",
+    "payload": {
+      "q": "Nước ép của An's"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-07",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "len199",
+    "payload": {
+      "q": "Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-08",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "len200",
+    "payload": {
+      "q": "Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep "
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-09",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "len201",
+    "payload": {
+      "q": "Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep tao Nuoc ep t"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-10",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "spaces",
+    "payload": {
+      "q": "   "
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-11",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "undefined",
+    "payload": {
+      "q": "undefined"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PROD-12",
+    "origin": "AI",
+    "owner": "Thành viên 1",
+    "module": "PROD",
+    "scenario": "emoji",
+    "payload": {
+      "q": "Nước ép táo 🍎"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-01",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "one",
+    "payload": {
+      "quantity": 1
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-02",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "two",
+    "payload": {
+      "quantity": 2
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-03",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "zero",
+    "payload": {
+      "quantity": 0
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-04",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "negative",
+    "payload": {
+      "quantity": -1
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-05",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "fraction",
+    "payload": {
+      "quantity": 1.5
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-06",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "overstock",
+    "payload": {
+      "quantity": 100000
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-07",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "word",
+    "payload": {
+      "quantity": "hai chai"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-08",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "null",
+    "payload": {
+      "quantity": null
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-09",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "numeric_string",
+    "payload": {
+      "quantity": "2"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-10",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "empty_string",
+    "payload": {
+      "quantity": ""
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-11",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "negative_fraction",
+    "payload": {
+      "quantity": -0.5
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-CART-12",
+    "origin": "AI",
+    "owner": "Thành viên 2",
+    "module": "CART",
+    "scenario": "three",
+    "payload": {
+      "quantity": 3
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-01",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "valid",
+    "payload": {
+      "fullName": "Nguyễn Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-02",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip0",
+    "payload": {
+      "fullName": "Trần Hải Bình",
+      "mobileNum": 912345678,
+      "zipCode": "",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-03",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip1",
+    "payload": {
+      "fullName": "Lê Thu Chi",
+      "mobileNum": 912345678,
+      "zipCode": "7",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-04",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip8",
+    "payload": {
+      "fullName": "Phạm Đức Dũng",
+      "mobileNum": 912345678,
+      "zipCode": "70000001",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-05",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "zip9",
+    "payload": {
+      "fullName": "Võ Khánh Linh",
+      "mobileNum": 912345678,
+      "zipCode": "700000001",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-06",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "street0",
+    "payload": {
+      "fullName": "Nguyễn Minh An",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-07",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "street160",
+    "payload": {
+      "fullName": "Trần Hải Bình",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguy",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-08",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "street161",
+    "payload": {
+      "fullName": "Lê Thu Chi",
+      "mobileNum": 912345678,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễn Huệ. 25 đường Nguyễ",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-09",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_below",
+    "payload": {
+      "fullName": "Phạm Đức Dũng",
+      "mobileNum": 999999,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-10",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_min",
+    "payload": {
+      "fullName": "Võ Khánh Linh",
+      "mobileNum": 1000000,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-11",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_max",
+    "payload": {
+      "fullName": "Nguyễn Minh An",
+      "mobileNum": 9999999999,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-PAY-12",
+    "origin": "AI",
+    "owner": "Thành viên 3",
+    "module": "PAY",
+    "scenario": "mobile_above",
+    "payload": {
+      "fullName": "Trần Hải Bình",
+      "mobileNum": 10000000000,
+      "zipCode": "700000",
+      "streetAddress": "25 đường Nguyễn Huệ, Quận 1",
+      "city": "Thành phố Hồ Chí Minh",
+      "state": "Thành phố Hồ Chí Minh",
+      "country": "Vietnam"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-01",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "valid",
+    "payload": {
+      "comment": "Nguyễn Minh An muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 5
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-02",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "empty",
+    "payload": {
+      "comment": "",
+      "rating": 3
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-03",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "unicode",
+    "payload": {
+      "comment": "Lê Thu Chi muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 4
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-04",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "len160",
+    "payload": {
+      "comment": "Phạm Đức Dũng muốn biết lịch giao nước ép táo đến Quận 1.Phạm Đức Dũng muốn biết lịch giao nước ép táo đến Quận 1.Phạm Đức Dũng muốn biết lịch giao nước ép táo ",
+      "rating": 4
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-05",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "len161",
+    "payload": {
+      "comment": "Võ Khánh Linh muốn biết lịch giao nước ép táo đến Quận 1.Võ Khánh Linh muốn biết lịch giao nước ép táo đến Quận 1.Võ Khánh Linh muốn biết lịch giao nước ép táo đ",
+      "rating": 4
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-06",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating0",
+    "payload": {
+      "comment": "Nguyễn Minh An muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 0
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-07",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating1",
+    "payload": {
+      "comment": "Trần Hải Bình muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 1
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-08",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating5",
+    "payload": {
+      "comment": "Lê Thu Chi muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 5
+    },
+    "valid_by_srs": true,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-09",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "rating6",
+    "payload": {
+      "comment": "Phạm Đức Dũng muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 6
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-10",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "fraction",
+    "payload": {
+      "comment": "Võ Khánh Linh muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": 1.5
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-11",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "null_rating",
+    "payload": {
+      "comment": "Nguyễn Minh An muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": null
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  },
+  {
+    "id": "DATA-AI-FDB-12",
+    "origin": "AI",
+    "owner": "Thành viên 4",
+    "module": "FDB",
+    "scenario": "word_rating",
+    "payload": {
+      "comment": "Trần Hải Bình muốn biết lịch giao nước ép táo đến Quận 1.",
+      "rating": "rất hài lòng"
+    },
+    "valid_by_srs": false,
+    "provenance": "Sinh trong phiên Codex theo schema và yêu cầu; không gọi dịch vụ LLM bên ngoài",
+    "generation_time_seconds": null
+  }
+]

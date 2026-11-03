@@ -1,0 +1,9 @@
+{
+  "tool": "Codex trong phiên hiện tại",
+  "external_llm_api_called": false,
+  "prompt": "Từ source OWASP Juice Shop v20.2.0 và SRS bổ sung, sinh 12 bộ dữ liệu mỗi phân hệ AUTH PROD CART PAY FDB gồm hợp lệ, không hợp lệ, biên dưới và biên trên, Unicode và dấu nháy tự nhiên. Dùng tên và nội dung có nghĩa. Xuất schema id, module, scenario, payload, valid_by_srs. Không suy ra dữ liệu hợp lệ từ HTTP Accepted.",
+  "review": "Kiểm tra số ký tự 4/5/40/41, 160/161, 199/200/201; schema đối chiếu model; khóa số nguyên và khoảng giá trị.",
+  "experiment_design": "60 AI và 60 RULE cùng 12 tình huống cho mỗi phân hệ; cùng runtime và oracle. Đây là khảo sát hai cách tạo dữ liệu trong cùng phiên, không phải thí nghiệm độc lập về năng suất con người.",
+  "timing": "Không đo thời gian sinh bằng đồng hồ; không kết luận tiết kiệm thời gian.",
+  "dataset_sha256": "ed2e7d3bfda57c1c8e50938299c52d74278b29cb0037c703010ecb60922b186b"
+}

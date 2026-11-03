@@ -1,0 +1,362 @@
+[
+  {
+    "id": "TC-AUTH-017",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/register",
+    "evidence": "05_MinhChung/UI/TC-AUTH-017.png",
+    "duration_ms": 836,
+    "executed_utc": "2026-10-08T02:12:16.207Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-018",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/register",
+    "evidence": "05_MinhChung/UI/TC-AUTH-018.png",
+    "duration_ms": 997,
+    "executed_utc": "2026-10-08T02:12:17.214Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-021",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/register",
+    "evidence": "05_MinhChung/UI/TC-AUTH-021.png",
+    "duration_ms": 979,
+    "executed_utc": "2026-10-08T02:12:43.610Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-022",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-AUTH-022.png",
+    "duration_ms": 726,
+    "executed_utc": "2026-10-08T02:12:44.345Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-023",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/",
+    "evidence": "05_MinhChung/UI/TC-AUTH-023.png",
+    "duration_ms": 1268,
+    "executed_utc": "2026-10-08T02:12:45.622Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-024",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/login",
+    "evidence": "05_MinhChung/UI/TC-AUTH-024.png",
+    "duration_ms": 680,
+    "executed_utc": "2026-10-08T02:12:46.311Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-017",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-PROD-017.png",
+    "duration_ms": 811,
+    "executed_utc": "2026-10-08T02:12:47.130Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-018",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search?q=Apple",
+    "evidence": "05_MinhChung/UI/TC-PROD-018.png",
+    "duration_ms": 750,
+    "executed_utc": "2026-10-08T02:12:47.889Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-019",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search?q=NuocEpKhongTonTai2026",
+    "evidence": "05_MinhChung/UI/TC-PROD-019.png",
+    "duration_ms": 763,
+    "executed_utc": "2026-10-08T02:12:48.661Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-020",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-PROD-020.png",
+    "duration_ms": 1063,
+    "executed_utc": "2026-10-08T02:12:49.732Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-021",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-PROD-021.png",
+    "duration_ms": 1313,
+    "executed_utc": "2026-10-08T02:12:51.056Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-022",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-PROD-022.png",
+    "duration_ms": 989,
+    "executed_utc": "2026-10-08T02:12:52.055Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-023",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-PROD-023.png",
+    "duration_ms": 1631,
+    "executed_utc": "2026-10-08T02:12:53.697Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PROD-024",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/search",
+    "evidence": "05_MinhChung/UI/TC-PROD-024.png",
+    "duration_ms": 1351,
+    "executed_utc": "2026-10-08T02:12:55.057Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-017",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-017.png",
+    "duration_ms": 702,
+    "executed_utc": "2026-10-08T02:12:55.768Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-018",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-018.png",
+    "duration_ms": 958,
+    "executed_utc": "2026-10-08T02:12:56.736Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-019",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-019.png",
+    "duration_ms": 1017,
+    "executed_utc": "2026-10-08T02:12:57.762Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-020",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-020.png",
+    "duration_ms": 1048,
+    "executed_utc": "2026-10-08T02:12:58.818Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-021",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-021.png",
+    "duration_ms": 876,
+    "executed_utc": "2026-10-08T02:12:59.703Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-022",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-022.png",
+    "duration_ms": 955,
+    "executed_utc": "2026-10-08T02:13:00.667Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-023",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/address/select",
+    "evidence": "05_MinhChung/UI/TC-CART-023.png",
+    "duration_ms": 952,
+    "executed_utc": "2026-10-08T02:13:01.630Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-CART-024",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/basket",
+    "evidence": "05_MinhChung/UI/TC-CART-024.png",
+    "duration_ms": 3267,
+    "executed_utc": "2026-10-08T02:13:04.912Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-017",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/address/create",
+    "evidence": "05_MinhChung/UI/TC-PAY-017.png",
+    "duration_ms": 625,
+    "executed_utc": "2026-10-08T02:13:05.545Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-018",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/address/create",
+    "evidence": "05_MinhChung/UI/TC-PAY-018.png",
+    "duration_ms": 726,
+    "executed_utc": "2026-10-08T02:13:06.279Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-019",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/address/select",
+    "evidence": "05_MinhChung/UI/TC-PAY-019.png",
+    "duration_ms": 872,
+    "executed_utc": "2026-10-08T02:13:07.159Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-019",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/register",
+    "evidence": "05_MinhChung/UI/TC-AUTH-019.png",
+    "duration_ms": 1259,
+    "executed_utc": "2026-10-08T02:16:24.092Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-AUTH-020",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/register",
+    "evidence": "05_MinhChung/UI/TC-AUTH-020.png",
+    "duration_ms": 1156,
+    "executed_utc": "2026-10-08T02:16:25.262Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-020",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/address/saved",
+    "evidence": "05_MinhChung/UI/TC-PAY-020.png",
+    "duration_ms": 1229,
+    "executed_utc": "2026-10-08T02:16:26.507Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-021",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/payment/shop",
+    "evidence": "05_MinhChung/UI/TC-PAY-021.png",
+    "duration_ms": 857,
+    "executed_utc": "2026-10-08T02:16:27.379Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-022",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/payment/shop",
+    "evidence": "05_MinhChung/UI/TC-PAY-022.png",
+    "duration_ms": 1213,
+    "executed_utc": "2026-10-08T02:16:28.602Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-023",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/delivery-method",
+    "evidence": "05_MinhChung/UI/TC-PAY-023.png",
+    "duration_ms": 1035,
+    "executed_utc": "2026-10-08T02:16:29.648Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-PAY-024",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/address/select",
+    "evidence": "05_MinhChung/UI/TC-PAY-024.png",
+    "duration_ms": 1217,
+    "executed_utc": "2026-10-08T02:16:30.877Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-017",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-017.png",
+    "duration_ms": 845,
+    "executed_utc": "2026-10-08T02:16:31.731Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-018",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-018.png",
+    "duration_ms": 699,
+    "executed_utc": "2026-10-08T02:16:32.441Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-019",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-019.png",
+    "duration_ms": 819,
+    "executed_utc": "2026-10-08T02:16:33.273Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-020",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-020.png",
+    "duration_ms": 933,
+    "executed_utc": "2026-10-08T02:16:34.216Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-021",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-021.png",
+    "duration_ms": 952,
+    "executed_utc": "2026-10-08T02:16:35.189Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-022",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-022.png",
+    "duration_ms": 1008,
+    "executed_utc": "2026-10-08T02:16:36.218Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-023",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-023.png",
+    "duration_ms": 808,
+    "executed_utc": "2026-10-08T02:16:37.038Z",
+    "browser": "Microsoft Edge headless"
+  },
+  {
+    "id": "TC-FDB-024",
+    "status": "Pass",
+    "actual": "Assert DOM và response đạt; http://127.0.0.1:3000/#/contact",
+    "evidence": "05_MinhChung/UI/TC-FDB-024.png",
+    "duration_ms": 1106,
+    "executed_utc": "2026-10-08T02:16:38.154Z",
+    "browser": "Microsoft Edge headless"
+  }
+]
