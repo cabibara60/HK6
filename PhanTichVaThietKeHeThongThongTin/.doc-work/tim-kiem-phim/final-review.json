@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "seven_questions": true,
+    "student_identity": true,
+    "tables_and_figures": true,
+    "font_and_size": true,
+    "line_spacing": true,
+    "a4_and_margins": true,
+    "three_checklists": true,
+    "ten_valid_paths": true,
+    "thirteen_edges_covered": true,
+    "retry_action": true,
+    "five_decision_testcases": true,
+    "five_cause_testcases": true,
+    "decision_table_all_16_combinations": true,
+    "cause_effect_table_all_16_combinations": true,
+    "sorting_matches_source": true,
+    "validation_matches_source": true,
+    "retry_matches_source": true,
+    "seed_data": true,
+    "named_fixtures": true,
+    "reference_unchanged": true,
+    "expected_results_not_execution": true,
+    "requested_page_count_no_orphans": true,
+    "question_page_order": true
+  },
+  "submission": "D:\\Workspace\\PersonalProject\\HK6\\PhanTichVaThietKeHeThongThongTin\\N02 Nguyễn Đức Anh.docx",
+  "sha256": "097f67b7df4a362be2d5b3809313f0371d6adf1b1219cca2c884487b4ba20439",
+  "pages": 9,
+  "test_paths": 10,
+  "edges": 13,
+  "runtime_tests": "not executed"
+}
