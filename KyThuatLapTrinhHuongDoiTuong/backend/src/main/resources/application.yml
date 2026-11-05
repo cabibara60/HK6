@@ -2,17 +2,23 @@ spring:
   application:
     name: sporthub
   datasource:
-    url: jdbc:postgresql://localhost:5432/sporthub
-    username: sporthub
-    password: sporthub123
+    url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&currentSchema=sporthub,extensions
+    username: postgres.fpvxvjxmdityxptuqyrg
+    password: 'YPN0tcHqLeeH5Bv1dPAA3o'
     hikari:
+      connection-timeout: 5000
+      maximum-pool-size: 5
       connection-init-sql: SET lock_timeout TO '5s'
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate
     properties:
+      hibernate.default_schema: sporthub
       hibernate.jdbc.time_zone: UTC
+  flyway:
+    default-schema: sporthub
+    schemas: sporthub
   jackson:
     deserialization:
       fail-on-unknown-properties: true
@@ -32,4 +38,4 @@ sporthub:
     enabled: true
     admin-email: admin@sporthub.local
     customer-email: customer@sporthub.local
-    password: demo12345
+    password: 'YPN0tcHqLeeH5Bv1dPAA3o'

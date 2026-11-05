@@ -2,10 +2,12 @@ server:
   port: 8080
 spring:
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/movie_demo}
-    username: ${DB_USER:movie_demo}
-    password: ${DB_PASSWORD:movie_demo_local}
+    url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&currentSchema=movie_demo,extensions
+    username: postgres.fpvxvjxmdityxptuqyrg
+    password: 'YPN0tcHqLeeH5Bv1dPAA3o'
   jpa:
+    properties:
+      hibernate.default_schema: movie_demo
     open-in-view: false
     hibernate:
       ddl-auto: validate
