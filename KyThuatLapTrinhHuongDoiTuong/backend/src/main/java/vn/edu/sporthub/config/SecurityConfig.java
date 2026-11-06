@@ -1,5 +1,7 @@
 package vn.edu.sporthub.config;
 
+import vn.edu.sporthub.repository.UserRepository;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 
@@ -16,9 +18,8 @@ import org.springframework.security.web.*;
 import org.springframework.security.web.context.*;
 import org.springframework.security.web.csrf.*;
 
-import vn.edu.sporthub.auth.AccountPrincipal;
-import vn.edu.sporthub.common.ApiError;
-import vn.edu.sporthub.user.UserRepository;
+import vn.edu.sporthub.security.AccountPrincipal;
+import vn.edu.sporthub.dto.ApiError;
 
 import java.math.BigDecimal;
 import java.util.Locale;

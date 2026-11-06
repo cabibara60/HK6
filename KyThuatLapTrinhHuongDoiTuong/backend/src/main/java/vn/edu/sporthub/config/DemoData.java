@@ -1,5 +1,18 @@
 package vn.edu.sporthub.config;
 
+import vn.edu.sporthub.entity.Booking;
+import vn.edu.sporthub.entity.Court;
+import vn.edu.sporthub.entity.EquipmentType;
+import vn.edu.sporthub.entity.PaymentRecord;
+import vn.edu.sporthub.entity.Role;
+import vn.edu.sporthub.entity.User;
+import vn.edu.sporthub.repository.BookingRepository;
+import vn.edu.sporthub.repository.CourtRepository;
+import vn.edu.sporthub.repository.EquipmentRepository;
+import vn.edu.sporthub.repository.PaymentRepository;
+import vn.edu.sporthub.repository.UserRepository;
+import vn.edu.sporthub.service.BookingPolicy;
+
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -10,11 +23,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import vn.edu.sporthub.booking.*;
-import vn.edu.sporthub.court.*;
-import vn.edu.sporthub.equipment.*;
-import vn.edu.sporthub.payment.*;
-import vn.edu.sporthub.user.*;
 
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -76,7 +84,7 @@ public class DemoData implements ApplicationRunner {
         var admin = users.findByEmail(adminEmail.trim().toLowerCase(Locale.ROOT)).orElseThrow();
         var today = LocalDate.now(clock.withZone(BookingPolicy.ZONE));
         var tomorrow = today.plusDays(1).atTime(18, 0).atZone(BookingPolicy.ZONE).toInstant();
-        demoBooking(customer, availableCourts.get(0), type, tomorrow);
+        demoBooking(customer, availableCourts.getFirst(), type, tomorrow);
         var cancelled =
                 demoBooking(customer, availableCourts.get(1), type, tomorrow.plusSeconds(3600));
         cancelled.cancel("Đơn minh họa đã hủy", clock.instant());
@@ -87,7 +95,7 @@ public class DemoData implements ApplicationRunner {
         var active = demoBooking(customer, availableCourts.get(2), type, activeStart);
         active.checkIn(activeStart);
         var past = today.minusDays(1).atTime(18, 0).atZone(BookingPolicy.ZONE).toInstant();
-        var completed = demoBooking(customer, availableCourts.get(0), type, past);
+        var completed = demoBooking(customer, availableCourts.getFirst(), type, past);
         completed.checkIn(past);
         completed.returnEquipment();
         payments.save(new PaymentRecord(completed, admin.getId(), past.plusSeconds(600)));

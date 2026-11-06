@@ -1,0 +1,104 @@
+package vn.edu.sporthub.dto;
+
+import vn.edu.sporthub.entity.Booking;
+import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.service.BookingPolicy;
+
+import vn.edu.sporthub.security.AccountPrincipal;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.*;
+
+public record BookingView(
+        Long id,
+        String bookingCode,
+        Long customerId,
+        Long courtId,
+        String courtName,
+        Instant startsAt,
+        Instant endsAt,
+        BookingStatus status,
+        String paymentStatus,
+        BigDecimal courtAmount,
+        BigDecimal rentalAmount,
+        BigDecimal totalAmount,
+        String cancelledReason,
+        List<RentalView> rentalItems,
+        List<String> availableActions) {
+    public record RentalView(
+            Long equipmentTypeId,
+            String name,
+            int quantity,
+            int handedOverQuantity,
+            int returnedQuantity,
+            BigDecimal unitPrice,
+            BigDecimal lineTotal) {}
+
+    public static BookingView from(Booking b, boolean paid, AccountPrincipal actor, Instant now) {
+        var actions = new ArrayList<String>();
+        if (b.getStatus() == BookingStatus.CONFIRMED
+                && !paid
+                && (actor.admin() || BookingPolicy.canCancel(b.getStartsAt(), now)))
+            actions.add("cancel");
+        if (actor.admin()) {
+            if (b.getStatus() == BookingStatus.CONFIRMED
+                    && BookingPolicy.canCheckIn(b.getStartsAt(), b.getEndsAt(), now))
+                actions.add("check-in");
+            if (b.getStatus() == BookingStatus.CHECKED_IN) {
+                if (!paid) actions.add("collect-cash");
+                if (!b.allReturned()) actions.add("return-equipment");
+                if (paid && b.allReturned()) actions.add("complete");
+            }
+        }
+        return new BookingView(
+                b.getId(),
+                b.getBookingCode(),
+                b.getCustomerId(),
+                b.getCourtId(),
+                b.getCourtNameSnapshot(),
+                b.getStartsAt(),
+                b.getEndsAt(),
+                b.getStatus(),
+                paid ? "PAID" : "UNPAID",
+                b.getCourtPriceSnapshot(),
+                b.getRentalSubtotal(),
+                b.getTotalAmount(),
+                b.getCancelledReason(),
+                b.getRentals().stream()
+                        .map(
+                                r ->
+                                        new RentalView(
+                                                r.getEquipmentTypeId(),
+                                                r.getEquipmentNameSnapshot(),
+                                                r.getQuantity(),
+                                                r.getHandedOverQuantity(),
+                                                r.getReturnedQuantity(),
+                                                r.getUnitPriceSnapshot(),
+                                                r.getLineTotal()))
+                        .toList(),
+                actions);
+    }
+
+    public record Summary(
+            Long id,
+            String bookingCode,
+            String courtName,
+            Instant startsAt,
+            Instant endsAt,
+            BookingStatus status,
+            String paymentStatus,
+            BigDecimal totalAmount) {
+        public static Summary from(Booking b, boolean paid) {
+            return new Summary(
+                    b.getId(),
+                    b.getBookingCode(),
+                    b.getCourtNameSnapshot(),
+                    b.getStartsAt(),
+                    b.getEndsAt(),
+                    b.getStatus(),
+                    paid ? "PAID" : "UNPAID",
+                    b.getTotalAmount());
+        }
+    }
+}

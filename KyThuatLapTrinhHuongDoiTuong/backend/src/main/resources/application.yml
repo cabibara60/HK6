@@ -1,6 +1,19 @@
 spring:
   application:
     name: sporthub
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: tscotch441@gmail.com
+    password: meeq tgyx lwki txqi
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   datasource:
     url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require&currentSchema=sporthub,extensions
     username: postgres.fpvxvjxmdityxptuqyrg

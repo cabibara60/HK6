@@ -1,0 +1,55 @@
+﻿[
+    {
+        "route":  "/api/courts",
+        "status":  200,
+        "body":  {
+                     "value":  [
+                                   {
+                                       "id":  "1",
+                                       "name":  "SÃ¢n 01",
+                                       "imageUrl":  null,
+                                       "hourlyPrice":  "100000",
+                                       "active":  true
+                                   },
+                                   {
+                                       "id":  "2",
+                                       "name":  "SÃ¢n 02",
+                                       "imageUrl":  null,
+                                       "hourlyPrice":  "100000",
+                                       "active":  true
+                                   },
+                                   {
+                                       "id":  "3",
+                                       "name":  "SÃ¢n 03",
+                                       "imageUrl":  null,
+                                       "hourlyPrice":  "100000",
+                                       "active":  true
+                                   }
+                               ],
+                     "Count":  3
+                 }
+    },
+    {
+        "route":  "/api/equipment-types",
+        "status":  200,
+        "body":  {
+                     "value":  [
+                                   {
+                                       "id":  "1",
+                                       "name":  "Vá»£t cáº§u lÃ´ng",
+                                       "totalQuantity":  10,
+                                       "rentalPrice":  "20000",
+                                       "active":  true
+                                   },
+                                   {
+                                       "id":  "2",
+                                       "name":  "GiÃ y cáº§u lÃ´ng",
+                                       "totalQuantity":  20,
+                                       "rentalPrice":  "10000",
+                                       "active":  true
+                                   }
+                               ],
+                     "Count":  2
+                 }
+    }
+]
