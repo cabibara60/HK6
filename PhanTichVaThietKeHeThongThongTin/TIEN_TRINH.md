@@ -281,7 +281,7 @@ Nguồn mới được đối chiếu ngày 27/10/2026; nguồn cũ giữ mã [1
 ### TIẾP TỤC DEMO VÀ SỬA GIAO DIỆN — 28/10/2026
 
 - Đã nối tiếp chat `Hoàn thiện báo cáo web xem phim` (01a15990-a946-7a10-9baa-1cc63d69171d). Yêu cầu gần nhất: giữ giao diện repo mẫu, dùng thanh tìm kiếm phía trên, project đơn giản, đúng entity trong Word và chỉ một video demo.
-- Project tại `movie-demo/`; React + TypeScript, backend Java/Spring Boot, PostgreSQL. Ba entity hiện có: Movie, Genre, PlaybackSession. Lượt này chỉ sửa frontend, tài nguyên logo và tài liệu hướng dẫn.
+- Project tại `movie-theater`; React + TypeScript, backend Java/Spring Boot, PostgreSQL. Ba entity hiện có: Movie, Genre, PlaybackSession. Lượt này chỉ sửa frontend, tài nguyên logo và tài liệu hướng dẫn.
 - Header dùng logo từ truong210120/rophim; chỉ còn một ô tìm tên phim. Header và bộ lọc thể loại/năm dùng chung trạng thái. Xóa bộ lọc hoặc về trang chủ xóa cả từ khóa.
 - Thay banner chữ giới thiệu tự thiết kế bằng banner phim nổi bật theo bố cục mẫu, lấy dữ liệu từ API; nút phát mở trang xem hiện có. Đây là bản điều chỉnh cho phạm vi bài tập, chưa phải bản sao toàn bộ frontend Next.js của repo mẫu.
 - Đã kiểm tra: TypeScript/Vite build thành công; tìm `mùa hạ` trả một phim; reset xóa từ khóa; kết hợp `mùa hạ` + Phiêu lưu + 2026 trả đúng `Đi qua mùa hạ`; banner mở video 30 giây, video phát với trạng thái `Đang phát`.
