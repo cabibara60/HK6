@@ -1,13 +1,13 @@
 FROM node:24-alpine AS frontend
 WORKDIR /web
-COPY frontend/package.json frontend/package-lock.json ./
+COPY app_frontend/package.json app_frontend/package-lock.json ./
 RUN npm ci
-COPY frontend/ ./
+COPY app_frontend/ ./
 RUN npm run build
 
 FROM eclipse-temurin:21-jdk-alpine AS backend
 WORKDIR /app
-COPY backend/ ./
+COPY app_backend/ ./
 COPY --from=frontend /web/dist/ src/main/resources/static/
 RUN chmod +x gradlew && ./gradlew --no-daemon bootJar
 

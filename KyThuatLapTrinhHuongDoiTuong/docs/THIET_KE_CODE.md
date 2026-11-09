@@ -82,7 +82,7 @@ Trong mỗi feature backend, để entity, service, repository, controller ở c
 | `EquipmentType` | id, name, totalQuantity, rentalPrice, active | Tồn sử dụng được; không lưu cột available dễ lệch |
 | `Booking` | customerId, courtId, thời gian, snapshot, status, requestKey/fingerprint | Aggregate root của đơn; bảo vệ chuyển trạng thái và tổng tiền |
 | `RentalAllocation` | bookingId, equipmentTypeId, quantity, handedOverQuantity, returnedQuantity, snapshot | Thuộc Booking, không có API chỉnh trực tiếp số đã giao/trả |
-| `PaymentRecord` | bookingId UNIQUE, amount, method, collectedAt, collectedBy | Một lần xác nhận thu CASH; không chứa paymentStatus thứ hai |
+| `Payment` | bookingId UNIQUE, amount, method, collectedAt, collectedBy | Một lần xác nhận thu CASH; không chứa paymentStatus thứ hai |
 
 `Booking` chứa các dòng `RentalAllocation`; không cho controller gọi setter trạng thái. Dùng constructor/factory có kiểm tra và các phương thức có ý nghĩa nghiệp vụ. Entity dùng constructor JPA phù hợp, hạn chế setter công khai; không dùng Lombok `@Data` trên entity có quan hệ hai chiều.
 

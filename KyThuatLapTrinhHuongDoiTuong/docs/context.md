@@ -25,7 +25,7 @@ Build backend/frontend và kiểm tra API trên PostgreSQL riêng đã đạt. D
 |---|---|
 | [DE_XUAT_DU_AN.md](DE_XUAT_DU_AN.md) | Yêu cầu nghiệp vụ/checklist; cấu hình cũ nhường ưu tiên cho quyết định mới ở trên |
 | [THIET_KE_CODE.md](THIET_KE_CODE.md) | Thiết kế ban đầu và khác biệt khi triển khai |
-| [application.yml](../backend/src/main/resources/application.yml) | Cấu hình local hiện hành |
+| [application.yml](../app_backend/src/main/resources/application.yml) | Cấu hình local hiện hành |
 | [Dockerfile](../Dockerfile), [compose.yaml](../compose.yaml) | Đóng gói chung; chưa chạy Docker runtime |
 
 DOCX đăng ký đề tài giữ nguyên. Kiểm tra Git/source hiện tại thay vì suy từ context cũ.
@@ -38,7 +38,7 @@ DOCX đăng ký đề tài giữ nguyên. Kiểm tra Git/source hiện tại tha
 - CatalogService gộp danh mục sân/dụng cụ/closure để ít lớp. CatalogInput là DTO riêng, service không phụ thuộc controller.
 - PaymentService thu CASH; DashboardService tính tổng hợp. Controller không tự xử lý nghiệp vụ.
 - Booking.confirm là static factory idiom, **không** GoF Factory Method. Enum trạng thái **không** GoF State.
-- Frontend App.tsx quản lý phiên/router; CustomerPages.tsx và AdminPages.tsx chứa màn hình; api.ts xử lý fetch/CSRF/format.
+- Frontend: `App.tsx` khai báo route và quản lý phiên qua `session.ts`. Các màn hình nằm trong `pages/`; component riêng cho đặt sân và quản trị nằm cạnh trang sử dụng chúng. `components/` chứa thông báo và bảng đơn dùng chung; `api.ts` xử lý fetch, CSRF và định dạng dữ liệu.
 - Docker copy frontend/dist vào static resources. Local dùng bootJar -PwithFrontend sau npm run build để đóng gói cùng kiểu.
 - Không có automated test suite theo hướng dẫn người dùng.
 
