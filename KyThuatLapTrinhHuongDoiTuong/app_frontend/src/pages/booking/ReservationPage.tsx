@@ -170,8 +170,23 @@ export function ReservationPage({ rental = false }: { rental?: boolean }) {
       )}
       <div className="booking-layout">
         <section className="booking-picker">
-          {rental ? <label>Ngày thuê<input type="date" value={date} min={today()} onChange={e => { if (e.target.value) setDate(e.target.value); }} /></label> : <CourtPicker courts={courts} courtId={courtId} date={date} loading={loading}
-            onCourtChange={setCourtId} onDateChange={setDate} />}
+          {rental ? (
+            <div className="section-title">
+              <h2>Ngày thuê</h2>
+              <label className="date-field">
+                <span className="sr-only">Ngày thuê</span>
+                <input
+                  type="date"
+                  value={date}
+                  min={today()}
+                  onChange={(e) => e.target.value && setDate(e.target.value)}
+                />
+              </label>
+            </div>
+          ) : (
+            <CourtPicker courts={courts} courtId={courtId} date={date} loading={loading}
+              onCourtChange={setCourtId} onDateChange={setDate} />
+          )}
           <SlotPicker rental={rental} slots={slots} selected={selected} loading={loading}
             onSelect={(slot) => { setSelected(slot); setQuantities({}); }} />
         </section>

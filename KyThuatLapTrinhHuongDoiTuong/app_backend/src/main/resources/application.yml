@@ -54,7 +54,5 @@ sepay:
 
 sporthub:
   demo:
-    enabled: true
     admin-email: admin@sporthub.local
-    customer-email: customer@sporthub.local
-    password: 'YPN0tcHqLeeH5Bv1dPAA3o'
+    admin-password: admin

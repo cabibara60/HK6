@@ -6,9 +6,11 @@ import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+
 import java.lang.reflect.Method;
 import java.util.LinkedHashMap;
 import java.util.Set;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
@@ -20,12 +22,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequiredArgsConstructor
 class ControllerLogData {
     private static final int MAX_LENGTH = 2048;
-    private static final Set<String> VISIBLE_FIELDS = Set.of(
-            "id", "courtId", "equipmentTypeId", "role", "status", "paymentStatus", "success",
-            "startsAt", "endsAt", "rentalItems", "quantity", "available", "totalQuantity",
-            "active", "hourlyPrice", "rentalPrice", "courtAmount", "rentalAmount", "totalAmount",
-            "content", "page", "size", "totalPages", "totalElements", "booking", "created",
-            "code", "requestId");
+    private static final Set<String> INVISIBLE_FIELDS = Set.of(
+            "passwordHash");
 
     private final ObjectMapper mapper;
 
@@ -64,7 +62,7 @@ class ControllerLogData {
         if (node.isObject()) {
             var safe = mapper.createObjectNode();
             node.properties().forEach(field -> {
-                if (VISIBLE_FIELDS.contains(field.getKey())) {
+                if (!INVISIBLE_FIELDS.contains(field.getKey())) {
                     safe.set(field.getKey(), redact(field.getValue()));
                 } else {
                     safe.put(field.getKey(), "[REDACTED]");

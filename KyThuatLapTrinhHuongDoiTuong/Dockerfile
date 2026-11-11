@@ -9,7 +9,8 @@ FROM eclipse-temurin:21-jdk-alpine AS backend
 WORKDIR /app
 COPY app_backend/ ./
 COPY --from=frontend /web/dist/ src/main/resources/static/
-RUN chmod +x gradlew && ./gradlew --no-daemon bootJar
+RUN --mount=type=cache,id=sporthub-gradle,target=/root/.gradle,sharing=locked \
+    chmod +x gradlew && ./gradlew --no-daemon --gradle-user-home /root/.gradle bootJar
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app

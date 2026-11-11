@@ -3,7 +3,6 @@ package vn.edu.sporthub.dto;
 import vn.edu.sporthub.entity.Booking;
 import vn.edu.sporthub.entity.BookingStatus;
 import vn.edu.sporthub.service.BookingPolicy;
-
 import vn.edu.sporthub.security.AccountPrincipal;
 
 import java.math.BigDecimal;
@@ -33,9 +32,11 @@ public record BookingView(
             int handedOverQuantity,
             int returnedQuantity,
             BigDecimal unitPrice,
-            BigDecimal lineTotal) {}
+            BigDecimal lineTotal) {
+    }
 
-    public static BookingView from(Booking b, boolean paid, AccountPrincipal actor, Instant now) {
+    public static BookingView from(Booking b, boolean paid,
+                                   AccountPrincipal actor, Instant now) {
         var actions = new ArrayList<String>();
         if (b.getStatus() == BookingStatus.CONFIRMED
                 && !paid
@@ -90,6 +91,7 @@ public record BookingView(
             BookingStatus status,
             String paymentStatus,
             BigDecimal totalAmount) {
+
         public static Summary from(Booking b, boolean paid) {
             return new Summary(
                     b.getId(),

@@ -65,16 +65,26 @@ public class SecurityConfig {
             HttpSecurity http,
             ObjectMapper mapper,
             SecurityContextRepository contexts,
-            HttpSessionCsrfTokenRepository csrf)
+            HttpSessionCsrfTokenRepository csrf,
+            org.springframework.security.core.session.SessionRegistry sessions)
             throws Exception {
         return http.csrf(c -> c.csrfTokenRepository(csrf).ignoringRequestMatchers("/api/sepay/ipn"))
                 .securityContext(c -> c.securityContextRepository(contexts))
+                .sessionManagement(s -> s.maximumSessions(-1).sessionRegistry(sessions)
+                        .expiredSessionStrategy(event -> {
+                            var response = event.getResponse();
+                            response.setStatus(401);
+                            response.setContentType("application/json;charset=UTF-8");
+                            mapper.writeValue(response.getOutputStream(),
+                                    ApiError.of("SESSION_EXPIRED", "Phiên đăng nhập đã hết hiệu lực. Vui lòng đăng nhập lại."));
+                        }))
                 .authorizeHttpRequests(
                         a ->
                                 a.requestMatchers(
                                                 "/api/auth/csrf",
                                                 "/api/auth/register",
                                                 "/api/auth/login",
+                                                "/api/auth/forgot-password",
                                                 "/error")
                                         .permitAll()
                                         .requestMatchers(

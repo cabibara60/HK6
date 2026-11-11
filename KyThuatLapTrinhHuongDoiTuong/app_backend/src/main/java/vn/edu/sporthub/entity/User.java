@@ -35,6 +35,10 @@ public class User {
     @Column(nullable = false)
     private Instant createdAt;
 
+    public void changePassword(String encodedPassword) {
+        passwordHash = encodedPassword;
+    }
+
     public User(String fullName, String email, String passwordHash, Role role, Instant now) {
         this.fullName = fullName;
         this.email = email;

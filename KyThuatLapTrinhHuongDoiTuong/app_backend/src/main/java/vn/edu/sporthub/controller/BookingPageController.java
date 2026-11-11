@@ -8,6 +8,8 @@ public class BookingPageController {
     @GetMapping({
         "/login",
         "/register",
+        "/forgot-password",
+        "/change-password",
         "/bookings",
         "/bookings/{id:[0-9]+}",
         "/rentals",

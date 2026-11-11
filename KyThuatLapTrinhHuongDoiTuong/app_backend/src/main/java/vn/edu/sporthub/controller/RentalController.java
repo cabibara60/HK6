@@ -1,8 +1,10 @@
 package vn.edu.sporthub.controller;
 
 import jakarta.validation.Valid;
+
 import java.time.LocalDate;
 import java.util.List;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -30,8 +32,8 @@ public class RentalController {
     }
 
     @PostMapping("/rentals")
-    public ResponseEntity<BookingView> create(
-            @AuthenticationPrincipal AccountPrincipal actor, @Valid @RequestBody RentalRequest request) {
+    public ResponseEntity<BookingView> create(@AuthenticationPrincipal AccountPrincipal actor,
+                                              @Valid @RequestBody RentalRequest request) {
         var result = commands.createRental(actor, request);
         return ResponseEntity.status(result.created() ? 201 : 200).body(result.booking());
     }

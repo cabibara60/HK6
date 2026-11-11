@@ -1,5 +1,5 @@
 import {useState, type FormEvent} from "react";
-import {Link, useNavigate} from "react-router-dom";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import {api, message, refreshCsrf} from "../api";
 import {Notice} from "../components/Notice";
 import {useSession} from "../session";
@@ -8,9 +8,10 @@ import type {User} from "../types";
 export function AuthPage({register = false}: { register?: boolean }) {
     const {user, setUser} = useSession();
     const navigate = useNavigate();
+    const location = useLocation();
     const [error, setError] = useState(""),
         [busy, setBusy] = useState(false);
-    const [success, setSuccess] = useState("");
+    const [success, setSuccess] = useState(location.state?.passwordChanged ? "Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới." : "");
 
     async function submit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -99,6 +100,7 @@ export function AuthPage({register = false}: { register?: boolean }) {
                 <button disabled={busy}>
                     {busy ? "Đang xử lý…" : register ? "Tạo tài khoản" : "Đăng nhập"}
                 </button>
+                {!register && <Link to="/forgot-password">Quên mật khẩu?</Link>}
                 <p>
                     {register ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
                     <Link to={register ? "/login" : "/register"}>
