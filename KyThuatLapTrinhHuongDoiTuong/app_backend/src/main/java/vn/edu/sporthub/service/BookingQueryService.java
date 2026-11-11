@@ -35,6 +35,11 @@ public class BookingQueryService {
 
     public PageResponse<BookingView.Summary> list(
             AccountPrincipal actor, LocalDate date, BookingStatus status, int page, int size) {
+        return list(actor, date, status, page, size, false);
+    }
+
+    public PageResponse<BookingView.Summary> list(
+            AccountPrincipal actor, LocalDate date, BookingStatus status, int page, int size, boolean rental) {
         if (page < 0 || size < 1 || size > 100)
             throw ApiException.badRequest("Phân trang không hợp lệ.");
         var request = PageRequest.of(page, size);
@@ -46,8 +51,9 @@ public class BookingQueryService {
                             BookingPolicy.dayStart(date),
                             BookingPolicy.dayStart(date.plusDays(1)),
                             status,
+                            rental,
                             request);
-        } else result = bookings.findByCustomerIdOrderByCreatedAtDescIdDesc(actor.id(), request);
+        } else result = bookings.customerPage(actor.id(), rental, request);
         // Một query cho payment của cả trang; không chạy existsPayment trên từng dòng.
         var ids = result.stream().map(Booking::getId).toList();
         var paid = ids.isEmpty() ? Set.<Long>of() : new HashSet<>(payments.paidBookingIds(ids));

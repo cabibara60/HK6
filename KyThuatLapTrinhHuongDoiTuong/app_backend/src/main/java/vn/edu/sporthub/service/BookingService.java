@@ -2,6 +2,7 @@ package vn.edu.sporthub.service;
 
 import vn.edu.sporthub.dto.BookingRequest;
 import vn.edu.sporthub.dto.BookingView;
+import vn.edu.sporthub.dto.request.RentalRequest;
 import vn.edu.sporthub.entity.Booking;
 import vn.edu.sporthub.entity.BookingStatus;
 import vn.edu.sporthub.entity.EquipmentType;
@@ -62,6 +63,16 @@ public class BookingService {
     public record Created(BookingView booking, boolean created) {}
 
     public Created create(AccountPrincipal actor, BookingRequest request) {
+        if (!request.rentalItems().isEmpty())
+            throw ApiException.badRequest("Vui lòng thuê dụng cụ tại mục Thuê dụng cụ riêng.");
+        return createOrder(actor, request);
+    }
+
+    public Created createRental(AccountPrincipal actor, RentalRequest request) {
+        return createOrder(actor, new BookingRequest(null, request.startsAt(), request.rentalItems(), request.requestKey()));
+    }
+
+    private Created createOrder(AccountPrincipal actor, BookingRequest request) {
         var items = new TreeMap<Long, Integer>();
         for (var item : request.rentalItems())
             if (items.putIfAbsent(item.equipmentTypeId(), item.quantity()) != null)
@@ -76,7 +87,7 @@ public class BookingService {
                                 bookings.findByCustomerIdAndRequestKey(
                                         actor.id(), request.requestKey());
                         if (previous.isPresent()) return replay(previous.get(), fingerprint, actor);
-                        var court =
+                        var court = request.courtId() == null ? null :
                                 courts.lockById(request.courtId())
                                         .orElseThrow(ApiException::notFound);
                         var selected = new LinkedHashMap<EquipmentType, Integer>();
@@ -93,9 +104,9 @@ public class BookingService {
                         if (previous.isPresent()) return replay(previous.get(), fingerprint, actor);
                         var now = clock.instant();
                         BookingPolicy.validateSlot(start, now);
-                        if (!court.isActive()
+                        if (court != null && (!court.isActive()
                                 || !closures.overlapping(court.getId(), start, end).isEmpty()
-                                || !bookings.overlapping(court.getId(), start, end).isEmpty())
+                                || !bookings.overlapping(court.getId(), start, end).isEmpty()))
                             throw ApiException.conflict(
                                     "COURT_UNAVAILABLE",
                                     "Sân không còn trống trong khung giờ này.");
@@ -166,8 +177,8 @@ public class BookingService {
         if (!BookingPolicy.canCheckIn(b.getStartsAt(), b.getEndsAt(), clock.instant()))
             throw ApiException.conflict(
                     "CHECK_IN_WINDOW",
-                    "Chỉ nhận sân từ 15 phút trước giờ đặt đến trước giờ kết thúc.");
-        if (bookings.existsByCourtIdAndStatus(b.getCourtId(), BookingStatus.CHECKED_IN))
+                    "Chỉ nhận sân hoặc dụng cụ từ 15 phút trước giờ đặt đến trước giờ kết thúc.");
+        if (b.getCourtId() != null && bookings.existsByCourtIdAndStatus(b.getCourtId(), BookingStatus.CHECKED_IN))
             throw ApiException.conflict("COURT_OCCUPIED", "Sân đang có khách sử dụng.");
         var outstanding = usage(rentals.outstanding());
         for (var r : b.getRentals()) {
@@ -200,7 +211,8 @@ public class BookingService {
     private Booking lockResources(Long id) {
         // Projection trước khóa: không đưa Booking cũ vào persistence context.
         var ids = bookings.lockIds(id).orElseThrow(ApiException::notFound);
-        courts.lockById(ids.getCourtId()).orElseThrow(ApiException::notFound);
+        if (ids.getCourtId() != null)
+            courts.lockById(ids.getCourtId()).orElseThrow(ApiException::notFound);
         rentals.equipmentIds(id)
                 .forEach(e -> equipment.lockById(e).orElseThrow(ApiException::notFound));
         return bookings.lockById(id).orElseThrow(ApiException::notFound);

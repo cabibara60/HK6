@@ -22,7 +22,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
         Long getCourtId();
     }
 
-    @Query("select b.courtId as courtId from Booking b where b.id=:id")
+    @Query("select b.id as id, b.courtId as courtId from Booking b where b.id=:id")
     Optional<LockIds> lockIds(Long id);
 
     @Query(
@@ -39,12 +39,17 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
                 + " (b.status<>vn.edu.sporthub.entity.BookingStatus.CANCELLED and b.endsAt>:now))")
     boolean hasActiveUse(Long id, Instant now);
 
-    Page<Booking> findByCustomerIdOrderByCreatedAtDescIdDesc(Long customerId, Pageable page);
+    @Query("select b from Booking b where b.customerId=:customerId and "
+            + "((:rental=true and b.courtId is null) or (:rental=false and b.courtId is not null)) "
+            + "order by b.createdAt desc,b.id desc")
+    Page<Booking> customerPage(Long customerId, boolean rental, Pageable page);
 
     @Query(
             "select b from Booking b where b.startsAt>=:start and b.startsAt<:end and (:status is"
-                    + " null or b.status=:status) order by b.startsAt,b.id")
-    Page<Booking> adminPage(Instant start, Instant end, BookingStatus status, Pageable page);
+                            + " null or b.status=:status) and "
+                            + "((:rental=true and b.courtId is null) or (:rental=false and b.courtId is not null)) "
+                            + "order by b.startsAt,b.id")
+    Page<Booking> adminPage(Instant start, Instant end, BookingStatus status, boolean rental, Pageable page);
 
     interface StatusCount {
         String getStatus();

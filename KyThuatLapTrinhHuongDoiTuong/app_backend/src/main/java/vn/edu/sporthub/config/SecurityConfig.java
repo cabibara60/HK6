@@ -81,14 +81,15 @@ public class SecurityConfig {
                                                 HttpMethod.GET,
                                                 "/api/vnpay/ipn",
                                                 "/api/courts/**",
+                                                "/api/rentals/slots",
                                                 "/api/equipment-types")
                                         .permitAll()
                                         .requestMatchers(HttpMethod.POST, "/api/sepay/ipn").permitAll()
                                         .requestMatchers("/api/admin/**")
                                         .hasRole("ADMIN")
-                                        .requestMatchers(HttpMethod.POST, "/api/bookings")
+                                        .requestMatchers(HttpMethod.POST, "/api/bookings", "/api/rentals")
                                         .hasRole("CUSTOMER")
-                                        .requestMatchers(HttpMethod.GET, "/api/bookings/mine")
+                                        .requestMatchers(HttpMethod.GET, "/api/bookings/mine", "/api/rentals/mine")
                                         .hasRole("CUSTOMER")
                                         .requestMatchers("/api/**")
                                         .authenticated()

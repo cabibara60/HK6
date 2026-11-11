@@ -2,24 +2,25 @@ import { time } from "../../api";
 import type { Slot } from "../../types";
 
 type Props = {
+  rental?: boolean;
   slots: Slot[];
   selected: Slot | null;
   loading: boolean;
   onSelect: (slot: Slot) => void;
 };
 
-export function SlotPicker({ slots, selected, loading, onSelect }: Props) {
+export function SlotPicker({ slots, selected, loading, onSelect, rental = false }: Props) {
   return (
     <>
     <div className="section-title">
       <h2>
-        02 <span>Chọn giờ bắt đầu</span>
+        {rental ? "01" : "02"} <span>Chọn giờ bắt đầu</span>
       </h2>
       <span className="muted">60 phút / lượt</span>
     </div>
     {loading ? (
       <p className="loading" role="status">
-        Đang tải lịch sân…
+        Đang tải khung giờ…
       </p>
     ) : (
       <div className="slots">
@@ -42,7 +43,7 @@ export function SlotPicker({ slots, selected, loading, onSelect }: Props) {
     )}
     <p className="muted small">
       Lịch trống có thể thay đổi. Đơn được xác nhận khi hệ thống hoàn tất
-      đặt sân.
+      {rental ? "đơn thuê dụng cụ" : "đơn đặt sân"}.
     </p>
     </>
   );

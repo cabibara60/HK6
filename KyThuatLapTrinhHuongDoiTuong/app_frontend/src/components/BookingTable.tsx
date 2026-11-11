@@ -5,8 +5,10 @@ import { type BookingSummary, type Page } from "../types";
 export function BookingTable({
   page,
   changePage,
+  rental = false,
 }: {
   page: Page<BookingSummary>;
+  rental?: boolean;
   changePage: (n: number) => void;
 }) {
   return (
@@ -16,7 +18,7 @@ export function BookingTable({
           <thead>
             <tr>
               <th>Đơn đặt</th>
-              <th>Sân & thời gian</th>
+              <th>{rental ? "Loại đơn & thời gian" : "Sân & thời gian"}</th>
               <th>Trạng thái</th>
               <th>Thanh toán</th>
               <th>Tổng tiền</th>
@@ -26,7 +28,7 @@ export function BookingTable({
             {page.content.map((b) => (
               <tr key={b.id}>
                 <td>
-                  <Link className="code-link" to={"/bookings/" + b.id}>
+                  <Link className="code-link" to={(b.equipmentRental ? "/rentals/" : "/bookings/") + b.id}>
                     {b.bookingCode.slice(0, 11)}…
                   </Link>
                 </td>

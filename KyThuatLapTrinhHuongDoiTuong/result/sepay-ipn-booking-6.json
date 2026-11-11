@@ -1,0 +1,16 @@
+{
+  "notification_type": "ORDER_PAID",
+  "order": {
+    "order_invoice_number": "e05ca2f3287c4270935b5edf9ff47335",
+    "order_status": "CAPTURED",
+    "order_amount": 120000,
+    "order_currency": "VND"
+  },
+  "transaction": {
+    "transaction_id": "6af3e456627ae",
+    "transaction_type": "PAYMENT",
+    "transaction_status": "APPROVED",
+    "transaction_amount": 120000,
+    "transaction_currency": "VND"
+  }
+}

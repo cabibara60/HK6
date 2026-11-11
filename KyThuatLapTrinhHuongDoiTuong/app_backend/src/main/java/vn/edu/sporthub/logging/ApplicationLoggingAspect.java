@@ -27,7 +27,7 @@ public class ApplicationLoggingAspect {
     void request(JoinPoint point) {
         if (!log.isInfoEnabled()) return;
         var method = ((MethodSignature) point.getSignature()).getMethod();
-        log.info("Request {} {} args={}", route(), point.getSignature().toShortString(),
+        log.info("Request {} {}\nargs:\n{}", route(), point.getSignature().toShortString(),
                 data.request(method, point.getArgs()));
     }
 
@@ -36,7 +36,7 @@ public class ApplicationLoggingAspect {
     void response(JoinPoint point, Object result) {
         if (!log.isInfoEnabled()) return;
         int status = result instanceof ResponseEntity<?> entity ? entity.getStatusCode().value() : 200;
-        log.info("Response {} {} status={} body={}", route(), point.getSignature().toShortString(),
+        log.info("Response {} {} status={}\nbody:\n{}", route(), point.getSignature().toShortString(),
                 status, data.response(result));
     }
 

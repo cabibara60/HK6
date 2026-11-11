@@ -23,9 +23,10 @@ public class SepayController {
     }
 
     @PostMapping("/sepay/ipn")
-    public Map<String,Boolean> ipn(@RequestHeader(value="X-Secret-Key", required=false) String key,
-                                   @RequestBody JsonNode data) {
-        service.receive(key, data);
-        return Map.of("success", true);
+    public Map<String,Boolean> ipn(
+            @RequestHeader(value="Authorization", required=false) String authorization,
+            @RequestBody JsonNode data) {
+        boolean processed = service.receive(authorization, data);
+        return Map.of("success", true, "processed", processed);
     }
 }

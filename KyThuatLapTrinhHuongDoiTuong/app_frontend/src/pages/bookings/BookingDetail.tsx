@@ -54,7 +54,7 @@ export function BookingDetail() {
     }
   }
   const actionNames: Record<string, string> = {
-    "check-in": "Nhận sân & giao dụng cụ",
+    "check-in": booking?.courtId === null ? "Giao dụng cụ" : booking?.rentalItems.length ? "Nhận sân & giao dụng cụ" : "Nhận sân",
     "return-equipment": "Đã nhận trả toàn bộ",
     "collect-cash": "Xác nhận đã thu đủ tiền",
     complete: "Hoàn tất đơn",
@@ -102,7 +102,7 @@ export function BookingDetail() {
     <section className="page">
       <Link
         className="back-link"
-        to={user?.role === "ADMIN" ? "/admin" : "/bookings"}
+        to={user?.role === "ADMIN" ? (booking?.courtId === null ? "/admin/rentals" : "/admin") : (booking?.courtId === null ? "/rentals/mine" : "/bookings")}
       >
         ← Danh sách đơn
       </Link>
@@ -113,7 +113,7 @@ export function BookingDetail() {
         <>
           <div className="page-heading">
             <div>
-              <p className="eyebrow">CHI TIẾT ĐẶT SÂN</p>
+              <p className="eyebrow">{booking.courtId === null ? "CHI TIẾT THUÊ DỤNG CỤ" : "CHI TIẾT ĐẶT SÂN"}</p>
               <h1>{booking.courtName}</h1>
               <p className="muted booking-code">{booking.bookingCode}</p>
             </div>
@@ -129,12 +129,10 @@ export function BookingDetail() {
               <p>
                 {booking.paymentStatus === "PAID"
                   ? "Đã thanh toán"
-                  : "Chưa thu tiền · thanh toán khi nhận sân"}
+                  : (booking.courtId === null ? "Chưa thu tiền · thanh toán khi nhận dụng cụ" : "Chưa thu tiền · thanh toán khi nhận sân")}
               </p>
-              <h3>Dụng cụ kèm theo</h3>
-              {!booking.rentalItems.length && (
-                <p className="muted">Không thuê dụng cụ.</p>
-              )}
+              {booking.rentalItems.length > 0 && <h3>{booking.courtId === null ? "Dụng cụ thuê" : "Dụng cụ kèm theo đơn cũ"}</h3>}
+
               {booking.rentalItems.map((r) => (
                 <div className="rental-detail" key={r.equipmentTypeId}>
                   <div>
@@ -165,14 +163,14 @@ export function BookingDetail() {
                 <button onClick={() => payOnline("sepay")} disabled={busy}>Thanh toán qua SePay Sandbox</button>
               )}
               <dl className="costs">
-                <div>
+                {booking.courtId !== null && <div>
                   <dt>Tiền sân</dt>
                   <dd>{money(booking.courtAmount)}</dd>
-                </div>
-                <div>
+                </div>}
+                {booking.rentalItems.length > 0 && <div>
                   <dt>Dụng cụ</dt>
                   <dd>{money(booking.rentalAmount)}</dd>
-                </div>
+                </div>}
                 <div className="total">
                   <dt>Tổng tiền</dt>
                   <dd>{money(booking.totalAmount)}</dd>

@@ -35,7 +35,6 @@ tasks.withType(JavaCompile).configureEach {
 
 tasks.named('bootJar') { archiveFileName = 'sporthub.jar' }
 
-// Tùy chọn đóng gói giống Docker khi kiểm tra local: build frontend trước.
 tasks.named('processResources') {
     if (project.hasProperty('withFrontend')) {
         from('../app_frontend/dist') { into 'static' }

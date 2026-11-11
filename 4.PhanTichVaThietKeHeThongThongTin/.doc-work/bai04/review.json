@@ -1,0 +1,128 @@
+{
+  "file": "D:\\Workspace\\PersonalProject\\HK6\\PhanTichVaThietKeHeThongThongTin\\2026-11-10\\N02 Nguyễn Đức Anh.docx",
+  "sha256": "609503ec0bb98a9f814501ab3856e4b1194618a140086e3c07e1e95c11d38262",
+  "pages": [
+    {
+      "page": 1,
+      "lines": 19,
+      "start": "KIỂM TRA BÀI 04: ĐẢM BẢO CHẤT LƯỢNG PHẦN MỀM",
+      "end": "danh mục phim, thể loại, phiên xem."
+    },
+    {
+      "page": 2,
+      "lines": 31,
+      "start": "2. Phân tích hệ thống",
+      "end": "mới."
+    },
+    {
+      "page": 3,
+      "lines": 8,
+      "start": "2.3. Biểu đồ hành động cho hai chức năng",
+      "end": "yêu cầu bị lỗi, người dùng có thể giữ bộ lọc và nhấn Thử lại."
+    },
+    {
+      "page": 4,
+      "lines": 8,
+      "start": "2.3. Biểu đồ hành động – Xem phim (tiếp)",
+      "end": "muốn xem lại."
+    },
+    {
+      "page": 5,
+      "lines": 5,
+      "start": "2.4. Biểu đồ trình tự mức phân tích cho hai chức năng",
+      "end": "Mũi tên nét đứt là phản hồi."
+    },
+    {
+      "page": 6,
+      "lines": 18,
+      "start": "2.5. Biểu đồ lớp thực thể cho hai chức năng",
+      "end": "đầu/kết thúc."
+    },
+    {
+      "page": 7,
+      "lines": 29,
+      "start": "3.2. Thiết kế cơ sở dữ liệu",
+      "end": "WHERE session_id = :sid AND owner_key_hash = :hash;"
+    },
+    {
+      "page": 8,
+      "lines": 12,
+      "start": "3.4. Thiết kế giao diện cho hai chức năng",
+      "end": "Xem lại; nút Quay lại đưa người dùng về danh sách phim."
+    },
+    {
+      "page": 9,
+      "lines": 10,
+      "start": "4. Biểu đồ thành phần cho hệ thống",
+      "end": "liệu trên volume movie-data."
+    },
+    {
+      "page": 10,
+      "lines": 20,
+      "start": "PHẦN 2. KIỂM THỬ CHỨC NĂNG",
+      "end": "kiện tìm kiếm và số trang đã chọn."
+    },
+    {
+      "page": 11,
+      "lines": 30,
+      "start": "Câu 2. Dùng kỹ thuật bảng quyết định để xác định test cases",
+      "end": "đến bình minh."
+    },
+    {
+      "page": 12,
+      "lines": 40,
+      "start": "Câu 3. Dùng kỹ thuật lớp tương đương để xác định test cases",
+      "end": " chặn được gửi trực tiếp đến GET /api/movies để kiểm tra phía máy chủ."
+    },
+    {
+      "page": 13,
+      "lines": 41,
+      "start": "Câu 4. Dùng kỹ thuật giá trị biên để xác định test cases",
+      "end": "phân biệt danh sách rỗng với lỗi tham số."
+    },
+    {
+      "page": 14,
+      "lines": 18,
+      "start": "Câu 5. Dùng kỹ thuật đường thi hành cơ bản để xác định test cases",
+      "end": "; cũng bằng 6 nút quyết định + 1. Cần 7 đường độc lập cho mô hình này."
+    },
+    {
+      "page": 15,
+      "lines": 34,
+      "start": "Câu 5 (tiếp). Bảy đường thi hành độc lập và test case",
+      "end": " là độ phủ của thiết kế test case, chưa phải kết quả chạy thử website."
+    }
+  ],
+  "required_headings": [
+    "PHẦN 1.",
+    "1. ",
+    "2. ",
+    "2.1.",
+    "2.2.",
+    "2.3.",
+    "2.4.",
+    "2.5.",
+    "3. ",
+    "3.1.",
+    "3.2.",
+    "3.3.",
+    "3.4.",
+    "4. ",
+    "5. ",
+    "PHẦN 2.",
+    "Câu 1.",
+    "Câu 2.",
+    "Câu 3.",
+    "Câu 4.",
+    "Câu 5."
+  ],
+  "figures": 14,
+  "tables": 11,
+  "cfg_nodes": 15,
+  "cfg_edges": 20,
+  "independent_paths": 7,
+  "decision_combinations_checked": 16,
+  "sample_queries_checked_offline": 3,
+  "runtime_web_tests": "not executed",
+  "input_hashes_unchanged": true
+}

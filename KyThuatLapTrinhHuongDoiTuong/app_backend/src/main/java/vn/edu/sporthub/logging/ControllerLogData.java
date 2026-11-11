@@ -1,5 +1,8 @@
 package vn.edu.sporthub.logging;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.util.DefaultIndenter;
+import com.fasterxml.jackson.core.util.DefaultPrettyPrinter;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -42,8 +45,8 @@ class ControllerLogData {
         try {
             var result = mapper.createObjectNode();
             values.forEach((name, value) -> result.set(name, redact(mapper.valueToTree(value))));
-            return limit(result.toString());
-        } catch (RuntimeException e) {
+            return format(result);
+        } catch (JsonProcessingException | RuntimeException e) {
             return "[unavailable]";
         }
     }
@@ -51,8 +54,8 @@ class ControllerLogData {
     String response(Object result) {
         Object body = result instanceof ResponseEntity<?> entity ? entity.getBody() : result;
         try {
-            return limit(redact(mapper.valueToTree(body)).toString());
-        } catch (RuntimeException e) {
+            return format(redact(mapper.valueToTree(body)));
+        } catch (JsonProcessingException | RuntimeException e) {
             return "[unavailable]";
         }
     }
@@ -78,6 +81,14 @@ class ControllerLogData {
             return safe;
         }
         return node;
+    }
+
+    private String format(JsonNode node) throws JsonProcessingException {
+        var printer = new DefaultPrettyPrinter();
+        var indenter = new DefaultIndenter("  ", "\n");
+        printer.indentObjectsWith(indenter);
+        printer.indentArraysWith(indenter);
+        return limit(mapper.writer(printer).writeValueAsString(node));
     }
 
     private String limit(String text) {

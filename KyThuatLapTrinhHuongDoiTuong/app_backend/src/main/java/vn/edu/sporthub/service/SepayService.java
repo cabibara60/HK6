@@ -88,10 +88,41 @@ public class SepayService {
     }
 
     @Transactional
-    public void receive(String key, JsonNode payload) {
+    public boolean receive(String authorization, JsonNode payload) {
+        String key = authorization != null && authorization.regionMatches(true, 0, "Apikey ", 0, 7)
+                ? authorization.substring(7).trim() : null;
         if (ipnSecret.isBlank() || key == null || !MessageDigest.isEqual(
                 ipnSecret.getBytes(StandardCharsets.UTF_8), key.getBytes(StandardCharsets.UTF_8)))
             throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_IPN_KEY", "Sai khóa IPN.");
+
+        if (payload.has("transferType")) return receiveBankTransfer(payload);
+        return receiveCheckoutNotification(payload);
+    }
+
+    private boolean receiveBankTransfer(JsonNode payload) {
+        String direction = payload.path("transferType").asText();
+        if ("out".equals(direction)) return false;
+        var transaction = payload.path("id");
+        if (!"in".equals(direction) || !transaction.isIntegralNumber()
+                || !transaction.canConvertToLong() || transaction.longValue() <= 0)
+            throw ApiException.badRequest("Giao dịch ngân hàng không hợp lệ.");
+
+        String invoice = payload.path("code").asText("").trim();
+        var bookingId = payments.bookingIdForInvoice(invoice);
+        // Bank webhooks may include transfers unrelated to a SportHub invoice.
+        if (bookingId.isEmpty()) return false;
+
+        var booking = bookings.lockById(bookingId.get()).orElseThrow(ApiException::notFound);
+        var payment = payments.findByInvoice(invoice).orElseThrow(ApiException::notFound);
+        if (!matchesAmount(payload.path("transferAmount"), payment.getAmount())
+                || payment.getAmount().compareTo(booking.getTotalAmount()) != 0)
+            throw ApiException.badRequest("Số tiền chuyển khoản không khớp với đơn.");
+
+        confirmPayment(booking, payment, "bank:" + transaction.longValue());
+        return true;
+    }
+
+    private boolean receiveCheckoutNotification(JsonNode payload) {
         var order = payload.path("order");
         var transaction = payload.path("transaction");
         String invoice = order.path("order_invoice_number").asText();
@@ -110,7 +141,7 @@ public class SepayService {
                 payments.delete(payment);
             else if ((payment.getCollectedAt() != null))
                 throw ApiException.conflict("RECONCILE_VOID", "Cần đối soát giao dịch đã thu.");
-            return;
+            return true;
         }
         String transactionId = transaction.path("transaction_id").asText();
         if (!"ORDER_PAID".equals(event) || !"CAPTURED".equals(order.path("order_status").asText())
@@ -119,7 +150,12 @@ public class SepayService {
                 || !"VND".equals(transaction.path("transaction_currency").asText())
                 || !matchesAmount(transaction.path("transaction_amount"), amount) || transactionId.isBlank())
             throw ApiException.badRequest("Thông báo không xác nhận giao dịch thành công.");
-        if ((payment.getCollectedAt() != null) && transactionId.equals(payment.getTransactionId())) return;
+        confirmPayment(booking, payment, transactionId);
+        return true;
+    }
+
+    private void confirmPayment(Booking booking, Payment payment, String transactionId) {
+        if (payment.getCollectedAt() != null && transactionId.equals(payment.getTransactionId())) return;
         if (payment.getCollectedAt() != null)
             throw ApiException.conflict("PAYMENT_CONFLICT", "Cần đối soát giao dịch.");
         booking.require(BookingStatus.CHECKED_IN);

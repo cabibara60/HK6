@@ -33,6 +33,7 @@ export type Slot = {
 };
 export type Status = "CONFIRMED" | "CHECKED_IN" | "COMPLETED" | "CANCELLED";
 export type BookingSummary = {
+    equipmentRental: boolean;
     id: string;
     bookingCode: string;
     courtName: string;
@@ -42,9 +43,9 @@ export type BookingSummary = {
     paymentStatus: string;
     totalAmount: string;
 };
-export type Booking = BookingSummary & {
+export type Booking = Omit<BookingSummary, "equipmentRental"> & {
     customerId: string;
-    courtId: string;
+    courtId: string | null;
     courtAmount: string;
     rentalAmount: string;
     cancelledReason: string | null;

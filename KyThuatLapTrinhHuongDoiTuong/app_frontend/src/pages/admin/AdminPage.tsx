@@ -5,7 +5,7 @@ import { BookingTable } from "../../components/BookingTable";
 import { type BookingSummary, type Page, type Summary } from "../../types";
 import { AdminNav } from "./AdminNav";
 
-export function AdminPage() {
+export function AdminPage({ rental = false }: { rental?: boolean }) {
     const [date, setDate] = useState(today()),
         [status, setStatus] = useState(""),
         [page, setPage] = useState(0);
@@ -18,7 +18,7 @@ export function AdminPage() {
         setSummary(null);
         Promise.all([
             api<Page<BookingSummary>>(
-                "/admin/bookings?date=" +
+                (rental ? "/admin/rentals?date=" : "/admin/bookings?date=") +
                 date +
                 "&page=" +
                 page +
@@ -37,12 +37,12 @@ export function AdminPage() {
         return () => {
             live = false;
         };
-    }, [date, status, page]);
+    }, [date, status, page, rental]);
     return (
         <section className="page">
             <p className="eyebrow">QUẦY ĐIỀU HÀNH</p>
             <div className="page-heading">
-                <h1>Lịch & vận hành</h1>
+                <h1>{rental ? "Quản lý thuê dụng cụ" : "Lịch & vận hành sân"}</h1>
                 <label>
                     Ngày xem
                     <input
@@ -59,6 +59,7 @@ export function AdminPage() {
             </div>
             <AdminNav/>
             <Notice error={error}/>
+            {summary && <p className="muted small">Tổng quan toàn bộ đơn đặt sân và thuê dụng cụ trong ngày.</p>}
             {summary && (
                 <div className="metrics">
                     <div>
@@ -85,7 +86,7 @@ export function AdminPage() {
                 </div>
             )}
             <div className="section-title">
-                <h2>Danh sách đặt sân</h2>
+                <h2>{rental ? "Danh sách thuê dụng cụ" : "Danh sách đặt sân"}</h2>
                 <label>
                     <span className="sr-only">Lọc trạng thái</span>
                     <select
@@ -104,13 +105,13 @@ export function AdminPage() {
                 </label>
             </div>
             {bookings ? (
-                <BookingTable page={bookings} changePage={setPage}/>
+                <BookingTable rental={rental} page={bookings} changePage={setPage}/>
             ) : (
                 !error && <p role="status">Đang tải lịch…</p>
             )}
             <p className="muted small">
-                Mở chi tiết đơn để nhận sân, giao/trả dụng cụ, thu tiền và hoàn tất.
-                Tiền thu tính theo thời điểm nhận tiền, không theo ngày đặt sân.
+                Mở chi tiết đơn để {rental ? "giao/trả dụng cụ" : "nhận sân"}, thu tiền và hoàn tất.
+                Tiền thu tính theo thời điểm nhận tiền, không theo ngày sử dụng.
             </p>
         </section>
     );

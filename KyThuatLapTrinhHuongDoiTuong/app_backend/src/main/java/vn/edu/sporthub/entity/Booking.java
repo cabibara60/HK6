@@ -28,7 +28,6 @@ public class Booking {
     @Column(nullable = false)
     private Long customerId;
 
-    @Column(nullable = false)
     private Long courtId;
 
     @Column(nullable = false, length = 100)
@@ -85,11 +84,11 @@ public class Booking {
         b.bookingCode =
                 "SH-" + UUID.randomUUID().toString().replace("-", "").toUpperCase(Locale.ROOT);
         b.customerId = customer;
-        b.courtId = court.getId();
-        b.courtNameSnapshot = court.getName();
+        b.courtId = court == null ? null : court.getId();
+        b.courtNameSnapshot = court == null ? "Thuê dụng cụ" : court.getName();
         b.startsAt = start;
         b.endsAt = start.plusSeconds(3600);
-        b.courtPriceSnapshot = court.getHourlyPrice();
+        b.courtPriceSnapshot = court == null ? BigDecimal.ZERO : court.getHourlyPrice();
         b.requestKey = key;
         b.requestFingerprint = fingerprint;
         b.createdAt = now;
@@ -149,7 +148,9 @@ public class Booking {
     @AssertTrue(message = "Invalid Booking business values")
     private boolean isBusinessValid() {
         return startsAt != null && endsAt != null && endsAt.equals(startsAt.plusSeconds(3600))
-                && courtPriceSnapshot != null && courtPriceSnapshot.signum() > 0
+                && courtPriceSnapshot != null
+                && (courtId == null ? courtPriceSnapshot.signum() == 0 && !rentals.isEmpty()
+                                    : courtPriceSnapshot.signum() > 0)
                 && rentalSubtotal != null && rentalSubtotal.signum() >= 0
                 && totalAmount != null && totalAmount.compareTo(courtPriceSnapshot.add(rentalSubtotal)) == 0
                 && status != null;

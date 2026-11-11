@@ -1,0 +1,8 @@
+TÀI KHOẢN ĐĂNG NHẬP SPORTHUB
+
+1. Tài khoản quản trị (ADMIN)
+Email: admin@sporthub.local
+MK: admin123456
+2. Tài khoản customer 1
+Email: crawlers319@gmail.com
+MK: 12345678

@@ -1,6 +1,8 @@
 package vn.edu.sporthub.service;
 
 import vn.edu.sporthub.entity.Court;
+import vn.edu.sporthub.entity.Booking;
+import vn.edu.sporthub.entity.CourtClosure;
 import vn.edu.sporthub.repository.BookingRepository;
 import vn.edu.sporthub.repository.CourtClosureRepository;
 import vn.edu.sporthub.repository.CourtRepository;
@@ -39,15 +41,16 @@ public class AvailabilityService {
 
     @Transactional(readOnly = true)
     public List<Slot> slots(Long courtId, LocalDate date) {
-        courts.findById(courtId).filter(Court::isActive).orElseThrow(ApiException::notFound);
+        if (courtId != null)
+            courts.findById(courtId).filter(Court::isActive).orElseThrow(ApiException::notFound);
         var today = LocalDate.now(clock.withZone(BookingPolicy.ZONE));
         if (date.isBefore(today) || date.isAfter(today.plusDays(30)))
             throw ApiException.badRequest("Ngày ngoài phạm vi đặt sân.");
         var start = BookingPolicy.dayStart(date);
         var end = BookingPolicy.dayStart(date.plusDays(1));
         // Query theo cả ngày; 16 slot phía dưới chỉ xử lý trong bộ nhớ, không N+1.
-        var reserved = bookings.overlapping(courtId, start, end);
-        var closed = closures.overlapping(courtId, start, end);
+        var reserved = courtId == null ? List.<Booking>of() : bookings.overlapping(courtId, start, end);
+        var closed = courtId == null ? List.<CourtClosure>of() : closures.overlapping(courtId, start, end);
         var stock = equipment.findByActiveTrueOrderByIdAsc();
         var allocations = rentals.reservations(start, end);
         var result = new ArrayList<Slot>();

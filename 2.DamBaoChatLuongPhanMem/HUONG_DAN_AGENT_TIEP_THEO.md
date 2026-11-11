@@ -111,7 +111,7 @@ Không tự sửa source để làm các ca Pass. Không nâng kết quả sơ b
 
 Repository gốc của cả môn học: `HK6`, nhánh `main`, remote `https://github.com/nonamcabibaranani-design/HK6.git`.
 
-Trước khi bàn giao, hai commit chưa push đã vô tình đưa 67 file tự sinh, trong đó có ZIP trên 100 MB, vào lịch sử. `.gitignore` không tự xóa blob trong commit cũ. Cần dựng lại phần lịch sử **chưa công bố** từ `origin/main` với tree giữ tài liệu gốc, hướng dẫn này và các thay đổi khác của người dùng, nhưng loại toàn bộ `DamBaoChatLuongPhanMem/KetQua_BaiTapNhom_AI_Testing/`. Nhánh sao lưu chỉ giữ cục bộ, tuyệt đối không `git push --all` hoặc `--mirror` vì có thể đẩy lại blob lớn.
+Trước khi bàn giao, hai commit chưa push đã vô tình đưa 67 file tự sinh, trong đó có ZIP trên 100 MB, vào lịch sử. `.gitignore` không tự xóa blob trong commit cũ. Cần dựng lại phần lịch sử **chưa công bố** từ `origin/main` với tree giữ tài liệu gốc, hướng dẫn này và các thay đổi khác của người dùng, nhưng loại toàn bộ ``. Nhánh sao lưu chỉ giữ cục bộ, tuyệt đối không `git push --all` hoặc `--mirror` vì có thể đẩy lại blob lớn.
 
 Lần kiểm tra remote trong phiên này GitHub trả **HTTP 403, `Your account is suspended`**. Đây là trở ngại riêng với lỗi file lớn. Không đoán push đã thành công. Khi tài khoản được khôi phục hoặc người dùng đưa remote khác có quyền ghi, fetch và xác minh remote chưa tiến thêm trước khi push. Không force push vào lịch sử đã có trên remote.
 

@@ -10,7 +10,9 @@ import {
 import type { User } from "./types";
 import { api, message, refreshCsrf } from "./api";
 import { Notice } from "./components/Notice";
+import { LogoutSuccessModal } from "./components/LogoutSuccessModal";
 import { AuthPage } from "./pages/AuthPage";
+import { RentalPage } from "./pages/rentals/RentalPage";
 import { BookingPage } from "./pages/booking/BookingPage";
 import { MyBookings } from "./pages/bookings/MyBookings";
 import { BookingDetail } from "./pages/bookings/BookingDetail";
@@ -23,6 +25,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
+  const [logoutSucceeded, setLogoutSucceeded] = useState(false);
   const navigate = useNavigate();
   useEffect(() => {
     api<User>("/auth/me")
@@ -40,8 +43,10 @@ export default function App() {
       await api("/auth/logout", "POST");
       sessionStorage.removeItem("sporthub.pending");
       setUser(null);
-      await refreshCsrf();
+      setError("");
       navigate("/");
+      setLogoutSucceeded(true);
+      await refreshCsrf();
     } catch (e) {
       setError(message(e));
     }
@@ -56,6 +61,9 @@ export default function App() {
     );
   return (
     <SessionContext.Provider value={{ user, setUser }}>
+      {logoutSucceeded && (
+        <LogoutSuccessModal onClose={() => setLogoutSucceeded(false)} />
+      )}
       <div className="app-shell">
         <header className="site-header">
           <Link to="/" className="brand" aria-label="SportHub trang chủ">
@@ -66,8 +74,9 @@ export default function App() {
             <NavLink to="/" end>
               Đặt sân
             </NavLink>
+            <NavLink to="/rentals" end>Thuê dụng cụ</NavLink>
             {user?.role === "CUSTOMER" && (
-              <NavLink to="/bookings">Đơn của tôi</NavLink>
+              <><NavLink to="/bookings">Đơn đặt sân</NavLink><NavLink to="/rentals/mine">Đơn thuê dụng cụ</NavLink></>
             )}
             {user?.role === "ADMIN" && <NavLink to="/admin">Quản trị</NavLink>}
           </nav>
@@ -95,6 +104,10 @@ export default function App() {
           ) : (
             <Routes>
               <Route path="/" element={<BookingPage />} />
+              <Route path="/rentals" element={<RentalPage />} />
+              <Route path="/rentals/mine" element={protectedPage(<MyBookings key="rentals" rental />)} />
+              <Route path="/rentals/:id" element={protectedPage(<BookingDetail />)} />
+              <Route path="/admin/rentals" element={protectedPage(<AdminPage key="rentals" rental />, true)} />
               <Route path="/login" element={<AuthPage />} />
               <Route path="/register" element={<AuthPage register />} />
               <Route path="/bookings" element={protectedPage(<MyBookings />)} />

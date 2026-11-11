@@ -82,6 +82,7 @@ public record BookingView(
 
     public record Summary(
             Long id,
+            boolean equipmentRental,
             String bookingCode,
             String courtName,
             Instant startsAt,
@@ -92,6 +93,7 @@ public record BookingView(
         public static Summary from(Booking b, boolean paid) {
             return new Summary(
                     b.getId(),
+                    b.getCourtId() == null,
                     b.getBookingCode(),
                     b.getCourtNameSnapshot(),
                     b.getStartsAt(),
