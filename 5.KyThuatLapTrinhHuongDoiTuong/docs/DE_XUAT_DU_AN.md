@@ -9,7 +9,7 @@ Quyết định mới nhất 2026-11-03: bài cá nhân, giữ code đơn giản
 - Cập nhật tài liệu: 2026-11-03, múi giờ Asia/Ho_Chi_Minh.
 - Thiết kế code chi tiết: [THIET_KE_CODE.md](THIET_KE_CODE.md); trạng thái và hướng dẫn bàn giao: [context.md](context.md). Hiện vẫn ở giai đoạn tài liệu, chưa có ứng dụng triển khai.
 - Đây là tài liệu yêu cầu và bàn giao độc lập với lịch sử chat. Không cần truy cập hội thoại cũ để hiểu dự án.
-- Đường dẫn tương đối từ gốc repository: `KyThuatLapTrinhHuongDoiTuong/DE_XUAT_DU_AN.md`. Không phụ thuộc đường dẫn ổ F: của máy tác giả.
+- Đường dẫn tương đối từ gốc repository: `..`. Không phụ thuộc đường dẫn ổ F: của máy tác giả.
 - Đọc mục 1 để biết quyết định của người dùng; mục 12 để biết câu hỏi còn mở; mục 13–19 để lập kế hoạch; mục 20 để tiếp tục công việc.
 - **Đã được người dùng xác nhận:** chọn đề tài đặt sân kết hợp thuê dụng cụ; làm cá nhân; dùng Java và PostgreSQL, có frontend; để tích hợp cổng thanh toán/VNPay sang giai đoạn sau. Người dùng cũng muốn có khả năng đóng gói chạy trên máy khác.
 - **Đề xuất, chưa được duyệt:** cầu lông trước, hai vai trò, khung giờ 60 phút, React/TypeScript, Java 21/Spring Boot, cách tính giá/hủy, schema và API dưới đây. Không ghi nhận các đề xuất này thành yêu cầu đã được người dùng xác nhận.
