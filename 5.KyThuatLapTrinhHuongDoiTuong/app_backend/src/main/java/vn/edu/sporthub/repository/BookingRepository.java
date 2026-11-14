@@ -1,7 +1,7 @@
 package vn.edu.sporthub.repository;
 
 import vn.edu.sporthub.entity.Booking;
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 
 import jakarta.persistence.LockModeType;
 

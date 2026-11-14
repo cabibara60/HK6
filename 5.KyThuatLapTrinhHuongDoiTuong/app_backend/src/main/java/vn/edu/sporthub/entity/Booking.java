@@ -2,12 +2,9 @@ package vn.edu.sporthub.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.AssertTrue;
-
 import lombok.*;
-
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.exception.ApiException;
-import vn.edu.sporthub.entity.Court;
-import vn.edu.sporthub.entity.EquipmentType;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -39,13 +36,13 @@ public class Booking {
     @Column(nullable = false)
     private Instant endsAt;
 
-    @Column(nullable = false, precision = 14, scale = 0)
+    @Column(nullable = false, precision = 14)
     private BigDecimal courtPriceSnapshot;
 
-    @Column(nullable = false, precision = 14, scale = 0)
+    @Column(nullable = false, precision = 14)
     private BigDecimal rentalSubtotal;
 
-    @Column(nullable = false, precision = 14, scale = 0)
+    @Column(nullable = false, precision = 14)
     private BigDecimal totalAmount;
 
     @Enumerated(EnumType.STRING)
@@ -145,12 +142,13 @@ public class Booking {
         status = BookingStatus.COMPLETED;
         completedAt = now;
     }
+
     @AssertTrue(message = "Invalid Booking business values")
     private boolean isBusinessValid() {
         return startsAt != null && endsAt != null && endsAt.equals(startsAt.plusSeconds(3600))
                 && courtPriceSnapshot != null
                 && (courtId == null ? courtPriceSnapshot.signum() == 0 && !rentals.isEmpty()
-                                    : courtPriceSnapshot.signum() > 0)
+                : courtPriceSnapshot.signum() > 0)
                 && rentalSubtotal != null && rentalSubtotal.signum() >= 0
                 && totalAmount != null && totalAmount.compareTo(courtPriceSnapshot.add(rentalSubtotal)) == 0
                 && status != null;

@@ -11,7 +11,7 @@ import vn.edu.sporthub.dto.CatalogInput.ClosureInput;
 import vn.edu.sporthub.dto.CatalogInput.CourtInput;
 import vn.edu.sporthub.dto.CatalogInput.EquipmentInput;
 import vn.edu.sporthub.dto.PageResponse;
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.security.AccountPrincipal;
 import vn.edu.sporthub.service.BookingQueryService;
 import vn.edu.sporthub.service.BookingService;

@@ -4,7 +4,7 @@ import vn.edu.sporthub.dto.BookingRequest;
 import vn.edu.sporthub.dto.BookingView;
 import vn.edu.sporthub.dto.request.RentalRequest;
 import vn.edu.sporthub.entity.Booking;
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.entity.EquipmentType;
 import vn.edu.sporthub.repository.BookingRepository;
 import vn.edu.sporthub.repository.CourtClosureRepository;

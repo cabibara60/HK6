@@ -1,4 +1,4 @@
-package vn.edu.sporthub.entity;
+package vn.edu.sporthub.constant.enums;
 
 public enum BookingStatus {
     CONFIRMED,

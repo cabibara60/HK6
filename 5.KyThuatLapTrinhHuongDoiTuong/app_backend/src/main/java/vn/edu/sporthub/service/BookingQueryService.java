@@ -3,7 +3,7 @@ package vn.edu.sporthub.service;
 import vn.edu.sporthub.dto.BookingView;
 import vn.edu.sporthub.dto.PageResponse;
 import vn.edu.sporthub.entity.Booking;
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.exception.ApiException;
 import vn.edu.sporthub.repository.BookingRepository;
 

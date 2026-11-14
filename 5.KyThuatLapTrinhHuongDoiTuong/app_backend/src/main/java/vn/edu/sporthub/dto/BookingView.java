@@ -1,7 +1,7 @@
 package vn.edu.sporthub.dto;
 
 import vn.edu.sporthub.entity.Booking;
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.service.BookingPolicy;
 import vn.edu.sporthub.security.AccountPrincipal;
 

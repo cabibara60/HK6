@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import vn.edu.sporthub.dto.BookingView;
 import vn.edu.sporthub.dto.PageResponse;
 import vn.edu.sporthub.dto.request.RentalRequest;
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.security.AccountPrincipal;
 import vn.edu.sporthub.service.AvailabilityService;
 import vn.edu.sporthub.service.BookingQueryService;

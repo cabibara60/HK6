@@ -1,6 +1,6 @@
 package vn.edu.sporthub.service;
 
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.entity.Payment;
 import vn.edu.sporthub.repository.BookingRepository;
 import vn.edu.sporthub.repository.PaymentRepository;

@@ -2,15 +2,13 @@ package vn.edu.sporthub.service;
 
 import org.springframework.stereotype.Service;
 
-import vn.edu.sporthub.entity.BookingStatus;
+import vn.edu.sporthub.constant.enums.BookingStatus;
 import vn.edu.sporthub.repository.BookingRepository;
 import vn.edu.sporthub.repository.RentalRepository;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.*;
-
 import vn.edu.sporthub.repository.PaymentRepository;
 
 import java.math.BigDecimal;
