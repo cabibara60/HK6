@@ -109,6 +109,11 @@ public class AdminController {
         return payments.collect(actor.id(), id);
     }
 
+    @PostMapping("/bookings/{id}/confirm-sepay")
+    PaymentService.Receipt confirmSepay(@AuthenticationPrincipal AccountPrincipal actor, @PathVariable Long id) {
+        return payments.confirmSepay(actor, id);
+    }
+
     @GetMapping("/summary")
     public DashboardService.Summary summary(@RequestParam(required = false) LocalDate date) {
         return service.summary(date);

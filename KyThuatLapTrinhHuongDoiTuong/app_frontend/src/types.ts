@@ -37,13 +37,14 @@ export type BookingSummary = {
     id: string;
     bookingCode: string;
     courtName: string;
+    createdAt: string;
     startsAt: string;
     endsAt: string;
     status: Status;
     paymentStatus: string;
     totalAmount: string;
 };
-export type Booking = Omit<BookingSummary, "equipmentRental"> & {
+export type Booking = Omit<BookingSummary, "equipmentRental" | "createdAt"> & {
     customerId: string;
     courtId: string | null;
     courtAmount: string;

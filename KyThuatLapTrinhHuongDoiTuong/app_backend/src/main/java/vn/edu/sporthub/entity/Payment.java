@@ -38,13 +38,22 @@ public class Payment {
     private String transactionId;
 
     public static Payment pendingSepay(Booking booking) {
-        var payment = new Payment(booking, null, null, PaymentMethod.SEPAY);
-        payment.invoice = java.util.UUID.randomUUID().toString().replace("-", "");
-        return payment;
+        return new Payment(booking, null, null, PaymentMethod.SEPAY);
+    }
+
+    public void assignSepayInvoice() {
+        if (id == null || id > 99_999_999L)
+            throw new IllegalStateException("Không thể tạo mã thanh toán SePay.");
+        invoice = "sport" + String.format(java.util.Locale.ROOT, "%08d", id);
     }
 
     public void confirmSepay(String transactionId, Instant now) {
         this.transactionId = transactionId;
+        this.collectedAt = now;
+    }
+
+    public void confirmSepayManually(Long collector, Instant now) {
+        this.collectedBy = collector;
         this.collectedAt = now;
     }
 

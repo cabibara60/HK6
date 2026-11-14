@@ -1,12 +1,17 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, dateTime, message, money, statusName, time } from "../../api";
 import { Notice } from "../../components/Notice";
+import { PaymentBadge } from "../../components/PaymentBadge";
 import { useSession } from "../../session";
 import type { Booking } from "../../types";
 
+type SepayQr = { qrUrl: string; bank: string; account: string; amount: number; description: string };
+
 export function BookingDetail() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
+  const paymentResult = searchParams.get("sepay");
   const { user } = useSession();
   const [booking, setBooking] = useState<Booking | null>(null),
     [error, setError] = useState(""),
@@ -16,6 +21,15 @@ export function BookingDetail() {
     [revision, setRevision] = useState(0);
   const [vnpayEnabled, setVnpayEnabled] = useState(false);
   const [sepayEnabled, setSepayEnabled] = useState(false);
+  const [sepayQr, setSepayQr] = useState<SepayQr | null>(null);
+  const qrRequestedFor = useRef<string | null>(null);
+  const activeId = useRef(id);
+  activeId.current = id;
+  useEffect(() => {
+    qrRequestedFor.current = null;
+    setSepayQr(null);
+    setBusy(false);
+  }, [id]);
   useEffect(() => {
     if (user?.role === "CUSTOMER")
       api<boolean>("/sepay/enabled").then(setSepayEnabled).catch(() => setSepayEnabled(false));
@@ -30,25 +44,18 @@ export function BookingDetail() {
     setError("");
     try {
       if (provider === "sepay") {
-        const checkout = await api<{ action: string; fields: Record<string,string> }>(
+        const checkout = await api<SepayQr>(
           "/bookings/" + id + "/sepay", "POST");
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = checkout.action;
-        for (const [name, value] of Object.entries(checkout.fields)) {
-          const input = document.createElement("input");
-          input.type = "hidden";
-          input.name = name;
-          input.value = value;
-          form.appendChild(input);
-        }
-        document.body.appendChild(form);
-        form.submit();
+        if (activeId.current !== id) return;
+        setSepayQr(checkout);
+        setBusy(false);
+        setRevision(r => r + 1);
         return;
       }
       const { url } = await api<{ url: string }>("/bookings/" + id + "/vnpay", "POST");
       window.location.assign(url);
     } catch (e) {
+      if (activeId.current !== id) return;
       setError(message(e));
       setBusy(false);
     }
@@ -57,19 +64,45 @@ export function BookingDetail() {
     "check-in": booking?.courtId === null ? "Giao dụng cụ" : booking?.rentalItems.length ? "Nhận sân & giao dụng cụ" : "Nhận sân",
     "return-equipment": "Đã nhận trả toàn bộ",
     "collect-cash": "Xác nhận đã thu đủ tiền",
+    "confirm-sepay": "Đã nhận tiền",
     complete: "Hoàn tất đơn",
     cancel: "Hủy đơn",
   };
   useEffect(() => {
     let live = true;
-    api<Booking>("/bookings/" + id)
-      .then((b) => live && setBooking(b))
-      .catch((e) => live && setError(message(e)));
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let remaining = 30;
+    async function load() {
+      try {
+        const current = await api<Booking>("/bookings/" + id);
+        if (!live) return;
+        setBooking(current);
+        setError("");
+        if (remaining-- > 0 && current.status !== "CANCELLED" && current.paymentStatus !== "PAID"
+            && (current.paymentStatus === "PENDING" || paymentResult === "success")) {
+          timer = setTimeout(load, 2000);
+        }
+      } catch (e) {
+        if (live) setError(message(e));
+      }
+    }
+    void load();
     return () => {
       live = false;
+      clearTimeout(timer);
     };
-  }, [id, revision]);
+  }, [id, revision, paymentResult]);
+  useEffect(() => {
+    if (!id || !booking || String(booking.id) !== id || user?.role !== "CUSTOMER" || !sepayEnabled
+        || !["CONFIRMED", "CHECKED_IN"].includes(booking.status)
+        || booking.paymentStatus === "PAID" || qrRequestedFor.current === id) return;
+    qrRequestedFor.current = id;
+    void payOnline("sepay");
+  }, [id, booking?.id, booking?.status, booking?.paymentStatus, user?.role, sepayEnabled]);
   async function act(action: string) {
+    if (action === "confirm-sepay" && booking && !window.confirm(
+      "Đã thực nhận đủ " + money(booking.totalAmount) + " qua SePay?",
+    )) return;
     if (
       action === "collect-cash" &&
       !window.confirm(
@@ -90,7 +123,7 @@ export function BookingDetail() {
         action === "cancel" ? { reason } : undefined,
       );
       setBooking(await api<Booking>("/bookings/" + id));
-      setSuccess("Đã cập nhật đơn.");
+      setSuccess(action === "confirm-sepay" ? "Đã ghi nhận thanh toán." : "Đã cập nhật đơn.");
     } catch (e) {
       setError(message(e));
       setRevision((r) => r + 1);
@@ -127,9 +160,7 @@ export function BookingDetail() {
                 {dateTime(booking.startsAt)} – {time(booking.endsAt)}
               </h2>
               <p>
-                {booking.paymentStatus === "PAID"
-                  ? "Đã thanh toán"
-                  : (booking.courtId === null ? "Chưa thu tiền · thanh toán khi nhận dụng cụ" : "Chưa thu tiền · thanh toán khi nhận sân")}
+                <PaymentBadge status={booking.paymentStatus} />
               </p>
               {booking.rentalItems.length > 0 && <h3>{booking.courtId === null ? "Dụng cụ thuê" : "Dụng cụ kèm theo đơn cũ"}</h3>}
 
@@ -153,14 +184,40 @@ export function BookingDetail() {
             </section>
             <aside className="panel">
               <h2>Thanh toán & thao tác</h2>
-              {(new URLSearchParams(window.location.search).has("vnp_TxnRef") || new URLSearchParams(window.location.search).has("sepay")) && booking.paymentStatus !== "PAID" && (
-                <p role="status">Đơn chưa ghi nhận thanh toán. <button onClick={() => setRevision(r => r + 1)}>Kiểm tra lại</button></p>
+              {(searchParams.has("vnp_TxnRef") || paymentResult || booking.paymentStatus === "PENDING") && (
+                <p role="status">
+                  {booking.paymentStatus === "PAID"
+                    ? "Thanh toán đã được xác nhận."
+                    : booking.status === "CANCELLED"
+                      ? "Đơn đã hủy."
+                    : paymentResult === "cancel"
+                      ? "Bạn đã quay lại từ trang thanh toán. Có thể tiếp tục thanh toán hoặc kiểm tra trạng thái đơn."
+                      : paymentResult === "error"
+                        ? "Cổng thanh toán báo lỗi. Hãy kiểm tra trạng thái đơn trước khi thử lại."
+                        : "Đơn đang chờ xác nhận thanh toán."}
+                </p>
               )}
-              {vnpayEnabled && user?.role === "CUSTOMER" && booking.status === "CHECKED_IN" && booking.paymentStatus !== "PAID" && (
+              {vnpayEnabled && user?.role === "CUSTOMER" && booking.status === "CHECKED_IN" && booking.paymentStatus === "UNPAID" && (
                 <button onClick={() => payOnline("vnpay")} disabled={busy}>Thanh toán qua VNPAY Sandbox</button>
               )}
-              {sepayEnabled && user?.role === "CUSTOMER" && booking.status === "CHECKED_IN" && booking.paymentStatus !== "PAID" && (
-                <button onClick={() => payOnline("sepay")} disabled={busy}>Thanh toán qua SePay Sandbox</button>
+              {sepayEnabled && user?.role === "CUSTOMER" && ["CONFIRMED", "CHECKED_IN"].includes(booking.status) && booking.paymentStatus !== "PAID" && !sepayQr && (
+                <button onClick={() => payOnline("sepay")} disabled={busy}>
+                  {busy ? "Đang tải mã QR…" : "Tải lại mã QR"}
+                </button>
+              )}
+              {sepayQr && booking.paymentStatus !== "PAID" && booking.status !== "CANCELLED" && (
+                <section className="payment-qr" aria-label="Thông tin chuyển khoản">
+                  <img src={sepayQr.qrUrl} alt="Mã QR chuyển khoản" />
+                  <p>Ngân hàng: {sepayQr.bank}</p>
+                  <p>Số tài khoản: {sepayQr.account}</p>
+                  <p>Số tiền: {money(sepayQr.amount)}</p>
+                  <p>Nội dung: {sepayQr.description}</p>
+                </section>
+              )}
+              {(searchParams.has("vnp_TxnRef") || paymentResult || booking.paymentStatus === "PENDING") && booking.paymentStatus !== "PAID" && (
+                <div className="payment-check">
+                  <button disabled={busy} onClick={() => setRevision(r => r + 1)}>Kiểm tra thanh toán</button>
+                </div>
               )}
               <dl className="costs">
                 {booking.courtId !== null && <div>

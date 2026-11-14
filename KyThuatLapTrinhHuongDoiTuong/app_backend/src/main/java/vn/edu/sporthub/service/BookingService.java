@@ -160,6 +160,8 @@ public class BookingService {
         b.require(BookingStatus.CONFIRMED);
         if (payments.existsByBookingIdAndCollectedAtIsNotNull(id))
             throw ApiException.conflict("ALREADY_PAID", "Không thể hủy đơn đã thu tiền.");
+        if (!actor.admin() && payments.findByBookingId(id).filter(p -> p.getCollectedAt() == null).isPresent())
+            throw ApiException.conflict("SEPAY_PENDING", "Đơn đang chờ kết quả thanh toán SePay.");
         if (!actor.admin() && !BookingPolicy.canCancel(b.getStartsAt(), clock.instant()))
             throw ApiException.conflict(
                     "CANCELLATION_CLOSED", "Chỉ được hủy trước giờ đặt ít nhất 120 phút.");
@@ -223,7 +225,10 @@ public class BookingService {
     }
 
     private BookingView view(Booking b, AccountPrincipal actor) {
-        return BookingView.from(b, payments.existsByBookingIdAndCollectedAtIsNotNull(b.getId()), actor, clock.instant());
+        var payment = payments.findByBookingId(b.getId());
+        boolean paid = payment.filter(p -> p.getCollectedAt() != null).isPresent();
+        boolean pending = payment.filter(p -> p.getCollectedAt() == null).isPresent();
+        return BookingView.from(b, paid, pending, actor, clock.instant());
     }
 
     private static Map<Long, Long> usage(List<RentalRepository.Usage> rows) {

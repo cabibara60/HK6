@@ -8,9 +8,12 @@ import vn.edu.sporthub.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 
 import vn.edu.sporthub.exception.ApiException;
+import vn.edu.sporthub.constant.enums.PaymentMethod;
+import vn.edu.sporthub.security.AccountPrincipal;
 
 import java.math.BigDecimal;
 import java.time.*;
@@ -21,7 +24,6 @@ public class PaymentService {
     private final BookingRepository bookings;
     private final PaymentRepository payments;
     private final Clock clock;
-    private final VnpayService vnpay;
     private final SepayService sepay;
 
     public record Receipt(
@@ -44,7 +46,23 @@ public class PaymentService {
             return Receipt.from(p);
         }
         b.require(BookingStatus.CHECKED_IN);
-        if (vnpay.hasPending(id)) throw ApiException.conflict("VNPAY_PENDING", "Đơn đang chờ kết quả VNPAY.");
         return Receipt.from(payments.save(new Payment(b, admin, clock.instant())));
+    }
+
+    @Transactional(timeout = 15)
+    public Receipt confirmSepay(AccountPrincipal actor, Long id) {
+        if (!actor.admin())
+            throw new ApiException(HttpStatus.FORBIDDEN, "FORBIDDEN", "Chỉ admin được xác nhận nhận tiền.");
+        var booking = bookings.lockById(id).orElseThrow(ApiException::notFound);
+        var payment = payments.findByBookingId(id)
+                .orElseThrow(() -> ApiException.conflict("NO_SEPAY_PAYMENT", "Đơn chưa có hóa đơn SePay."));
+        if (payment.getMethod() != PaymentMethod.SEPAY || payment.getInvoice() == null
+                || payment.getAmount().compareTo(booking.getTotalAmount()) != 0)
+            throw ApiException.conflict("PAYMENT_CONFLICT", "Thông tin thanh toán SePay không khớp với đơn.");
+        if (payment.getCollectedAt() != null) return Receipt.from(payment);
+        if (booking.getStatus() != BookingStatus.CONFIRMED && booking.getStatus() != BookingStatus.CHECKED_IN)
+            throw ApiException.conflict("INVALID_STATE", "Trạng thái đơn không cho phép xác nhận nhận tiền.");
+        payment.confirmSepayManually(actor.id(), clock.instant());
+        return Receipt.from(payment);
     }
 }

@@ -72,7 +72,7 @@ public class ApiExceptionHandler {
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> unexpected(Exception e) {
         var error = ApiError.of("INTERNAL_ERROR", "Không thể xử lý yêu cầu lúc này.");
-        log.error("Request {} failed: {}", error.requestId(), e.getClass().getSimpleName());
+        log.error("Request {} failed", error.requestId(), e);
         return ResponseEntity.internalServerError().body(error);
     }
 }

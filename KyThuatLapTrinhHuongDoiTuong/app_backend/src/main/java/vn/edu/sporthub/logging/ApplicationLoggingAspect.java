@@ -1,7 +1,5 @@
 package vn.edu.sporthub.logging;
 
-import java.util.Arrays;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.JoinPoint;
@@ -46,12 +44,7 @@ public class ApplicationLoggingAspect {
     void failure(JoinPoint point, Throwable failure) {
         var level = failure instanceof ApiException api && api.getStatus().is4xxClientError()
                 ? log.atWarn() : log.atError();
-        var origin = Arrays.stream(failure.getStackTrace())
-                .filter(frame -> frame.getClassName().startsWith("vn.edu.sporthub."))
-                .findFirst().orElse(null);
-        // SQL and integration exception messages can contain credentials or payment data.
-        level.log("Failure {} {} exception={} origin={}", route(), point.getSignature().toShortString(),
-                failure.getClass().getSimpleName(), origin);
+        level.setCause(failure).log("Failure {} {}", route(), point.getSignature().toShortString());
     }
 
     private String route() {

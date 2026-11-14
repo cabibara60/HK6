@@ -1,19 +1,16 @@
 package vn.edu.sporthub.service;
 
 import java.math.BigDecimal;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.time.Clock;
 import java.util.*;
-import java.util.stream.Collectors;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.edu.sporthub.entity.*;
@@ -24,21 +21,22 @@ import vn.edu.sporthub.security.AccountPrincipal;
 @Service
 @RequiredArgsConstructor
 public class SepayService {
-    private final JdbcTemplate db;
     private final BookingRepository bookings;
     private final PaymentRepository payments;
     private final Clock clock;
 
-    @Value("${sepay.merchant-id}") private String merchant;
-    @Value("${sepay.secret-key}") private String secret;
-    @Value("${sepay.ipn-secret}") private String ipnSecret;
-    @Value("${sepay.public-base-url}") private String baseUrl;
-
+    @Value("${sepay.bank}")
+    private String bank;
+    @Value("${sepay.account}")
+    private String account;
+    @Value("${sepay.ipn-secret}")
+    private String ipnSecret;
     public boolean enabled() {
-        return !merchant.isBlank() && !secret.isBlank() && !ipnSecret.isBlank() && !baseUrl.isBlank();
+        return !bank.isBlank() && !account.isBlank() && !ipnSecret.isBlank();
     }
 
-    public record Checkout(String action, Map<String,String> fields) {}
+    public record Checkout(String qrUrl, String bank, String account, BigDecimal amount, String description) {
+    }
 
     void requireNoPending(Long id) {
         if (payments.findByBookingId(id).filter(p -> p.getCollectedAt() == null).isPresent())
@@ -49,53 +47,41 @@ public class SepayService {
     public Checkout checkout(AccountPrincipal actor, Long id) {
         var booking = bookings.lockById(id).orElseThrow(ApiException::notFound);
         if (!booking.getCustomerId().equals(actor.id())) throw ApiException.notFound();
-        booking.require(BookingStatus.CHECKED_IN);
+        requirePayable(booking);
         if (!enabled()) throw ApiException.badRequest("Chưa cấu hình SePay Sandbox.");
-        if (payments.existsByBookingIdAndCollectedAtIsNotNull(id)) throw ApiException.conflict("PAID", "Đơn đã thu tiền.");
-        if (Boolean.TRUE.equals(db.queryForObject("select to_regclass('vnpay_attempts') is not null", Boolean.class)) && Boolean.TRUE.equals(db.queryForObject(
-                "select exists(select 1 from vnpay_attempts where booking_id=? and status='PENDING')", Boolean.class, id)))
-            throw ApiException.conflict("VNPAY_PENDING", "Đơn đang chờ kết quả VNPAY.");
+        if (payments.existsByBookingIdAndCollectedAtIsNotNull(id))
+            throw ApiException.conflict("PAID", "Đơn đã thu tiền.");
         var payment = payments.findByBookingId(id)
-                .orElseGet(() -> payments.save(Payment.pendingSepay(booking)));
+                .orElseGet(() -> {
+                    var created = payments.save(Payment.pendingSepay(booking));
+                    created.assignSepayInvoice();
+                    return created;
+                });
         String invoice = payment.getInvoice();
-        String back = baseUrl.replaceAll("/+$", "") + "/bookings/" + id + "?sepay=";
-        var fields = new LinkedHashMap<String,String>();
-        fields.put("order_amount", booking.getTotalAmount().toBigIntegerExact().toString());
-        fields.put("merchant", merchant);
-        fields.put("currency", "VND");
-        fields.put("operation", "PURCHASE");
-        fields.put("order_description", "Thanh toan don dat san " + id);
-        fields.put("order_invoice_number", invoice);
-        fields.put("customer_id", actor.id().toString());
-        fields.put("payment_method", "BANK_TRANSFER");
-        fields.put("success_url", back + "success");
-        fields.put("error_url", back + "error");
-        fields.put("cancel_url", back + "cancel");
-        fields.put("signature", signature(fields));
-        return new Checkout("https://pay-sandbox.sepay.vn/v1/checkout/init", fields);
-    }
-
-    private String signature(Map<String,String> fields) {
-        String data = fields.entrySet().stream().map(e -> e.getKey() + "=" + e.getValue())
-                .collect(Collectors.joining(","));
-        try {
-            var mac = Mac.getInstance("HmacSHA256");
-            mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
-            return Base64.getEncoder().encodeToString(mac.doFinal(data.getBytes(StandardCharsets.UTF_8)));
-        } catch (GeneralSecurityException e) {
-            throw new IllegalStateException(e);
-        }
+        if (invoice == null || !invoice.matches("(?i)(sport[0-9]{8}|dh[0-9]{6,8})"))
+            throw ApiException.conflict("SEPAY_OLD_ORDER", "Mã thanh toán cũ không hỗ trợ QR. Vui lòng liên hệ quản trị viên để xử lý đơn.");
+        if (payment.getAmount().compareTo(booking.getTotalAmount()) != 0)
+            throw ApiException.conflict("PAYMENT_CONFLICT", "Số tiền thanh toán không khớp với đơn.");
+        String description = "Thanh toan don hang " + invoice;
+        String qrUrl = "https://vietqr.app/img?bank=" + URLEncoder.encode(bank, StandardCharsets.UTF_8)
+                + "&acc=" + URLEncoder.encode(account, StandardCharsets.UTF_8)
+                + "&amount=" + booking.getTotalAmount().toBigIntegerExact()
+                + "&des=" + URLEncoder.encode(description, StandardCharsets.UTF_8)
+                + "&template=compact";
+        return new Checkout(qrUrl, bank, account, booking.getTotalAmount(), description);
     }
 
     @Transactional
-    public boolean receive(String authorization, JsonNode payload) {
-        String key = authorization != null && authorization.regionMatches(true, 0, "Apikey ", 0, 7)
-                ? authorization.substring(7).trim() : null;
+    public boolean receive(String authorization, String secretKey, JsonNode payload) {
+        boolean bankTransfer = payload.has("transferType");
+        String key = !bankTransfer && secretKey != null ? secretKey
+                : (authorization != null && authorization.regionMatches(true, 0, "Apikey ", 0, 7)
+                    ? authorization.substring(7).trim() : null);
         if (ipnSecret.isBlank() || key == null || !MessageDigest.isEqual(
                 ipnSecret.getBytes(StandardCharsets.UTF_8), key.getBytes(StandardCharsets.UTF_8)))
             throw new ApiException(HttpStatus.UNAUTHORIZED, "INVALID_IPN_KEY", "Sai khóa IPN.");
 
-        if (payload.has("transferType")) return receiveBankTransfer(payload);
+        if (bankTransfer) return receiveBankTransfer(payload);
         return receiveCheckoutNotification(payload);
     }
 
@@ -113,7 +99,7 @@ public class SepayService {
         if (bookingId.isEmpty()) return false;
 
         var booking = bookings.lockById(bookingId.get()).orElseThrow(ApiException::notFound);
-        var payment = payments.findByInvoice(invoice).orElseThrow(ApiException::notFound);
+        var payment = payments.findByInvoiceIgnoreCase(invoice).orElseThrow(ApiException::notFound);
         if (!matchesAmount(payload.path("transferAmount"), payment.getAmount())
                 || payment.getAmount().compareTo(booking.getTotalAmount()) != 0)
             throw ApiException.badRequest("Số tiền chuyển khoản không khớp với đơn.");
@@ -128,7 +114,7 @@ public class SepayService {
         String invoice = order.path("order_invoice_number").asText();
         var bookingId = payments.bookingIdForInvoice(invoice).orElseThrow(ApiException::notFound);
         var booking = bookings.lockById(bookingId).orElseThrow(ApiException::notFound);
-        var payment = payments.findByInvoice(invoice).orElseThrow(ApiException::notFound);
+        var payment = payments.findByInvoiceIgnoreCase(invoice).orElseThrow(ApiException::notFound);
         var amount = payment.getAmount();
         if (!"VND".equals(order.path("order_currency").asText())
                 || !matchesAmount(order.path("order_amount"), amount) || amount.compareTo(booking.getTotalAmount()) != 0)
@@ -155,11 +141,17 @@ public class SepayService {
     }
 
     private void confirmPayment(Booking booking, Payment payment, String transactionId) {
-        if (payment.getCollectedAt() != null && transactionId.equals(payment.getTransactionId())) return;
+        if (payment.getCollectedAt() != null
+                && (payment.getCollectedBy() != null || transactionId.equals(payment.getTransactionId()))) return;
         if (payment.getCollectedAt() != null)
             throw ApiException.conflict("PAYMENT_CONFLICT", "Cần đối soát giao dịch.");
-        booking.require(BookingStatus.CHECKED_IN);
+        requirePayable(booking);
         payment.confirmSepay(transactionId, clock.instant());
+    }
+
+    private static void requirePayable(Booking booking) {
+        if (booking.getStatus() != BookingStatus.CONFIRMED && booking.getStatus() != BookingStatus.CHECKED_IN)
+            throw ApiException.conflict("INVALID_STATE", "Trạng thái đơn không cho phép thanh toán.");
     }
 
     private static boolean matchesAmount(JsonNode value, BigDecimal expected) {

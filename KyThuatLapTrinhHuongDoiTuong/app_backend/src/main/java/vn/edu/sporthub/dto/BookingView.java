@@ -35,19 +35,21 @@ public record BookingView(
             BigDecimal lineTotal) {
     }
 
-    public static BookingView from(Booking b, boolean paid,
+    public static BookingView from(Booking b, boolean paid, boolean pending,
                                    AccountPrincipal actor, Instant now) {
         var actions = new ArrayList<String>();
         if (b.getStatus() == BookingStatus.CONFIRMED
                 && !paid
-                && (actor.admin() || BookingPolicy.canCancel(b.getStartsAt(), now)))
+                && (actor.admin() || (!pending && BookingPolicy.canCancel(b.getStartsAt(), now))))
             actions.add("cancel");
         if (actor.admin()) {
+            if (pending && (b.getStatus() == BookingStatus.CONFIRMED || b.getStatus() == BookingStatus.CHECKED_IN))
+                actions.add("confirm-sepay");
             if (b.getStatus() == BookingStatus.CONFIRMED
                     && BookingPolicy.canCheckIn(b.getStartsAt(), b.getEndsAt(), now))
                 actions.add("check-in");
             if (b.getStatus() == BookingStatus.CHECKED_IN) {
-                if (!paid) actions.add("collect-cash");
+                if (!paid && !pending) actions.add("collect-cash");
                 if (!b.allReturned()) actions.add("return-equipment");
                 if (paid && b.allReturned()) actions.add("complete");
             }
@@ -61,7 +63,7 @@ public record BookingView(
                 b.getStartsAt(),
                 b.getEndsAt(),
                 b.getStatus(),
-                paid ? "PAID" : "UNPAID",
+                paid ? "PAID" : pending && b.getStatus() != BookingStatus.CANCELLED ? "PENDING" : "UNPAID",
                 b.getCourtPriceSnapshot(),
                 b.getRentalSubtotal(),
                 b.getTotalAmount(),
@@ -86,6 +88,7 @@ public record BookingView(
             boolean equipmentRental,
             String bookingCode,
             String courtName,
+            Instant createdAt,
             Instant startsAt,
             Instant endsAt,
             BookingStatus status,
@@ -98,6 +101,7 @@ public record BookingView(
                     b.getCourtId() == null,
                     b.getBookingCode(),
                     b.getCourtNameSnapshot(),
+                    b.getCreatedAt(),
                     b.getStartsAt(),
                     b.getEndsAt(),
                     b.getStatus(),

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { dateTime, money, statusName } from "../api";
 import { type BookingSummary, type Page } from "../types";
+import { PaymentBadge } from "./PaymentBadge";
 
 export function BookingTable({
   page,
@@ -31,6 +32,7 @@ export function BookingTable({
                   <Link className="code-link" to={(b.equipmentRental ? "/rentals/" : "/bookings/") + b.id}>
                     {b.bookingCode.slice(0, 11)}…
                   </Link>
+                  <small>Tạo: {dateTime(b.createdAt)}</small>
                 </td>
                 <td>
                   <strong>{b.courtName}</strong>
@@ -41,7 +43,7 @@ export function BookingTable({
                     {statusName[b.status]}
                   </span>
                 </td>
-                <td>{b.paymentStatus === "PAID" ? "Đã thu" : "Chưa thu"}</td>
+                <td><PaymentBadge status={b.paymentStatus} /></td>
                 <td className="amount">{money(b.totalAmount)}</td>
               </tr>
             ))}

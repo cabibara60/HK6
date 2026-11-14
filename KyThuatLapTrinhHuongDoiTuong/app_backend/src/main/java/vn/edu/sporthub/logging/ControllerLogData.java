@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 
 import java.lang.reflect.Method;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Set;
 
 import lombok.RequiredArgsConstructor;
@@ -21,9 +22,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Component
 @RequiredArgsConstructor
 class ControllerLogData {
-    private static final int MAX_LENGTH = 2048;
     private static final Set<String> INVISIBLE_FIELDS = Set.of(
-            "passwordHash");
+            "passwordhash", "password", "currentpassword", "oldpassword", "newpassword", "confirmpassword",
+            "secret", "secretkey", "ipnsecret", "apikey", "authorization", "accesstoken", "refreshtoken");
 
     private final ObjectMapper mapper;
 
@@ -33,8 +34,7 @@ class ControllerLogData {
         for (int i = 0; i < parameters.length; i++) {
             var parameter = parameters[i];
             if (parameter.isAnnotationPresent(RequestBody.class)) {
-                // Webhooks carry arbitrary third-party data and payment credentials.
-                values.put(parameter.getName(), args[i] instanceof JsonNode ? "[REDACTED]" : args[i]);
+                values.put(parameter.getName(), args[i]);
             } else if (parameter.isAnnotationPresent(PathVariable.class)
                     || parameter.isAnnotationPresent(RequestParam.class)) {
                 values.put(parameter.getName(), args[i]);
@@ -62,7 +62,8 @@ class ControllerLogData {
         if (node.isObject()) {
             var safe = mapper.createObjectNode();
             node.properties().forEach(field -> {
-                if (!INVISIBLE_FIELDS.contains(field.getKey())) {
+                String name = field.getKey().replace("_", "").replace("-", "").toLowerCase(Locale.ROOT);
+                if (!INVISIBLE_FIELDS.contains(name)) {
                     safe.set(field.getKey(), redact(field.getValue()));
                 } else {
                     safe.put(field.getKey(), "[REDACTED]");
@@ -72,10 +73,7 @@ class ControllerLogData {
         }
         if (node.isArray()) {
             ArrayNode safe = mapper.createArrayNode();
-            for (int i = 0; i < Math.min(node.size(), 10); i++) {
-                safe.add(redact(node.get(i)));
-            }
-            if (node.size() > 10) safe.add("...");
+            node.forEach(item -> safe.add(redact(item)));
             return safe;
         }
         return node;
@@ -86,10 +84,6 @@ class ControllerLogData {
         var indenter = new DefaultIndenter("  ", "\n");
         printer.indentObjectsWith(indenter);
         printer.indentArraysWith(indenter);
-        return limit(mapper.writer(printer).writeValueAsString(node));
-    }
-
-    private String limit(String text) {
-        return text.length() <= MAX_LENGTH ? text : text.substring(0, MAX_LENGTH) + "...";
+        return mapper.writer(printer).writeValueAsString(node);
     }
 }

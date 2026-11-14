@@ -11,9 +11,9 @@ import java.util.*;
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
     Optional<Payment> findByBookingId(Long bookingId);
 
-    Optional<Payment> findByInvoice(String invoice);
+    Optional<Payment> findByInvoiceIgnoreCase(String invoice);
 
-    @Query("select p.bookingId from Payment p where p.invoice = :invoice")
+    @Query("select p.bookingId from Payment p where lower(p.invoice) = lower(:invoice)")
     Optional<Long> bookingIdForInvoice(String invoice);
 
     boolean existsByBookingIdAndCollectedAtIsNotNull(Long bookingId);

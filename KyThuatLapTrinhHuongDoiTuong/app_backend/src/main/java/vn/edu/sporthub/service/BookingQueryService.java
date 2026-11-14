@@ -30,7 +30,10 @@ public class BookingQueryService {
     public BookingView detail(AccountPrincipal actor, Long id) {
         var b = bookings.findById(id).orElseThrow(ApiException::notFound);
         BookingService.authorize(actor, b);
-        return BookingView.from(b, payments.existsByBookingIdAndCollectedAtIsNotNull(id), actor, clock.instant());
+        var payment = payments.findByBookingId(id);
+        boolean paid = payment.filter(p -> p.getCollectedAt() != null).isPresent();
+        boolean pending = payment.filter(p -> p.getCollectedAt() == null).isPresent();
+        return BookingView.from(b, paid, pending, actor, clock.instant());
     }
 
     public PageResponse<BookingView.Summary> list(
