@@ -6,3 +6,5 @@ MK: admin123456
 2. Tài khoản customer 1
 Email: crawlers319@gmail.com
 MK: ZBqOyPqPAvXfEvy0N8SO-7nd
+3. Tài khoản customer 2
+Email: traybrick23@gmail.com

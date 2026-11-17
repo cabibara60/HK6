@@ -30,10 +30,9 @@ public class SecurityConfig {
 
     @Bean
     UserDetailsService userDetailsService(UserRepository users) {
-        return email ->
-                users.findByEmail(email.trim().toLowerCase(Locale.ROOT))
-                        .map(AccountPrincipal::from)
-                        .orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
+        return email -> users.findByEmail(email.trim().toLowerCase(Locale.ROOT))
+                .map(AccountPrincipal::from)
+                .orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
     }
 
     @Bean
@@ -106,30 +105,29 @@ public class SecurityConfig {
                                         .anyRequest()
                                         .permitAll())
                 .exceptionHandling(
-                        e ->
-                                e.authenticationEntryPoint(
-                                                (req, res, ex) -> {
-                                                    res.setStatus(401);
-                                                    res.setContentType(
-                                                            "application/json;charset=UTF-8");
-                                                    mapper.writeValue(
-                                                            res.getOutputStream(),
-                                                            ApiError.of(
-                                                                    "UNAUTHENTICATED",
-                                                                    "Vui lòng đăng nhập."));
-                                                })
-                                        .accessDeniedHandler(
-                                                (req, res, ex) -> {
-                                                    res.setStatus(403);
-                                                    res.setContentType(
-                                                            "application/json;charset=UTF-8");
-                                                    mapper.writeValue(
-                                                            res.getOutputStream(),
-                                                            ApiError.of(
-                                                                    "FORBIDDEN",
-                                                                    "Bạn không có quyền hoặc phiên"
-                                                                            + " bảo mật đã hết hạn."));
-                                                }))
+                        e -> e.authenticationEntryPoint(
+                                        (req, res, ex) -> {
+                                            res.setStatus(401);
+                                            res.setContentType(
+                                                    "application/json;charset=UTF-8");
+                                            mapper.writeValue(
+                                                    res.getOutputStream(),
+                                                    ApiError.of(
+                                                            "UNAUTHENTICATED",
+                                                            "Vui lòng đăng nhập."));
+                                        })
+                                .accessDeniedHandler(
+                                        (req, res, ex) -> {
+                                            res.setStatus(403);
+                                            res.setContentType(
+                                                    "application/json;charset=UTF-8");
+                                            mapper.writeValue(
+                                                    res.getOutputStream(),
+                                                    ApiError.of(
+                                                            "FORBIDDEN",
+                                                            "Bạn không có quyền hoặc phiên"
+                                                                    + " bảo mật đã hết hạn."));
+                                        }))
                 .logout(
                         l ->
                                 l.logoutUrl("/api/auth/logout")
