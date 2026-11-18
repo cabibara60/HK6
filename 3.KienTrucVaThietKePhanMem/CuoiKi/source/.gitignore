@@ -1,7 +1,7 @@
 .env
-backend/target/
-frontend/node_modules/
-frontend/dist/
-frontend/test-results/
+app_backend/target/
+app_frontend/node_modules/
+app_frontend/dist/
+app_frontend/test-results/
 *.log
 .idea/

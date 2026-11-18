@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="485" viewBox="0 0 1500 485">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="30" y="25" width="470" height="120" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="265.0" y="71" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">AppointmentController</text>
+<polyline points="42,83 488,83" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="50" y="126" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">create(), reschedule()</text>
+<rect x="820" y="25" width="600" height="120" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1120.0" y="71" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">AppointmentService</text>
+<polyline points="832,83 1408,83" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="840" y="126" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">create(), reschedule(), cancel()</text>
+<polyline points="500,83 820,83" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="820,83 805.0810964478636,91.15023415627145 805.0810964478636,74.84976584372855" fill="#586C7D"/>
+<text x="660" y="68" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="middle">gọi</text>
+<rect x="820" y="283" width="600" height="137" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1120.0" y="329" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">AppointmentRepository</text>
+<polyline points="832,341 1408,341" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="840" y="384" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">lockSchedule(), reserve(), find()</text>
+<polyline points="1120,145 1120,283" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="1120,283 1111.8497658437286,268.0810964478637 1128.1502341562714,268.0810964478637" fill="#586C7D"/>
+<text x="1150" y="216" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="start">truy cập dữ liệu</text>
+<rect x="30" y="283" width="470" height="137" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="265.0" y="329" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Appointment</text>
+<polyline points="42,341 488,341" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="50" y="384" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">id, status, version, startAt</text>
+<polyline points="820,350 500,350" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="500,350 514.9189035521364,341.84976584372856 514.9189035521364,358.15023415627144" fill="#586C7D"/>
+<text x="660" y="332" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">ánh xạ</text>
+</svg>

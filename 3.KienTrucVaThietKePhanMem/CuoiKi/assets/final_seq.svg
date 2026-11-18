@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="590" viewBox="0 0 1500 590">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="15" y="12" width="280" height="58" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="155" y="49" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#17324D" text-anchor="middle">React FE</text>
+<polyline points="155,70 155,565" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<rect x="385" y="12" width="280" height="58" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="525" y="49" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#17324D" text-anchor="middle">Controller</text>
+<polyline points="525,70 525,565" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<rect x="790" y="12" width="280" height="58" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="930" y="49" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#17324D" text-anchor="middle">Service</text>
+<polyline points="930,70 930,565" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<rect x="1200" y="12" width="280" height="58" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1340" y="49" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#17324D" text-anchor="middle">Repository / DB</text>
+<polyline points="1340,70 1340,565" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<text x="340.0" y="110" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">POST + khóa gửi lặp</text>
+<polyline points="155,122 525,122" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="525,122 510.0810964478637,130.15023415627144 510.0810964478637,113.84976584372855" fill="#586C7D"/>
+<text x="727.5" y="169" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">create(actor, ...)</text>
+<polyline points="525,181 930,181" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="930,181 915.0810964478636,189.15023415627144 915.0810964478636,172.84976584372856" fill="#586C7D"/>
+<text x="1135.0" y="228" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">Khóa hàng điều phối</text>
+<polyline points="930,240 1340,240" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1340,240 1325.0810964478637,248.15023415627144 1325.0810964478637,231.84976584372856" fill="#586C7D"/>
+<text x="1135.0" y="287" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">Tra khóa, kiểm tra xe và khoang</text>
+<polyline points="930,299 1340,299" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1340,299 1325.0810964478637,307.15023415627144 1325.0810964478637,290.84976584372856" fill="#586C7D"/>
+<text x="1135.0" y="346" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">Ghi lịch, giữ ô, lưu lịch sử</text>
+<polyline points="930,358 1340,358" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1340,358 1325.0810964478637,366.15023415627144 1325.0810964478637,349.84976584372856" fill="#586C7D"/>
+<text x="1135.0" y="405" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">Hoàn thành giao dịch</text>
+<polyline points="1340,417 930,417" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="930,417 944.9189035521364,408.84976584372856 944.9189035521364,425.15023415627144" fill="#586C7D"/>
+<text x="727.5" y="464" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">Lịch mới</text>
+<polyline points="930,476 525,476" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="525,476 539.9189035521364,467.84976584372856 539.9189035521364,484.15023415627144" fill="#586C7D"/>
+<text x="340.0" y="523" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">201 + mã lịch</text>
+<polyline points="525,535 155,535" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="155,535 169.91890355213633,526.8497658437285 169.91890355213633,543.1502341562715" fill="#586C7D"/>
+</svg>

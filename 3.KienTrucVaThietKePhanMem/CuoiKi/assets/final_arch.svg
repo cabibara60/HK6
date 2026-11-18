@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="460" viewBox="0 0 1500 460">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="35" y="40" width="320" height="130" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="195.0" y="86" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Trình duyệt</text>
+<polyline points="47,98 343,98" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="55" y="141" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">React · TypeScript</text>
+<rect x="465" y="40" width="390" height="130" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="660.0" y="86" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Nginx / Vite</text>
+<polyline points="477,98 843,98" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="485" y="141" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Chuyển tiếp /api/</text>
+<rect x="965" y="40" width="490" height="130" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1210.0" y="86" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Spring Boot</text>
+<polyline points="977,98 1443,98" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="985" y="141" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">API · nghiệp vụ · JDBC</text>
+<polyline points="355,105 465,105" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="465,105 450.0810964478637,113.15023415627145 450.0810964478637,96.84976584372855" fill="#586C7D"/>
+<polyline points="855,105 965,105" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="965,105 950.0810964478636,113.15023415627145 950.0810964478636,96.84976584372855" fill="#586C7D"/>
+<polyline points="1210,170 1210,265" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1210,265 1201.8497658437286,250.08109644786367 1218.1502341562714,250.08109644786367" fill="#586C7D"/>
+<rect x="65" y="265" width="1390" height="160" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="100" y="316" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#17324D" text-anchor="start">Supabase PostgreSQL  /  database postgres</text>
+<text x="100" y="386" font-family="Arial, sans-serif" font-size="31" font-weight="400" fill="#17324D" text-anchor="start">sporthub   ·   bài môn 5</text>
+<text x="870" y="386" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#17324D" text-anchor="start">garage_booking   ·   bài gara</text>
+</svg>
