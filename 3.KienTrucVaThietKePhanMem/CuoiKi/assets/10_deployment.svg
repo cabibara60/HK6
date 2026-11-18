@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="35" y="100" width="360" height="180" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="215.0" y="146" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«device» Trình duyệt</text>
+<polyline points="47,158 383,158" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="55" y="201" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Khách / nhân viên</text>
+<text x="55" y="239" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">React chạy trên client</text>
+<rect x="570" y="100" width="410" height="180" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="775.0" y="146" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«node» Web / Proxy</text>
+<polyline points="582,158 968,158" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="590" y="201" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">HTTPS · tệp FE</text>
+<text x="590" y="239" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">/api → Backend</text>
+<rect x="570" y="480" width="410" height="180" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="775.0" y="526" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«node» Java Backend</text>
+<polyline points="582,538 968,538" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="590" y="581" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Spring · API / Service</text>
+<text x="590" y="619" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Kiểm tra quyền / lịch</text>
+<rect x="1120" y="480" width="345" height="180" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1292.5" y="526" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«database»</text>
+<polyline points="1132,538 1453,538" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1140" y="581" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">MySQL / InnoDB</text>
+<text x="1140" y="619" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Mạng nội bộ</text>
+<polyline points="395,190 570,190" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="570,190 555.0810964478636,198.15023415627144 555.0810964478636,181.84976584372856" fill="#586C7D"/>
+<text x="485" y="157" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">HTTPS</text>
+<polyline points="775,280 775,480" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="775,480 766.8497658437285,465.0810964478637 783.1502341562715,465.0810964478637" fill="#586C7D"/>
+<text x="810" y="384" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="start">REST</text>
+<polyline points="980,570 1120,570" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1120,570 1105.0810964478637,578.1502341562715 1105.0810964478637,561.8497658437285" fill="#586C7D"/>
+<text x="1050" y="536" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">JDBC</text>
+<rect x="520" y="420" width="965" height="300" rx="0" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<rect x="570" y="480" width="410" height="180" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="775.0" y="526" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«node» Java Backend</text>
+<polyline points="582,538 968,538" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="590" y="581" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Spring · API / Service</text>
+<text x="590" y="619" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Kiểm tra quyền / lịch</text>
+<rect x="1120" y="480" width="345" height="180" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1292.5" y="526" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«database»</text>
+<polyline points="1132,538 1453,538" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1140" y="581" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">MySQL / InnoDB</text>
+<text x="1140" y="619" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Mạng nội bộ</text>
+<polyline points="980,570 1120,570" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1120,570 1105.0810964478637,578.1502341562715 1105.0810964478637,561.8497658437285" fill="#586C7D"/>
+<text x="1050" y="536" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">JDBC</text>
+<polyline points="775,280 775,480" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="775,480 766.8497658437285,465.0810964478637 783.1502341562715,465.0810964478637" fill="#586C7D"/>
+<text x="810" y="384" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="start">REST</text>
+<text x="750" y="800" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="middle">FE và API cùng origin; DB chỉ nhận kết nối từ Backend.</text>
+</svg>

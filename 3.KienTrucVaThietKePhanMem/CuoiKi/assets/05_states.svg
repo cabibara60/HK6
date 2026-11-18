@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="80" y="120" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="255.0" y="166" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">PENDING</text>
+<rect x="570" y="120" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="745.0" y="166" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">CONFIRMED</text>
+<rect x="1060" y="120" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1235.0" y="166" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">CHECKED_IN</text>
+<rect x="1060" y="410" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1235.0" y="456" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">IN_PROGRESS</text>
+<rect x="570" y="410" width="350" height="90" rx="14" fill="#E8F5F1" stroke="#B9C9D5" stroke-width="2"/>
+<text x="745.0" y="456" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">READY</text>
+<rect x="80" y="410" width="350" height="90" rx="14" fill="#E8F5F1" stroke="#B9C9D5" stroke-width="2"/>
+<text x="255.0" y="456" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">COMPLETED</text>
+<rect x="80" y="720" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="255.0" y="766" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">REJECTED</text>
+<rect x="570" y="720" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="745.0" y="766" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">CANCELLED</text>
+<rect x="1060" y="720" width="350" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1235.0" y="766" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">NO_SHOW</text>
+<polyline points="430,165 570,165" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="570,165 555.0810964478636,173.15023415627144 555.0810964478636,156.84976584372856" fill="#586C7D"/>
+<polyline points="920,165 1060,165" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1060,165 1045.0810964478637,173.15023415627144 1045.0810964478637,156.84976584372856" fill="#586C7D"/>
+<polyline points="1235,210 1235,410" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1235,410 1226.8497658437286,395.0810964478637 1243.1502341562714,395.0810964478637" fill="#586C7D"/>
+<polyline points="1060,455 920,455" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="920,455 934.9189035521364,446.84976584372856 934.9189035521364,463.15023415627144" fill="#586C7D"/>
+<polyline points="570,455 430,455" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="430,455 444.9189035521363,446.84976584372856 444.9189035521363,463.15023415627144" fill="#586C7D"/>
+<polyline points="80,180 45,180 45,765 80,765" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="80,765 65.08109644786366,773.1502341562715 65.08109644786366,756.8497658437285" fill="#586C7D"/>
+<polyline points="255,210 255,280 510,280 510,650 745,650 745,720" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="745,720 736.8497658437285,705.0810964478636 753.1502341562715,705.0810964478636" fill="#586C7D"/>
+<polyline points="745,210 745,280 510,280" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="920,180 990,180 990,650 1235,650 1235,720" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1235,720 1226.8497658437286,705.0810964478636 1243.1502341562714,705.0810964478636" fill="#586C7D"/>
+<rect x="505" y="446" width="10" height="18" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+<polyline points="570,455 430,455" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="430,455 444.9189035521363,446.84976584372856 444.9189035521363,463.15023415627144" fill="#586C7D"/>
+<text x="500" y="119" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17324D" text-anchor="middle">xác nhận</text>
+<text x="990" y="119" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17324D" text-anchor="middle">nhận xe</text>
+<text x="1260" y="309" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17324D" text-anchor="start">bắt đầu</text>
+<text x="500" y="534" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17324D" text-anchor="middle">bàn giao</text>
+<text x="990" y="534" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#17324D" text-anchor="middle">xong sửa</text>
+<text x="255" y="690" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="middle">từ chối</text>
+<text x="745" y="690" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="middle">hủy</text>
+<text x="1235" y="690" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="middle">vắng mặt</text>
+<text x="750" y="70" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#245E93" text-anchor="middle">VÒNG ĐỜI LỊCH HẸN</text>
+<text x="750" y="884" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Mỗi lệnh kiểm tra trạng thái hiện tại, vai trò và expectedVersion.</text>
+</svg>

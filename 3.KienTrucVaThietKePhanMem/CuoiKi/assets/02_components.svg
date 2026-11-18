@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1070" viewBox="0 0 1500 1070">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="60" y="30" width="1380" height="160" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="750.0" y="76" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">FRONTEND · React / TypeScript</text>
+<polyline points="72,88 1428,88" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="80" y="131" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Khách hàng       |       Lễ tân       |       Kỹ thuật viên       |       Quản trị viên</text>
+<polyline points="750,190 750,275" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="750,275 741.8497658437285,260.0810964478637 758.1502341562715,260.0810964478637" fill="#586C7D"/>
+<text x="780" y="239" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="start">HTTPS · REST / JSON</text>
+<rect x="35" y="275" width="1430" height="650" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="65" y="322" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#245E93" text-anchor="start">BACKEND · một ứng dụng, các module phân lớp</text>
+<rect x="65" y="355" width="1370" height="115" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="750.0" y="401" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">API / Security</text>
+<polyline points="77,413 1423,413" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="85" y="456" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Controller · DTO · phiên · kiểm tra vai trò · xử lý lỗi</text>
+<rect x="65" y="525" width="430" height="170" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="280.0" y="571" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Identity / Vehicle</text>
+<polyline points="77,583 483,583" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="85" y="626" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">AuthService</text>
+<text x="85" y="664" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">VehicleService</text>
+<rect x="535" y="525" width="430" height="170" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="750.0" y="571" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Appointment</text>
+<polyline points="547,583 953,583" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="555" y="626" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">AppointmentService</text>
+<text x="555" y="664" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Điều phối transaction</text>
+<rect x="1005" y="525" width="430" height="170" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1220.0" y="571" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Catalog</text>
+<polyline points="1017,583 1423,583" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1025" y="626" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">CatalogService</text>
+<text x="1025" y="664" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Giá / thời lượng</text>
+<polyline points="750,470 750,525" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="750,525 741.8497658437285,510.0810964478637 758.1502341562715,510.0810964478637" fill="#586C7D"/>
+<polyline points="535,610 495,610" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="495,610 509.9189035521363,601.8497658437285 509.9189035521363,618.1502341562715" fill="#586C7D"/>
+<polyline points="965,610 1005,610" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1005,610 990.0810964478636,618.1502341562715 990.0810964478636,601.8497658437285" fill="#586C7D"/>
+<rect x="65" y="755" width="660" height="130" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="395.0" y="801" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Scheduling / Workforce</text>
+<polyline points="77,813 713,813" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="85" y="856" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">AvailabilityQuery · AssignmentService</text>
+<rect x="775" y="755" width="660" height="130" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1105.0" y="801" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Persistence</text>
+<polyline points="787,813 1423,813" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="795" y="856" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Repository · truy vấn có tham số</text>
+<polyline points="680,695 680,755" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="680,755 671.8497658437285,740.0810964478636 688.1502341562715,740.0810964478636" fill="#586C7D"/>
+<polyline points="830,695 830,755" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="830,755 821.8497658437285,740.0810964478636 838.1502341562715,740.0810964478636" fill="#586C7D"/>
+<polyline points="725,820 775,820" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="775,820 760.0810964478636,828.1502341562715 760.0810964478636,811.8497658437285" fill="#586C7D"/>
+<rect x="430" y="955" width="640" height="90" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="750.0" y="1001" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">MySQL / InnoDB</text>
+<polyline points="1100,885 1100,1000 1070,1000" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1070,1000 1084.9189035521363,991.8497658437285 1084.9189035521363,1008.1502341562715" fill="#586C7D"/>
+</svg>

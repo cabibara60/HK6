@@ -1,0 +1,10 @@
+export const statuses: Record<string, string> = { PENDING: 'Chờ xác nhận', CONFIRMED: 'Đã xác nhận', CHECKED_IN: 'Đã tiếp nhận', IN_PROGRESS: 'Đang sửa chữa', READY: 'Chờ bàn giao', COMPLETED: 'Hoàn tất', CANCELLED: 'Đã hủy', REJECTED: 'Đã từ chối', NO_SHOW: 'Không đến' };
+export const roles: Record<string, string> = { CUSTOMER: 'Khách hàng', RECEPTIONIST: 'Lễ tân', TECHNICIAN: 'Kỹ thuật viên', ADMIN: 'Quản trị viên' };
+export const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(value);
+export const time = (value: string) => new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value));
+export const dateText = (value: string) => new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(value));
+export const dateInput = (value = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(value);
+export const tomorrow = () => dateInput(new Date(Date.now() + 86400000));
+export const localInput = (instant: string) => `${dateInput(new Date(instant))}T${time(instant)}`;
+export const toInstant = (local: string) => new Date(`${local}:00+07:00`).toISOString();
+export const canCustomerChange = (status: string, startAt: string, now = Date.now()) => ['PENDING', 'CONFIRMED'].includes(status) && new Date(startAt).getTime() - now >= 7200000;

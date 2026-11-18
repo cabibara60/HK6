@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1070" viewBox="0 0 1500 1070">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="40" y="40" width="480" height="170" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="280.0" y="86" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">AppointmentController</text>
+<polyline points="52,98 508,98" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="60" y="141" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ create(dto)</text>
+<text x="60" y="179" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ reschedule(id, dto)</text>
+<rect x="40" y="290" width="480" height="245" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="280.0" y="336" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">«interface»</text>
+<polyline points="52,348 508,348" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="60" y="391" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">AppointmentService</text>
+<text x="60" y="429" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ create(command)</text>
+<text x="60" y="467" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ cancel(id, version)</text>
+<text x="60" y="505" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ transition(id, action)</text>
+<rect x="620" y="290" width="830" height="245" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1035.0" y="336" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">AppointmentServiceImpl</text>
+<polyline points="632,348 1438,348" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="640" y="391" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">- vehicleRepository</text>
+<text x="640" y="429" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">- appointmentRepository</text>
+<text x="640" y="467" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">- baySlotRepository</text>
+<text x="640" y="505" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ create(command)</text>
+<rect x="40" y="650" width="430" height="200" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="255.0" y="696" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">VehicleRepository</text>
+<polyline points="52,708 458,708" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="60" y="751" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ findOwned(id, customer)</text>
+<text x="60" y="789" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ lockById(id)</text>
+<rect x="535" y="650" width="430" height="200" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="750.0" y="696" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">AppointmentRepository</text>
+<polyline points="547,708 953,708" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="555" y="751" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ findOwned(id, customer)</text>
+<text x="555" y="789" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ lockById(id)</text>
+<text x="555" y="827" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ save(appointment)</text>
+<rect x="1030" y="650" width="430" height="200" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1245.0" y="696" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">BaySlotRepository</text>
+<polyline points="1042,708 1448,708" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1050" y="751" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ lockOrdered(slotIds)</text>
+<text x="1050" y="789" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">+ findAvailable(...)</text>
+<polyline points="280,210 280,290" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="280,290 271.84976584372856,275.0810964478637 288.15023415627144,275.0810964478637" fill="#586C7D"/>
+<polyline points="620,410 520,410" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="520,410 534.9189035521364,401.84976584372856 534.9189035521364,418.15023415627144" fill="#586C7D"/>
+<text x="555" y="373" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">implements</text>
+<polyline points="1035,535 1035,590 255,590 255,650" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="255,650 246.84976584372856,635.0810964478636 263.15023415627144,635.0810964478636" fill="#586C7D"/>
+<polyline points="1035,535 1035,590 750,590 750,650" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="750,650 741.8497658437285,635.0810964478636 758.1502341562715,635.0810964478636" fill="#586C7D"/>
+<polyline points="1035,535 1035,590 1245,590 1245,650" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1245,650 1236.8497658437286,635.0810964478636 1253.1502341562714,635.0810964478636" fill="#586C7D"/>
+<rect x="380" y="920" width="750" height="115" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="755.0" y="966" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Appointment / AppointmentDraft</text>
+<polyline points="392,978 1118,978" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="400" y="1021" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">Entity lưu trữ / dữ liệu yêu cầu đã chuẩn hóa</text>
+<polyline points="750,850 750,920" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="750,920 741.8497658437285,905.0810964478636 758.1502341562715,905.0810964478636" fill="#586C7D"/>
+</svg>

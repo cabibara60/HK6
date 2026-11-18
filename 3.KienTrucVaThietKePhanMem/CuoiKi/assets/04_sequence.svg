@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1220" viewBox="0 0 1500 1220">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="20" y="20" width="260" height="75" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="150.0" y="66" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Khách / FE</text>
+<polyline points="150,95 150,1160" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<rect x="340" y="20" width="260" height="75" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="470.0" y="66" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Controller</text>
+<polyline points="470,95 470,1160" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<rect x="720" y="20" width="260" height="75" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="850.0" y="66" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">Service</text>
+<polyline points="850,95 850,1160" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<rect x="1170" y="20" width="260" height="75" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1300.0" y="66" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">MySQL</text>
+<polyline points="1300,95 1300,1160" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polyline points="150,160 470,160" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="470,160 455.0810964478637,168.15023415627144 455.0810964478637,151.84976584372856" fill="#586C7D"/>
+<text x="310.0" y="137" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">1. POST + khóa yêu cầu</text>
+<polyline points="470,260 850,260" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="850,260 835.0810964478636,268.15023415627144 835.0810964478636,251.84976584372856" fill="#586C7D"/>
+<text x="660.0" y="237" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">2. DTO + actor</text>
+<polyline points="850,365 1300,365" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1300,365 1285.0810964478637,373.15023415627144 1285.0810964478637,356.84976584372856" fill="#586C7D"/>
+<text x="1075.0" y="342" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">3. BEGIN; khóa xe / ô</text>
+<polyline points="1300,465 850,465" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<polygon points="850,465 864.9189035521364,456.84976584372856 864.9189035521364,473.15023415627144" fill="#586C7D"/>
+<text x="1075.0" y="442" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">4. Đọc trạng thái mới nhất</text>
+<rect x="25" y="530" width="1440" height="535" rx="0" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="45" y="571" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#245E93" text-anchor="start">alt</text>
+<text x="175" y="574" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#087E8B" text-anchor="start">[đủ ô và quyền hợp lệ]</text>
+<polyline points="850,640 1300,640" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1300,640 1285.0810964478637,648.1502341562715 1285.0810964478637,631.8497658437285" fill="#586C7D"/>
+<text x="1075.0" y="624" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">5. INSERT lịch / history; gán ô</text>
+<polyline points="850,730 1300,730" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1300,730 1285.0810964478637,738.1502341562715 1285.0810964478637,721.8497658437285" fill="#586C7D"/>
+<text x="1075.0" y="714" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">6. COMMIT</text>
+<polyline points="850,810 150,810" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="150,810 164.91890355213633,801.8497658437285 164.91890355213633,818.1502341562715" fill="#586C7D"/>
+<text x="500.0" y="794" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">7. 201 · mã hẹn · PENDING</text>
+<polyline points="25,855 1465,855" fill="none" stroke="#586C7D" stroke-width="3" stroke-dasharray="9,9"/>
+<text x="175" y="899" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#B45309" text-anchor="start">[ô đã bị chiếm]</text>
+<polyline points="850,965 1300,965" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1300,965 1285.0810964478637,973.1502341562715 1285.0810964478637,956.8497658437285" fill="#586C7D"/>
+<text x="1075" y="949" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">ROLLBACK</text>
+<polyline points="850,1035 150,1035" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="150,1035 164.91890355213633,1026.8497658437286 164.91890355213633,1043.1502341562714" fill="#586C7D"/>
+<text x="500" y="1015" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="middle">409 SLOT_UNAVAILABLE</text>
+<text x="750" y="1149" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Chỉ trả thành công sau COMMIT. Mất phản hồi: thử lại cùng khóa.</text>
+</svg>

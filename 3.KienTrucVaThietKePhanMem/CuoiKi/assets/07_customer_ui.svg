@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="20" y="15" width="1460" height="970" rx="14" fill="#F5F8FB" stroke="#B9C9D5" stroke-width="2"/>
+<rect x="20" y="15" width="1460" height="100" rx="14" fill="#17324D" stroke="#17324D" stroke-width="2"/>
+<text x="60" y="76" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF" text-anchor="start">GARA / ĐẶT LỊCH</text>
+<text x="920" y="74" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#FFFFFF" text-anchor="start">Dịch vụ     Lịch của tôi     Hồ sơ</text>
+<text x="65" y="195" font-family="Arial, sans-serif" font-size="45" font-weight="700" fill="#17324D" text-anchor="start">Đặt lịch sửa chữa xe</text>
+<text x="65" y="244" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#087E8B" text-anchor="start">1  Xe &amp; dịch vụ     →     2  Ngày giờ     →     3  Xác nhận</text>
+<rect x="55" y="280" width="880" height="650" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<rect x="970" y="280" width="460" height="650" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="85" y="335" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#17324D" text-anchor="start">Xe của bạn</text>
+<rect x="85" y="355" width="820" height="72" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="110" y="402" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start">Toyota Vios  •  30A-123.45</text>
+<text x="85" y="485" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#17324D" text-anchor="start">Dịch vụ đã chọn</text>
+<text x="105" y="540" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start">✓  Kiểm tra phanh      30 phút      250.000 đ</text>
+<text x="105" y="593" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start">✓  Thay dầu máy          30 phút      400.000 đ</text>
+<text x="85" y="666" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#17324D" text-anchor="start">Thứ Sáu, 20/11/2026</text>
+<rect x="85" y="700" width="180" height="75" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="175" y="749" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">08:00</text>
+<rect x="292" y="700" width="180" height="75" rx="14" fill="#087E8B" stroke="#B9C9D5" stroke-width="2"/>
+<text x="382" y="749" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FFFFFF" text-anchor="middle">09:00</text>
+<rect x="499" y="700" width="180" height="75" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="589" y="749" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">10:00</text>
+<rect x="706" y="700" width="180" height="75" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="796" y="749" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">13:00</text>
+<text x="85" y="843" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#586C7D" text-anchor="start">Giờ trống được kiểm tra lại khi xác nhận.</text>
+<text x="1000" y="347" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#17324D" text-anchor="start">Thông tin lịch hẹn</text>
+<text x="1000" y="420" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start">20/11/2026</text>
+<text x="1000" y="460" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start">09:00 – 10:00</text>
+<text x="1000" y="500" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start"></text>
+<text x="1000" y="540" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#17324D" text-anchor="start">2 dịch vụ · 60 phút</text>
+<text x="1000" y="649" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#586C7D" text-anchor="start">Tổng dự kiến</text>
+<text x="1000" y="707" font-family="Arial, sans-serif" font-size="42" font-weight="700" fill="#087E8B" text-anchor="start">650.000 đ</text>
+<rect x="1000" y="760" width="400" height="85" rx="14" fill="#087E8B" stroke="#087E8B" stroke-width="2"/>
+<text x="1200" y="813" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">Xác nhận đặt lịch</text>
+<text x="1000" y="891" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#586C7D" text-anchor="start">Thanh toán tại gara</text>
+</svg>

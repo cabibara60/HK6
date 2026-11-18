@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="320" y="30" width="870" height="950" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="755" y="77" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#245E93" text-anchor="middle">HỆ THỐNG ĐẶT LỊCH SỬA CHỮA XE</text>
+<ellipse cx="132.5" cy="185.5" rx="27.5" ry="27.5" fill="#FFFFFF" stroke="#245E93" stroke-width="2"/>
+<polyline points="132,213 132,280" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="92,240 172,240" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="132,280 96,325" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="132,280 168,325" fill="none" stroke="#586C7D" stroke-width="3" />
+<text x="132" y="361" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="middle">Khách hàng</text>
+<ellipse cx="655.0" cy="170.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="181" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Quản lý xe</text>
+<polyline points="185,244 390,170" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="655.0" cy="260.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="271" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Đặt / đổi / hủy lịch</text>
+<polyline points="185,244 390,260" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="655.0" cy="350.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="361" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Xem tiến độ</text>
+<polyline points="185,244 390,350" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="132.5" cy="485.5" rx="27.5" ry="27.5" fill="#FFFFFF" stroke="#245E93" stroke-width="2"/>
+<polyline points="132,513 132,580" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="92,540 172,540" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="132,580 96,625" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="132,580 168,625" fill="none" stroke="#586C7D" stroke-width="3" />
+<text x="132" y="661" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="middle">Lễ tân</text>
+<ellipse cx="655.0" cy="470.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="481" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Xác nhận / tiếp nhận</text>
+<polyline points="185,544 390,470" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="655.0" cy="560.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="571" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Phân công / gia hạn</text>
+<polyline points="185,544 390,560" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="655.0" cy="650.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="661" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Bàn giao xe</text>
+<polyline points="185,544 390,650" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="132.5" cy="785.5" rx="27.5" ry="27.5" fill="#FFFFFF" stroke="#245E93" stroke-width="2"/>
+<polyline points="132,813 132,880" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="92,840 172,840" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="132,880 96,925" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="132,880 168,925" fill="none" stroke="#586C7D" stroke-width="3" />
+<text x="132" y="961" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="middle">Kỹ thuật viên</text>
+<ellipse cx="655.0" cy="770.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="781" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Xem việc được giao</text>
+<polyline points="185,844 390,770" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="655.0" cy="860.0" rx="265.0" ry="35.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="655" y="871" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#17324D" text-anchor="middle">Cập nhật sửa chữa</text>
+<polyline points="185,844 390,860" fill="none" stroke="#586C7D" stroke-width="3" />
+<ellipse cx="1347.5" cy="392.5" rx="27.5" ry="27.5" fill="#FFFFFF" stroke="#245E93" stroke-width="2"/>
+<polyline points="1347,420 1347,487" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="1307,447 1387,447" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="1347,487 1310,530" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="1347,487 1384,530" fill="none" stroke="#586C7D" stroke-width="3" />
+<text x="1347" y="571" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="middle">Quản trị viên</text>
+<ellipse cx="1050.0" cy="660.0" rx="110.0" ry="50.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="1050" y="658" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">Quản trị</text>
+<text x="1050" y="694" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">danh mục</text>
+<ellipse cx="1050.0" cy="800.0" rx="110.0" ry="50.0" fill="#F1F6FA" stroke="#245E93" stroke-width="2"/>
+<text x="1050" y="798" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">Xem</text>
+<text x="1050" y="834" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="middle">thống kê</text>
+<polyline points="1305,450 1160,660" fill="none" stroke="#586C7D" stroke-width="3" />
+<polyline points="1305,450 1160,800" fill="none" stroke="#586C7D" stroke-width="3" />
+</svg>

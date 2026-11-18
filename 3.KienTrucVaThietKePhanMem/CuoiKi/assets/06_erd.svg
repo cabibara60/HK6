@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1150" viewBox="0 0 1500 1150">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="40" y="30" width="390" height="165" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="235.0" y="76" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">app_user</text>
+<polyline points="52,88 418,88" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="60" y="131" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id</text>
+<text x="60" y="169" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">email, active</text>
+<rect x="40" y="330" width="390" height="165" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="235.0" y="376" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">vehicle</text>
+<polyline points="52,388 418,388" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="60" y="431" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id; FK customer_id</text>
+<text x="60" y="469" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">plate_normalized</text>
+<rect x="550" y="330" width="430" height="245" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="765.0" y="376" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">appointment</text>
+<polyline points="562,388 968,388" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="570" y="431" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id; FK vehicle_id</text>
+<text x="570" y="469" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">FK customer_id, bay_id</text>
+<text x="570" y="507" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">FK technician_id (null)</text>
+<text x="570" y="545" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">start_at, end_at, status</text>
+<rect x="1050" y="30" width="410" height="165" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1255.0" y="76" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">service</text>
+<polyline points="1062,88 1448,88" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1070" y="131" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id</text>
+<text x="1070" y="169" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">price, duration_minutes</text>
+<rect x="1050" y="330" width="410" height="200" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1255.0" y="376" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">appointment_service</text>
+<polyline points="1062,388 1448,388" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1070" y="431" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK/FK appointment_id</text>
+<text x="1070" y="469" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK/FK service_id</text>
+<text x="1070" y="507" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">price/name snapshot</text>
+<rect x="40" y="740" width="390" height="175" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="235.0" y="786" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">bay</text>
+<polyline points="52,798 418,798" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="60" y="841" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id</text>
+<text x="60" y="879" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">code, active</text>
+<rect x="550" y="740" width="430" height="195" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="765.0" y="786" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">bay_slot</text>
+<polyline points="562,798 968,798" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="570" y="841" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id; FK bay_id</text>
+<text x="570" y="879" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">FK appointment_id (null)</text>
+<text x="570" y="917" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">start_at, is_open</text>
+<rect x="1050" y="740" width="410" height="195" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1255.0" y="786" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">technician_slot</text>
+<polyline points="1062,798 1448,798" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="1070" y="841" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id; FK technician_id</text>
+<text x="1070" y="879" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">FK appointment_id (null)</text>
+<text x="1070" y="917" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">start_at, is_open</text>
+<rect x="550" y="1000" width="910" height="115" rx="14" fill="#F1F6FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="1005.0" y="1046" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#245E93" text-anchor="middle">appointment_history</text>
+<polyline points="562,1058 1448,1058" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="570" y="1101" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">PK id; FK appointment_id, actor_id; action; detail</text>
+<polyline points="235,195 235,330" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="235,330 226.84976584372856,315.0810964478637 243.15023415627144,315.0810964478637" fill="#586C7D"/>
+<text x="255" y="278" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">1 : N</text>
+<polyline points="430,415 550,415" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="550,415 535.0810964478636,423.15023415627144 535.0810964478636,406.84976584372856" fill="#586C7D"/>
+<text x="490" y="395" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="middle">1 : N</text>
+<polyline points="430,110 765,110 765,330" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="765,330 756.8497658437285,315.0810964478637 773.1502341562715,315.0810964478637" fill="#586C7D"/>
+<text x="600" y="90" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="middle">khách 1 : N</text>
+<polyline points="1255,195 1255,330" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1255,330 1246.8497658437286,315.0810964478637 1263.1502341562714,315.0810964478637" fill="#586C7D"/>
+<text x="1280" y="278" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#17324D" text-anchor="start">1 : N</text>
+<polyline points="980,425 1050,425" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1050,425 1035.0810964478637,433.15023415627144 1035.0810964478637,416.84976584372856" fill="#586C7D"/>
+<text x="1015" y="398" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="middle">1:N</text>
+<polyline points="765,575 765,740" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="765,740 756.8497658437285,725.0810964478636 773.1502341562715,725.0810964478636" fill="#586C7D"/>
+<text x="790" y="671" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#17324D" text-anchor="start">0..1 : N</text>
+<polyline points="980,530 1255,600 1255,740" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="1255,740 1246.8497658437286,725.0810964478636 1263.1502341562714,725.0810964478636" fill="#586C7D"/>
+<text x="1290" y="670" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="start">0..1:N</text>
+<polyline points="430,825 550,825" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="550,825 535.0810964478636,833.1502341562715 535.0810964478636,816.8497658437285" fill="#586C7D"/>
+<text x="490" y="800" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="middle">1 : N</text>
+<polyline points="980,565 1010,565 1010,965 750,965 750,1000" fill="none" stroke="#586C7D" stroke-width="3" />
+<polygon points="750,1000 741.8497658437285,985.0810964478636 758.1502341562715,985.0810964478636" fill="#586C7D"/>
+<text x="150" y="1017" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="start">PK: khóa chính</text>
+<text x="150" y="1054" font-family="Arial, sans-serif" font-size="27" font-weight="400" fill="#17324D" text-anchor="start">FK: khóa ngoại</text>
+</svg>

@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: garage-booking
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/garage?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USER:garage}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+app:
+  demo-data: ${DEMO_DATA_ENABLED:false}
+  demo-password: ${DEMO_PASSWORD:Demo@12345}
+logging:
+  level:
+    org.springframework.security: WARN

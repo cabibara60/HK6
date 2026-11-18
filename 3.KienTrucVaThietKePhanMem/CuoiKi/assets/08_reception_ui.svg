@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="15" y="15" width="1470" height="1015" rx="14" fill="#F5F8FB" stroke="#B9C9D5" stroke-width="2"/>
+<rect x="15" y="15" width="260" height="1015" rx="14" fill="#17324D" stroke="#17324D" stroke-width="2"/>
+<text x="45" y="90" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">GARA</text>
+<text x="45" y="163" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#B8D8EF" text-anchor="start">LỄ TÂN</text>
+<text x="45" y="264" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FFFFFF" text-anchor="start">Lịch hôm nay</text>
+<text x="45" y="349" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FFFFFF" text-anchor="start">Lịch hẹn</text>
+<text x="45" y="434" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FFFFFF" text-anchor="start">Khách hàng</text>
+<text x="45" y="519" font-family="Arial, sans-serif" font-size="29" font-weight="400" fill="#FFFFFF" text-anchor="start">Kỹ thuật viên</text>
+<text x="315" y="99" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#17324D" text-anchor="start">Lịch điều phối</text>
+<text x="315" y="155" font-family="Arial, sans-serif" font-size="30" font-weight="400" fill="#586C7D" text-anchor="start">20/11/2026    |    Tất cả trạng thái</text>
+<rect x="315" y="210" width="1125" height="740" rx="14" fill="#FFFFFF" stroke="#B9C9D5" stroke-width="2"/>
+<text x="340" y="267" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">Giờ</text>
+<text x="560" y="267" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">Khoang 1</text>
+<text x="780" y="267" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">Khoang 2</text>
+<text x="1000" y="267" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">Khoang 3</text>
+<text x="1220" y="267" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">Khoang 4</text>
+<text x="340" y="356" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#586C7D" text-anchor="start">08:00</text>
+<polyline points="445,315 1410,315" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="340" y="471" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#586C7D" text-anchor="start">08:30</text>
+<polyline points="445,430 1410,430" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="340" y="586" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#586C7D" text-anchor="start">09:00</text>
+<polyline points="445,545 1410,545" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="340" y="701" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#586C7D" text-anchor="start">09:30</text>
+<polyline points="445,660 1410,660" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<text x="340" y="816" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#586C7D" text-anchor="start">10:00</text>
+<polyline points="445,775 1410,775" fill="none" stroke="#B9C9D5" stroke-width="3" />
+<rect x="545" y="320" width="210" height="200" rx="14" fill="#E8F1FA" stroke="#B9C9D5" stroke-width="2"/>
+<text x="557" y="361" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">LH-0098</text>
+<text x="557" y="408" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="start">30A-456.78</text>
+<text x="557" y="459" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="start">Đã xác nhận</text>
+<rect x="765" y="550" width="210" height="200" rx="14" fill="#FFF3D9" stroke="#B9C9D5" stroke-width="2"/>
+<text x="777" y="591" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">LH-0101</text>
+<text x="777" y="638" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="start">30A-123.45</text>
+<text x="777" y="689" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="start">Chờ xác nhận</text>
+<rect x="985" y="320" width="210" height="200" rx="14" fill="#E0F3EC" stroke="#B9C9D5" stroke-width="2"/>
+<text x="997" y="361" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#17324D" text-anchor="start">LH-0099</text>
+<text x="997" y="408" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#17324D" text-anchor="start">30G-234.56</text>
+<text x="997" y="459" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#17324D" text-anchor="start">Đang sửa</text>
+<text x="315" y="1008" font-family="Arial, sans-serif" font-size="28" font-weight="400" fill="#586C7D" text-anchor="start">Chọn một lịch để xác nhận, phân công hoặc tiếp nhận xe.</text>
+</svg>
