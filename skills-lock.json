@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "a2ui": {
+      "commit": "9c3b32bc9359327f03236395bc2586127b8088eb",
+      "computedHash": "d29de8b9d6daddb3191ad1e011adb3881bd46454c90be7fb63d67c701b4f767d",
+      "skillPath": "skills/a2ui/SKILL.md",
+      "source": "a2ui-project/a2ui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
