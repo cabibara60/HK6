@@ -1,0 +1,12 @@
+.env
+.env.*
+**/.env
+**/.env.*
+.git
+**/.git
+**/*.log
+app_backend/target
+app_frontend/dist
+app_frontend/node_modules
+app_frontend/test-results
+docs

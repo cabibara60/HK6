@@ -20,31 +20,31 @@ export default function App() {
   const navigate = (target: string) => { history.pushState({}, '', target); setPath(target); window.scrollTo(0,0); };
   useEffect(() => {
     api<User>('/auth/me').then(setUser).catch(error => { if (error.status !== 401) setToast({ text: error.message, error: true }); }).finally(() => setBooting(false));
-    const pop = () => setPath(location.pathname), expired = () => { setUser(null); clearCsrf(); };
+    const pop = () => setPath(location.pathname), expired = () => { setUser(null); setToast(null); clearCsrf(); };
     window.addEventListener('popstate',pop); window.addEventListener('session-expired',expired);
     return () => { window.removeEventListener('popstate',pop); window.removeEventListener('session-expired',expired); };
   }, []);
   useEffect(() => { if (toast) { const timer = setTimeout(() => setToast(null),7000); return () => clearTimeout(timer); } }, [toast]);
-  const onLogin = (account: User) => { clearCsrf(); setUser(account); navigate(navigation[account.role][0][0]); };
-  const logout = async () => { try { await api('/auth/logout','POST'); setUser(null); clearCsrf(); navigate('/login'); } catch (error) { notify((error as Error).message,true); } };
+  const onLogin = (account: User) => { clearCsrf(); setToast(null); setUser(account); navigate(navigation[account.role][0][0]); };
+  const logout = async () => { try { await api('/auth/logout','POST'); setUser(null); setToast(null); clearCsrf(); navigate('/login'); } catch (error) { notify((error as Error).message,true); } };
   const notification = toast && <div role={toast.error ? 'alert' : 'status'} className={`toast ${toast.error ? 'toast-error' : ''}`}><span>{toast.text}</span><button onClick={() => setToast(null)} aria-label="Đóng thông báo">×</button></div>;
   if (booting) return <div className="boot"><Loading/></div>;
-  if (!user) return <><Login onLogin={onLogin}/>{notification}</>;
+  if (!user) return <><Login onLogin={onLogin}/>{toast?.error && notification}</>;
   const nav = navigation[user.role], current = nav.find(n => n[0] === path) || nav[0], effective = current[0];
   return <div className="app-shell">
-    <aside className="sidebar"><a className="brand" href={nav[0][0]} onClick={e => { e.preventDefault(); navigate(nav[0][0]); }}><span className="brand-icon"><Icon name="car" size={27}/></span><span>AN TÂM<small>GARAGE & CARE</small></span></a>
+    <aside className="sidebar"><a className="brand" href={nav[0][0]} onClick={e => { e.preventDefault(); navigate(nav[0][0]); }}><span className="brand-icon"><Icon name="car" size={27}/></span><span>LỊCH XƯỞNG<small>GARAGE & CARE</small></span></a>
       <p className="nav-label">KHÔNG GIAN CỦA BẠN</p><nav>{nav.map(([url,icon,label]) => <a key={url} href={url} className={effective === url ? 'active' : ''} onClick={e => { e.preventDefault(); navigate(url); }}><Icon name={icon}/>{label}{effective === url && <span className="nav-dot"/>}</a>)}</nav>
       <div className="sidebar-help"><Icon name="clock"/><strong>Luôn sẵn sàng đón bạn</strong><p>08:00–12:00 · 13:00–17:00<br/>Đặt lịch trước ít nhất 2 giờ.</p></div>
       <div className="sidebar-account"><span className="avatar">{user.fullName.split(' ').at(-1)?.charAt(0)}</span><div><strong>{user.fullName}</strong><small>{roles[user.role]}</small></div><button onClick={logout} className="icon-button" title="Đăng xuất" aria-label="Đăng xuất"><Icon name="exit" size={18}/></button></div>
     </aside>
-    <main className="main"><header className="topbar"><span>Gara An Tâm <span className="breadcrumb">/</span> <strong>{current[2]}</strong></span><span className="today"><span className="live-dot"/>{dateText(new Date().toISOString())}</span></header>
+    <main className="main"><header className="topbar"><span>Lịch Xưởng <span className="breadcrumb">/</span> <strong>{current[2]}</strong></span><span className="today"><span className="live-dot"/>{dateText(new Date().toISOString())}</span></header>
       <div className="content">
         {effective === '/' && <Home user={user} navigate={navigate}/>}
         {effective === '/vehicles' && <Vehicles notify={notify}/>}
         {effective === '/booking' && <Booking user={user} notify={notify} navigate={navigate}/>}
         {['/appointments','/staff/calendar','/technician/jobs'].includes(effective) && <Appointments user={user} notify={notify} navigate={navigate}/>}
         {effective.startsWith('/admin/') && <Admin page={effective} notify={notify} user={user}/>}
-      </div><footer className="app-footer">Gara An Tâm · Hệ thống đặt lịch sửa chữa xe <span>Kiến trúc & Thiết kế phần mềm</span></footer>
+      </div><footer className="app-footer">Lịch Xưởng · Hệ thống đặt lịch sửa chữa xe <span>Kiến trúc & Thiết kế phần mềm</span></footer>
     </main>{notification}
   </div>;
 }
@@ -59,8 +59,8 @@ function Login({ onLogin }: { onLogin: (user: User) => void }) {
       const user = await api<User>('/auth/login','POST',{ email,password }); onLogin(user);
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  return <div className="login-layout"><section className="login-story"><div className="brand"><span className="brand-icon"><Icon name="car" size={30}/></span><span>AN TÂM<small>GARAGE & CARE</small></span></div><div><span className="eyebrow">CHĂM XE THEO LỊCH CỦA BẠN</span><h1>Mỗi hành trình,<br/>một sự an tâm.</h1><p>Chọn dịch vụ, đặt giờ phù hợp và theo dõi tiến độ sửa chữa ngay trên một màn hình.</p><div className="login-illustration"><div className="road"/><Icon name="car" size={170}/><span className="floating-note"><Icon name="check"/>Lịch hẹn đã được xác nhận</span></div></div><small>08:00–12:00 & 13:00–17:00 · Giờ Việt Nam</small></section>
-    <section className="login-form"><form onSubmit={submit}><span className="eyebrow">CHÀO MỪNG ĐẾN GARA AN TÂM</span><h2>{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h2><p>{register ? 'Bắt đầu với hồ sơ cá nhân và chiếc xe của bạn.' : 'Quản lý lịch hẹn và chăm sóc chiếc xe của bạn.'}</p>
+  return <div className="login-layout"><section className="login-story"><div className="brand"><span className="brand-icon"><Icon name="car" size={30}/></span><span>LỊCH XƯỞNG<small>GARAGE & CARE</small></span></div><div><span className="eyebrow">CHĂM XE THEO LỊCH CỦA BẠN</span><h1>Đặt lịch sửa xe<br/>theo giờ của bạn.</h1><p>Chọn dịch vụ, đặt giờ phù hợp và theo dõi tiến độ sửa chữa ngay trên một màn hình.</p><div className="login-illustration"><div className="road"/><Icon name="car" size={170}/></div></div><small>08:00–12:00 & 13:00–17:00 · Giờ Việt Nam</small></section>
+    <section className="login-form"><form onSubmit={submit}><span className="eyebrow">CHÀO MỪNG ĐẾN LỊCH XƯỞNG</span><h2>{register ? 'Tạo tài khoản' : 'Đăng nhập'}</h2><p>{register ? 'Bắt đầu với hồ sơ cá nhân và chiếc xe của bạn.' : 'Quản lý lịch hẹn và chăm sóc chiếc xe của bạn.'}</p>
       {error && <ErrorBox>{error}</ErrorBox>}
       {register && <div className="form-grid"><Field label="Họ và tên"><input value={name} onChange={e => setName(e.target.value)} required maxLength={120} autoComplete="name"/></Field><Field label="Số điện thoại"><input value={phone} onChange={e => setPhone(e.target.value)} required maxLength={20} autoComplete="tel"/></Field></div>}
       <Field label="Email"><input type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="username" placeholder="ban@example.com" maxLength={254}/></Field>

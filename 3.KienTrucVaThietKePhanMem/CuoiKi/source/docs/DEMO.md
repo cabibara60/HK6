@@ -2,7 +2,7 @@
 
 ## Nguyễn Đức Anh — kiến trúc và nghiệp vụ chính (40%)
 
-Mở `compose.yaml`, giải thích FE/Nginx → BE → PostgreSQL dùng chung với SportHub, schema garage_booking. Chỉ Nginx mở cổng host. BE chia package theo chức năng; lớp service giữ transaction và quy tắc, repository truy cập JDBC. Mở migration để chỉ ra khóa slot theo khoang, xe, kỹ thuật viên.
+Chạy `docker compose up -d --build --wait` từ thư mục `source` có file `.env`. Mở `compose.yaml`, giải thích một container phục vụ React qua Nginx và chuyển `/api` cho Spring Boot nội bộ. PostgreSQL dùng chung với SportHub qua schema `garage_booking`. Giao diện mở tại `http://localhost:8089` theo mặc định. BE chia package theo chức năng; lớp service giữ transaction và quy tắc, repository truy cập JDBC. Mở migration để chỉ ra khóa slot theo khoang, xe, kỹ thuật viên.
 
 Đăng nhập khách, dùng xe mẫu, chọn dịch vụ và một giờ trống ngày mai. Tạo lịch, mở chi tiết thấy trạng thái chờ xác nhận, giá dự kiến và lịch sử. Đổi sang giờ khác rồi hủy. Giải thích rollback khi đổi lịch sang chỗ đã kín, `Idempotency-Key` chống gửi lặp và `expectedVersion` chống ghi đè dữ liệu vừa cập nhật.
 
