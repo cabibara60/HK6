@@ -15,6 +15,7 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 
+// Service thống kê số liệu cho màn hình quản trị Dashboard.
 @Service
 @RequiredArgsConstructor
 public class DashboardService {
@@ -23,12 +24,14 @@ public class DashboardService {
     private final PaymentRepository payments;
     private final Clock clock;
 
+    // DTO tổng hợp số đơn, tiền thực thu và dụng cụ chưa trả.
     public record Summary(
             LocalDate date,
             Map<String, Long> bookingsByStatus,
             BigDecimal collectedAmount,
             long outstandingEquipment) {}
 
+    // Tính số liệu thống kê của ngày chỉ định (mặc định hôm nay).
     @Transactional(readOnly = true)
     public Summary summary(LocalDate date) {
         if (date == null) date = LocalDate.now(clock.withZone(BookingPolicy.ZONE));

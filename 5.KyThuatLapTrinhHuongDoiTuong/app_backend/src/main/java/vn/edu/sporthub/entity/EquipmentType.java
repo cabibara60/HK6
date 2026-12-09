@@ -7,6 +7,7 @@ import lombok.*;
 
 import java.math.BigDecimal;
 
+// Thực thể loại dụng cụ cho thuê.
 @Entity
 @Table(name = "equipment_types")
 @Getter
@@ -28,10 +29,12 @@ public class EquipmentType {
     @Column(nullable = false)
     private boolean active;
 
+    // Tạo loại dụng cụ mới.
     public EquipmentType(String name, int quantity, BigDecimal price) {
         update(name, quantity, price, true);
     }
 
+    // Cập nhật tên, số lượng, giá thuê và trạng thái dụng cụ.
     public void update(String name, int quantity, BigDecimal price, boolean active) {
         this.name = name.trim();
         this.totalQuantity = quantity;

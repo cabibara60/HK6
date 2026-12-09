@@ -8,3 +8,9 @@ frontend/*.tsbuildinfo
 *.log
 /app_backend/.gradle/
 /app_backend/build/
+/app_backend/bin/
+BaoCaoCuoiKi/app_backend/.gradle/
+BaoCaoCuoiKi/app_backend/build/
+BaoCaoCuoiKi/app_backend/bin/
+BaoCaoCuoiKi/app_frontend/node_modules/
+BaoCaoCuoiKi/app_frontend/dist/

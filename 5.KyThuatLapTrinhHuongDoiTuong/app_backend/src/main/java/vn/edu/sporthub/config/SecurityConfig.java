@@ -21,13 +21,16 @@ import vn.edu.sporthub.dto.ApiError;
 import java.math.BigDecimal;
 import java.util.Locale;
 
+// Cấu hình bảo mật Spring Security, phiên đăng nhập và định dạng JSON.
 @Configuration
 public class SecurityConfig {
+    // Mã hóa mật khẩu bằng BCrypt.
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Tìm thông tin người dùng theo email đã chuẩn hóa chữ thường.
     @Bean
     UserDetailsService userDetailsService(UserRepository users) {
         return email -> users.findByEmail(email.trim().toLowerCase(Locale.ROOT))
@@ -35,6 +38,7 @@ public class SecurityConfig {
                 .orElseThrow(() -> new UsernameNotFoundException("Invalid credentials"));
     }
 
+    // Khởi tạo bộ xác thực tài khoản dùng BCrypt.
     @Bean
     AuthenticationManager authenticationManager(UserDetailsService users, PasswordEncoder encoder) {
         var provider = new DaoAuthenticationProvider(users);
@@ -42,16 +46,19 @@ public class SecurityConfig {
         return new ProviderManager(provider);
     }
 
+    // Lưu trạng thái đăng nhập trong HTTP Session.
     @Bean
     SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
     }
 
+    // Lưu và cấp mã chống giả mạo CSRF trong session.
     @Bean
     HttpSessionCsrfTokenRepository csrfRepository() {
         return new HttpSessionCsrfTokenRepository();
     }
 
+    // Chuyển Long và BigDecimal sang chuỗi JSON để tránh sai số phía client.
     @Bean
     Jackson2ObjectMapperBuilderCustomizer jsonTypes() {
         return builder ->
@@ -59,6 +66,7 @@ public class SecurityConfig {
                         .serializerByType(BigDecimal.class, ToStringSerializer.instance);
     }
 
+    // Cấu hình phân quyền endpoint, CSRF, session hết hạn và lỗi 401/403.
     @Bean
     SecurityFilterChain security(
             HttpSecurity http,
@@ -88,7 +96,6 @@ public class SecurityConfig {
                                         .permitAll()
                                         .requestMatchers(
                                                 HttpMethod.GET,
-                                                "/api/vnpay/ipn",
                                                 "/api/courts/**",
                                                 "/api/rentals/slots",
                                                 "/api/equipment-types")

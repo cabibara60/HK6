@@ -7,6 +7,7 @@ import lombok.*;
 
 import java.time.Instant;
 
+// Thực thể tài khoản người dùng.
 @Entity
 @Table(name = "users")
 @Getter
@@ -35,10 +36,12 @@ public class User {
     @Column(nullable = false)
     private Instant createdAt;
 
+    // Cập nhật mật khẩu đã mã hóa mới.
     public void changePassword(String encodedPassword) {
         passwordHash = encodedPassword;
     }
 
+    // Tạo tài khoản người dùng mới.
     public User(String fullName, String email, String passwordHash, Role role, Instant now) {
         this.fullName = fullName;
         this.email = email;

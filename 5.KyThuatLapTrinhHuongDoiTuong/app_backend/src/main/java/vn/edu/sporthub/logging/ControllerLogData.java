@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
+// Định dạng JSON và che các trường nhạy cảm trước khi ghi log.
 @Component
 @RequiredArgsConstructor
 class ControllerLogData {
@@ -28,6 +29,7 @@ class ControllerLogData {
 
     private final ObjectMapper mapper;
 
+    // Trích xuất tham số request sang chuỗi JSON đã che trường mật.
     String request(Method method, Object[] args) {
         var values = new LinkedHashMap<String, Object>();
         var parameters = method.getParameters();
@@ -49,6 +51,7 @@ class ControllerLogData {
         }
     }
 
+    // Chuyển dữ liệu phản hồi sang chuỗi JSON đã che trường mật.
     String response(Object result) {
         Object body = result instanceof ResponseEntity<?> entity ? entity.getBody() : result;
         try {
@@ -58,6 +61,7 @@ class ControllerLogData {
         }
     }
 
+    // Thay thế giá trị các trường nhạy cảm bằng [REDACTED].
     private JsonNode redact(JsonNode node) {
         if (node.isObject()) {
             var safe = mapper.createObjectNode();

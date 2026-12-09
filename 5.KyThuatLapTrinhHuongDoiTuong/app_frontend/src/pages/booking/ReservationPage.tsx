@@ -15,6 +15,7 @@ type Intent = {
   rentalItems: { equipmentTypeId: string; quantity: number }[];
   requestKey: string;
 };
+// Sinh UUID v4 làm requestKey chống gửi trùng đơn.
 function newKey() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   bytes[6] = (bytes[6] & 15) | 64;
@@ -31,6 +32,7 @@ function newKey() {
   ].join("-");
 }
 
+// Trang chọn sân/giờ đặt sân hoặc chọn giờ/số lượng thuê dụng cụ.
 export function ReservationPage({ rental = false }: { rental?: boolean }) {
   const pendingKey = rental ? "sporthub.pending-rental" : "sporthub.pending";
   const { user } = useSession();

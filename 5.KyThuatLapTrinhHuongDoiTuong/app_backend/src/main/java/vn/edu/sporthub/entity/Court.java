@@ -8,6 +8,7 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+// Thực thể sân thể thao.
 @Entity
 @Table(name = "courts")
 @Getter
@@ -32,11 +33,13 @@ public class Court {
     @Column(nullable = false)
     private Instant createdAt;
 
+    // Tạo mới một sân đang hoạt động.
     public Court(String name, String imageUrl, BigDecimal price, Instant now) {
         update(name, imageUrl, price, true);
         this.createdAt = now;
     }
 
+    // Cập nhật thông tin sân và giá thuê theo giờ.
     public void update(String name, String imageUrl, BigDecimal price, boolean active) {
         this.name = name.trim();
         this.imageUrl = imageUrl;

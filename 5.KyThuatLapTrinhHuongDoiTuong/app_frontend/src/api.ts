@@ -1,6 +1,7 @@
 type Token = { headerName: string; token: string };
 let token: Token | null = null;
 
+// Lớp lỗi trả về từ Backend API.
 export class ApiError extends Error {
     constructor(
         public status: number,
@@ -11,6 +12,7 @@ export class ApiError extends Error {
     }
 }
 
+// Lấy mới CSRF token từ Backend.
 export async function refreshCsrf() {
     const response = await fetch("/api/auth/csrf", {
         credentials: "same-origin",
@@ -20,6 +22,7 @@ export async function refreshCsrf() {
     token = (await response.json()) as Token;
 }
 
+// Hàm fetch gọi API Backend kèm cookie và CSRF token.
 export async function api<T>(
     path: string,
     method = "GET",

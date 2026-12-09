@@ -18,6 +18,7 @@ import vn.edu.sporthub.security.AccountPrincipal;
 import java.math.BigDecimal;
 import java.time.*;
 
+// Service xác nhận thu tiền mặt và xác nhận SePay tại quầy.
 @Service
 @RequiredArgsConstructor
 public class PaymentService {
@@ -34,6 +35,7 @@ public class PaymentService {
         }
     }
 
+    // Ghi nhận thu tiền mặt CASH cho đơn đã check-in.
     @Transactional(timeout = 15)
     public Receipt collect(Long admin, Long id) {
         var b = bookings.lockById(id).orElseThrow(ApiException::notFound);
@@ -41,7 +43,7 @@ public class PaymentService {
         var previous = payments.findByBookingId(id);
         if (previous.isPresent()) {
             var p = previous.get();
-            if (p.getMethod() != vn.edu.sporthub.constant.enums.PaymentMethod.CASH || p.getAmount().compareTo(b.getTotalAmount()) != 0)
+            if (p.getMethod() != PaymentMethod.CASH || p.getAmount().compareTo(b.getTotalAmount()) != 0)
                 throw ApiException.conflict("PAYMENT_CONFLICT", "Bản ghi thu tiền không khớp.");
             return Receipt.from(p);
         }
@@ -49,6 +51,7 @@ public class PaymentService {
         return Receipt.from(payments.save(new Payment(b, admin, clock.instant())));
     }
 
+    // Xác nhận thủ công đã nhận tiền chuyển khoản SePay cho đơn.
     @Transactional(timeout = 15)
     public Receipt confirmSepay(AccountPrincipal actor, Long id) {
         if (!actor.admin())

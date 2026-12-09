@@ -5,10 +5,9 @@ import jakarta.validation.constraints.AssertTrue;
 
 import lombok.*;
 
-import vn.edu.sporthub.entity.EquipmentType;
-
 import java.math.BigDecimal;
 
+// Thực thể một dòng dụng cụ thuê trong đơn đặt.
 @Entity
 @Table(name = "rental_allocations")
 @Getter
@@ -43,6 +42,7 @@ public class RentalAllocation {
     @Column(nullable = false)
     private int returnedQuantity;
 
+    // Khởi tạo dòng thuê dụng cụ và lưu snapshot giá.
     RentalAllocation(Booking booking, EquipmentType type, int quantity) {
         this.booking = booking;
         this.equipmentTypeId = type.getId();
@@ -52,14 +52,17 @@ public class RentalAllocation {
         this.lineTotal = unitPriceSnapshot.multiply(BigDecimal.valueOf(quantity));
     }
 
+    // Đánh dấu đã giao đủ số lượng dụng cụ.
     void handOver() {
         handedOverQuantity = quantity;
     }
 
+    // Đánh dấu đã nhận trả toàn bộ dụng cụ đã giao.
     void returnAll() {
         returnedQuantity = handedOverQuantity;
     }
 
+    // Kiểm tra dòng thuê này đã trả đủ số lượng chưa.
     boolean isReturned() {
         return returnedQuantity == quantity;
     }

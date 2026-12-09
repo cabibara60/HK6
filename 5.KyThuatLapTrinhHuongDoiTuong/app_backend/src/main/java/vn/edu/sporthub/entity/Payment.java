@@ -8,6 +8,7 @@ import vn.edu.sporthub.constant.enums.PaymentMethod;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+// Thực thể biên nhận thanh toán của đơn đặt.
 @Entity
 @Table(name = "payment_records")
 @Getter
@@ -37,30 +38,36 @@ public class Payment {
     @Column(length = 128, unique = true)
     private String transactionId;
 
+    // Tạo bản ghi SePay ở trạng thái chờ thanh toán.
     public static Payment pendingSepay(Booking booking) {
         return new Payment(booking, null, null, PaymentMethod.SEPAY);
     }
 
+    // Sinh mã hóa đơn SePay theo ID bản ghi.
     public void assignSepayInvoice() {
         if (id == null || id > 99_999_999L)
             throw new IllegalStateException("Không thể tạo mã thanh toán SePay.");
         invoice = "sport" + String.format(java.util.Locale.ROOT, "%08d", id);
     }
 
+    // Cập nhật trạng thái đã nhận tiền từ webhook SePay.
     public void confirmSepay(String transactionId, Instant now) {
         this.transactionId = transactionId;
         this.collectedAt = now;
     }
 
+    // Đánh dấu admin đã xác nhận nhận tiền SePay tại quầy.
     public void confirmSepayManually(Long collector, Instant now) {
         this.collectedBy = collector;
         this.collectedAt = now;
     }
 
+    // Tạo biên nhận thu tiền mặt CASH.
     public Payment(Booking booking, Long collector, Instant at) {
         this(booking, collector, at, PaymentMethod.CASH);
     }
 
+    // Tạo biên nhận thanh toán theo phương thức chỉ định.
     public Payment(Booking booking, Long collector, Instant at, PaymentMethod method) {
         this.bookingId = booking.getId();
         this.amount = booking.getTotalAmount();

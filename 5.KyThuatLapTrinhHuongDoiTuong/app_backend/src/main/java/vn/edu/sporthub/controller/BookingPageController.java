@@ -3,8 +3,10 @@ package vn.edu.sporthub.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
+// Controller chuyển tiếp các route của Frontend SPA về index.html.
 @Controller
 public class BookingPageController {
+    // Chuyển tiếp các đường dẫn React Router về index.html.
     @GetMapping({
         "/login",
         "/register",

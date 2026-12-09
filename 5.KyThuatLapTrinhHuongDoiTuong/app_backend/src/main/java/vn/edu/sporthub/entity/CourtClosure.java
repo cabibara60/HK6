@@ -7,6 +7,7 @@ import lombok.*;
 
 import java.time.Instant;
 
+// Thực thể khoảng thời gian tạm đóng sân.
 @Entity
 @Table(name = "court_closures")
 @Getter
@@ -34,6 +35,7 @@ public class CourtClosure {
     @Column(nullable = false)
     private Instant createdAt;
 
+    // Tạo mới một lịch đóng sân.
     public CourtClosure(
             Long courtId, Instant start, Instant end, String reason, Long actor, Instant now) {
         this.courtId = courtId;

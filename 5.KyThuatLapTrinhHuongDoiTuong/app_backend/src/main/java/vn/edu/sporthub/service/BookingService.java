@@ -27,6 +27,7 @@ import java.security.*;
 import java.time.*;
 import java.util.*;
 
+// Service xử lý tạo đơn, hủy đơn, check-in, trả dụng cụ và hoàn tất đơn.
 @Service
 public class BookingService {
     private final BookingRepository bookings;
@@ -60,18 +61,22 @@ public class BookingService {
         tx.setTimeout(15);
     }
 
+    // Kết quả tạo đơn (created=true nếu tạo mới, false nếu trả lại đơn cũ).
     public record Created(BookingView booking, boolean created) {}
 
+    // Tạo đơn đặt sân mới.
     public Created create(AccountPrincipal actor, BookingRequest request) {
         if (!request.rentalItems().isEmpty())
             throw ApiException.badRequest("Vui lòng thuê dụng cụ tại mục Thuê dụng cụ riêng.");
         return createOrder(actor, request);
     }
 
+    // Tạo đơn thuê dụng cụ độc lập (không gắn sân).
     public Created createRental(AccountPrincipal actor, RentalRequest request) {
         return createOrder(actor, new BookingRequest(null, request.startsAt(), request.rentalItems(), request.requestKey()));
     }
 
+    // Thực thi tạo đơn trong transaction kèm khóa bi quan và chống gửi trùng requestKey.
     private Created createOrder(AccountPrincipal actor, BookingRequest request) {
         var items = new TreeMap<Long, Integer>();
         for (var item : request.rentalItems())
@@ -146,6 +151,7 @@ public class BookingService {
         }
     }
 
+    // Trả lại đơn cũ nếu trùng requestKey và cùng nội dung, báo 409 nếu khác nội dung.
     private Created replay(Booking b, String fingerprint, AccountPrincipal actor) {
         if (!b.getRequestFingerprint().equals(fingerprint))
             throw ApiException.conflict(
@@ -153,6 +159,7 @@ public class BookingService {
         return new Created(view(b, actor), false);
     }
 
+    // Hủy đơn theo điều kiện của khách hàng hoặc admin.
     @Transactional(isolation = Isolation.READ_COMMITTED, timeout = 15)
     public BookingView cancel(AccountPrincipal actor, Long id, String reason) {
         var b = lockResources(id);
@@ -171,6 +178,7 @@ public class BookingService {
         return view(b, actor);
     }
 
+    // Xác nhận nhận sân và giao toàn bộ dụng cụ cho đơn.
     @Transactional(isolation = Isolation.READ_COMMITTED, timeout = 15)
     public BookingView checkIn(AccountPrincipal actor, Long id) {
         var b = lockResources(id);
@@ -195,6 +203,7 @@ public class BookingService {
         return view(b, actor);
     }
 
+    // Xác nhận khách đã trả đủ toàn bộ dụng cụ.
     @Transactional(isolation = Isolation.READ_COMMITTED, timeout = 15)
     public BookingView returnEquipment(AccountPrincipal actor, Long id) {
         var b = lockResources(id);
@@ -202,6 +211,7 @@ public class BookingService {
         return view(b, actor);
     }
 
+    // Hoàn tất đơn sau khi đã thanh toán và trả đủ dụng cụ.
     @Transactional(isolation = Isolation.READ_COMMITTED, timeout = 15)
     public BookingView complete(AccountPrincipal actor, Long id) {
         var b = lockResources(id);
@@ -210,6 +220,7 @@ public class BookingService {
         return view(b, actor);
     }
 
+    // Khóa lần lượt sân, các dụng cụ theo ID tăng dần rồi đến đơn đặt.
     private Booking lockResources(Long id) {
         // Projection trước khóa: không đưa Booking cũ vào persistence context.
         var ids = bookings.lockIds(id).orElseThrow(ApiException::notFound);
@@ -220,10 +231,12 @@ public class BookingService {
         return bookings.lockById(id).orElseThrow(ApiException::notFound);
     }
 
+    // Kiểm tra quyền xem/thao tác đơn của chủ đơn hoặc admin.
     static void authorize(AccountPrincipal actor, Booking b) {
         if (!actor.admin() && !b.getCustomerId().equals(actor.id())) throw ApiException.notFound();
     }
 
+    // Chuyển đổi đơn sang DTO BookingView kèm trạng thái thanh toán.
     private BookingView view(Booking b, AccountPrincipal actor) {
         var payment = payments.findByBookingId(b.getId());
         boolean paid = payment.filter(p -> p.getCollectedAt() != null).isPresent();
@@ -231,12 +244,14 @@ public class BookingService {
         return BookingView.from(b, paid, pending, actor, clock.instant());
     }
 
+    // Chuyển danh sách kết quả thống kê dụng cụ thành Map theo ID.
     private static Map<Long, Long> usage(List<RentalRepository.Usage> rows) {
         var map = new HashMap<Long, Long>();
         rows.forEach(r -> map.put(r.getEquipmentTypeId(), r.getQuantity()));
         return map;
     }
 
+    // Băm SHA-256 nội dung đơn chuẩn hóa để kiểm tra trùng requestKey.
     private static String fingerprint(String canonical) {
         try {
             return HexFormat.of()
@@ -248,6 +263,7 @@ public class BookingService {
         }
     }
 
+    // Kiểm tra ngoại lệ có phải do vi phạm đúng tên constraint chỉ định hay không.
     private static boolean constraint(Throwable e, String name) {
         for (Throwable cause = e; cause != null; cause = cause.getCause())
             if (cause.getMessage() != null && cause.getMessage().contains(name)) return true;

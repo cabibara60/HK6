@@ -22,6 +22,7 @@ import { CatalogPage } from "./pages/admin/CatalogPage";
 import { ClosurePage } from "./pages/admin/ClosurePage";
 import { SessionContext } from "./session";
 
+// Component gốc quản lý phiên đăng nhập và định tuyến các trang của ứng dụng.
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
@@ -43,6 +44,7 @@ export default function App() {
     try {
       await api("/auth/logout", "POST");
       sessionStorage.removeItem("sporthub.pending");
+      sessionStorage.removeItem("sporthub.pending-rental");
       setUser(null);
       setError("");
       navigate("/");

@@ -8,6 +8,7 @@ import type { Booking } from "../../types";
 
 type SepayQr = { qrUrl: string; bank: string; account: string; amount: number; description: string };
 
+// Trang chi tiết đơn đặt sân / thuê dụng cụ và thanh toán SePay.
 export function BookingDetail() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
@@ -19,7 +20,6 @@ export function BookingDetail() {
   const [reason, setReason] = useState(""),
     [busy, setBusy] = useState(false),
     [revision, setRevision] = useState(0);
-  const [vnpayEnabled, setVnpayEnabled] = useState(false);
   const [sepayEnabled, setSepayEnabled] = useState(false);
   const [sepayQr, setSepayQr] = useState<SepayQr | null>(null);
   const qrRequestedFor = useRef<string | null>(null);
@@ -34,26 +34,18 @@ export function BookingDetail() {
     if (user?.role === "CUSTOMER")
       api<boolean>("/sepay/enabled").then(setSepayEnabled).catch(() => setSepayEnabled(false));
   }, [user?.role]);
-  useEffect(() => {
-    if (user?.role === "CUSTOMER")
-      api<boolean>("/vnpay/enabled").then(setVnpayEnabled).catch(() => setVnpayEnabled(false));
-  }, [user?.role]);
 
-  async function payOnline(provider: "sepay" | "vnpay") {
+  // Gọi API tạo mã QR thanh toán SePay cho đơn hiện tại.
+  async function payWithSepay() {
     setBusy(true);
     setError("");
     try {
-      if (provider === "sepay") {
-        const checkout = await api<SepayQr>(
-          "/bookings/" + id + "/sepay", "POST");
-        if (activeId.current !== id) return;
-        setSepayQr(checkout);
-        setBusy(false);
-        setRevision(r => r + 1);
-        return;
-      }
-      const { url } = await api<{ url: string }>("/bookings/" + id + "/vnpay", "POST");
-      window.location.assign(url);
+      const checkout = await api<SepayQr>(
+        "/bookings/" + id + "/sepay", "POST");
+      if (activeId.current !== id) return;
+      setSepayQr(checkout);
+      setBusy(false);
+      setRevision(r => r + 1);
     } catch (e) {
       if (activeId.current !== id) return;
       setError(message(e));
@@ -97,7 +89,7 @@ export function BookingDetail() {
         || !["CONFIRMED", "CHECKED_IN"].includes(booking.status)
         || booking.paymentStatus === "PAID" || qrRequestedFor.current === id) return;
     qrRequestedFor.current = id;
-    void payOnline("sepay");
+    void payWithSepay();
   }, [id, booking?.id, booking?.status, booking?.paymentStatus, user?.role, sepayEnabled]);
   async function act(action: string) {
     if (action === "confirm-sepay" && booking && !window.confirm(
@@ -184,7 +176,7 @@ export function BookingDetail() {
             </section>
             <aside className="panel">
               <h2>Thanh toán & thao tác</h2>
-              {(searchParams.has("vnp_TxnRef") || paymentResult || booking.paymentStatus === "PENDING") && (
+              {(paymentResult || booking.paymentStatus === "PENDING") && (
                 <p role="status">
                   {booking.paymentStatus === "PAID"
                     ? "Thanh toán đã được xác nhận."
@@ -197,11 +189,8 @@ export function BookingDetail() {
                         : "Đơn đang chờ xác nhận thanh toán."}
                 </p>
               )}
-              {vnpayEnabled && user?.role === "CUSTOMER" && booking.status === "CHECKED_IN" && booking.paymentStatus === "UNPAID" && (
-                <button onClick={() => payOnline("vnpay")} disabled={busy}>Thanh toán qua VNPAY Sandbox</button>
-              )}
               {sepayEnabled && user?.role === "CUSTOMER" && ["CONFIRMED", "CHECKED_IN"].includes(booking.status) && booking.paymentStatus !== "PAID" && !sepayQr && (
-                <button onClick={() => payOnline("sepay")} disabled={busy}>
+                <button onClick={payWithSepay} disabled={busy}>
                   {busy ? "Đang tải mã QR…" : "Tải lại mã QR"}
                 </button>
               )}
@@ -214,7 +203,7 @@ export function BookingDetail() {
                   <p>Nội dung: {sepayQr.description}</p>
                 </section>
               )}
-              {(searchParams.has("vnp_TxnRef") || paymentResult || booking.paymentStatus === "PENDING") && booking.paymentStatus !== "PAID" && (
+              {(paymentResult || booking.paymentStatus === "PENDING") && booking.paymentStatus !== "PAID" && (
                 <div className="payment-check">
                   <button disabled={busy} onClick={() => setRevision(r => r + 1)}>Kiểm tra thanh toán</button>
                 </div>

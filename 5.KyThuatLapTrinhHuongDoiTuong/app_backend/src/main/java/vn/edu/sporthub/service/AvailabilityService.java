@@ -20,6 +20,7 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 
+// Service tính lịch khung giờ trống và số lượng dụng cụ khả dụng theo ngày.
 @Service
 @RequiredArgsConstructor
 public class AvailabilityService {
@@ -30,8 +31,10 @@ public class AvailabilityService {
     private final RentalRepository rentals;
     private final Clock clock;
 
+    // DTO số lượng dụng cụ còn lại trong một khung giờ.
     public record Stock(Long equipmentTypeId, String name, int available, BigDecimal rentalPrice) {}
 
+    // DTO thông tin trạng thái trống/bận của một khung giờ.
     public record Slot(
             Instant startsAt,
             Instant endsAt,
@@ -39,6 +42,7 @@ public class AvailabilityService {
             String reason,
             List<Stock> equipment) {}
 
+    // Lấy danh sách 16 khung giờ (06:00-22:00) và dụng cụ khả dụng trong ngày.
     @Transactional(readOnly = true)
     public List<Slot> slots(Long courtId, LocalDate date) {
         if (courtId != null)

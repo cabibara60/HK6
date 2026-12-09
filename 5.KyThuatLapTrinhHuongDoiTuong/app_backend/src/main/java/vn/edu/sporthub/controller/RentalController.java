@@ -18,6 +18,7 @@ import vn.edu.sporthub.service.AvailabilityService;
 import vn.edu.sporthub.service.BookingQueryService;
 import vn.edu.sporthub.service.BookingService;
 
+// Controller xử lý luồng thuê dụng cụ độc lập.
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -26,11 +27,13 @@ public class RentalController {
     private final BookingQueryService queries;
     private final AvailabilityService availability;
 
+    // Lấy các khung giờ và số lượng dụng cụ còn trống theo ngày.
     @GetMapping("/rentals/slots")
     public List<AvailabilityService.Slot> slots(@RequestParam LocalDate date) {
         return availability.slots(null, date);
     }
 
+    // Tạo đơn thuê dụng cụ mới.
     @PostMapping("/rentals")
     public ResponseEntity<BookingView> create(@AuthenticationPrincipal AccountPrincipal actor,
                                               @Valid @RequestBody RentalRequest request) {
@@ -38,6 +41,7 @@ public class RentalController {
         return ResponseEntity.status(result.created() ? 201 : 200).body(result.booking());
     }
 
+    // Lấy danh sách đơn thuê dụng cụ của khách hàng hiện tại.
     @GetMapping("/rentals/mine")
     public PageResponse<BookingView.Summary> mine(
             @AuthenticationPrincipal AccountPrincipal actor,
@@ -46,6 +50,7 @@ public class RentalController {
         return queries.list(actor, null, null, page, size, true);
     }
 
+    // Lấy danh sách đơn thuê dụng cụ theo ngày và trạng thái cho admin.
     @GetMapping("/admin/rentals")
     public PageResponse<BookingView.Summary> list(
             @AuthenticationPrincipal AccountPrincipal actor,

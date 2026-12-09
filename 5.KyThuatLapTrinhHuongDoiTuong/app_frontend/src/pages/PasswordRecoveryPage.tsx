@@ -4,6 +4,7 @@ import {api, message, refreshCsrf} from "../api";
 import {Notice} from "../components/Notice";
 import {useSession} from "../session";
 
+// Trang quên mật khẩu qua email và đổi mật khẩu.
 export function PasswordRecoveryPage({change = false}: { change?: boolean }) {
     const navigate = useNavigate();
     const {setUser} = useSession();

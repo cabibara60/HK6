@@ -9,14 +9,17 @@ import jakarta.persistence.LockModeType;
 
 import java.util.Optional;
 
-// Repository: Spring Data JPA cung cấp phần truy cập dữ liệu.
+// Repository truy vấn và khóa bảng users.
 public interface UserRepository extends JpaRepository<User, Long> {
+    // Tìm người dùng theo email.
     Optional<User> findByEmail(String email);
 
+    // Khóa ghi người dùng theo email.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from User u where u.email=:email")
     Optional<User> lockByEmail(String email);
 
+    // Khóa ghi người dùng theo ID.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select u from User u where u.id=:id")
     Optional<User> lockById(Long id);

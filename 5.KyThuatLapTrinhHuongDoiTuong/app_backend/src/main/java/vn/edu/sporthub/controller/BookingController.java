@@ -14,6 +14,7 @@ import vn.edu.sporthub.security.AccountPrincipal;
 import vn.edu.sporthub.dto.PageResponse;
 
 
+// Controller xử lý đặt sân, xem chi tiết và hủy đơn.
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
@@ -22,9 +23,11 @@ public class BookingController {
     private final BookingService commands;
     private final BookingQueryService queries;
 
+    // DTO nhận lý do hủy đơn.
     record Cancel(@Size(max = 500) String reason) {
     }
 
+    // Tạo đơn đặt sân mới.
     @PostMapping("/bookings")
     ResponseEntity<BookingView> create(
             @AuthenticationPrincipal AccountPrincipal actor,
@@ -33,11 +36,13 @@ public class BookingController {
         return ResponseEntity.status(result.created() ? 201 : 200).body(result.booking());
     }
 
+    // Xem chi tiết đơn theo ID.
     @GetMapping("/bookings/{id}")
     BookingView detail(@AuthenticationPrincipal AccountPrincipal actor, @PathVariable Long id) {
         return queries.detail(actor, id);
     }
 
+    // Lấy danh sách đơn đặt sân của khách hàng hiện tại.
     @GetMapping("/bookings/mine")
     PageResponse<BookingView.Summary> mine(
             @AuthenticationPrincipal AccountPrincipal actor,
@@ -46,6 +51,7 @@ public class BookingController {
         return queries.list(actor, null, null, page, size);
     }
 
+    // Hủy đơn đặt sân hoặc thuê dụng cụ.
     @PostMapping("/bookings/{id}/cancel")
     BookingView cancel(
             @AuthenticationPrincipal AccountPrincipal actor,

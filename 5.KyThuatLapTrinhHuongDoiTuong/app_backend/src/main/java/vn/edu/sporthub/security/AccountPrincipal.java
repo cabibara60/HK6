@@ -11,9 +11,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
+// Thông tin người dùng đã đăng nhập dùng cho Spring Security.
 public record AccountPrincipal(
         Long id, String fullName, String email, String passwordHash, Role role, boolean active)
         implements UserDetails {
+    // Tạo AccountPrincipal từ thực thể User.
     public static AccountPrincipal from(User u) {
         return new AccountPrincipal(
                 u.getId(),
@@ -24,6 +26,7 @@ public record AccountPrincipal(
                 u.isActive());
     }
 
+    // Kiểm tra tài khoản có quyền ADMIN hay không.
     public boolean admin() {
         return role == Role.ADMIN;
     }
@@ -44,9 +47,11 @@ public record AccountPrincipal(
         return active;
     }
 
+    // Chuyển sang DTO phản hồi không chứa passwordHash.
     public UserResponse response() {
         return new UserResponse(id, fullName, email, role);
     }
 
+    // DTO thông tin người dùng trả về client.
     public record UserResponse(Long id, String fullName, String email, Role role) {}
 }

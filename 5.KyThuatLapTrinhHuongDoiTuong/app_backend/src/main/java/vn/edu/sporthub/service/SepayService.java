@@ -18,6 +18,7 @@ import vn.edu.sporthub.exception.ApiException;
 import vn.edu.sporthub.repository.*;
 import vn.edu.sporthub.security.AccountPrincipal;
 
+// Service tạo mã VietQR và xử lý webhook/IPN thanh toán từ SePay.
 @Service
 @RequiredArgsConstructor
 public class SepayService {
@@ -31,18 +32,22 @@ public class SepayService {
     private String account;
     @Value("${sepay.ipn-secret}")
     private String ipnSecret;
+    // Kiểm tra đã cấu hình đủ thông tin SePay hay chưa.
     public boolean enabled() {
         return !bank.isBlank() && !account.isBlank() && !ipnSecret.isBlank();
     }
 
+    // DTO thông tin chuyển khoản và URL ảnh mã QR.
     public record Checkout(String qrUrl, String bank, String account, BigDecimal amount, String description) {
     }
 
+    // Chặn thu tiền mặt nếu đơn đang có hóa đơn SePay chờ thanh toán.
     void requireNoPending(Long id) {
         if (payments.findByBookingId(id).filter(p -> p.getCollectedAt() == null).isPresent())
             throw ApiException.conflict("SEPAY_PENDING", "Đơn đang chờ kết quả thanh toán SePay.");
     }
 
+    // Tạo hóa đơn SePay và URL ảnh QR gọi sang dịch vụ VietQR.
     @Transactional
     public Checkout checkout(AccountPrincipal actor, Long id) {
         var booking = bookings.lockById(id).orElseThrow(ApiException::notFound);
@@ -71,6 +76,7 @@ public class SepayService {
         return new Checkout(qrUrl, bank, account, booking.getTotalAmount(), description);
     }
 
+    // Xác thực khóa API và xử lý thông báo thanh toán từ SePay.
     @Transactional
     public boolean receive(String authorization, String secretKey, JsonNode payload) {
         boolean bankTransfer = payload.has("transferType");
@@ -85,6 +91,7 @@ public class SepayService {
         return receiveCheckoutNotification(payload);
     }
 
+    // Xử lý webhook biến động số dư chuyển khoản ngân hàng.
     private boolean receiveBankTransfer(JsonNode payload) {
         String direction = payload.path("transferType").asText();
         if ("out".equals(direction)) return false;
@@ -108,6 +115,7 @@ public class SepayService {
         return true;
     }
 
+    // Xử lý thông báo Checkout IPN (ORDER_PAID / TRANSACTION_VOID) từ SePay.
     private boolean receiveCheckoutNotification(JsonNode payload) {
         var order = payload.path("order");
         var transaction = payload.path("transaction");
@@ -140,6 +148,7 @@ public class SepayService {
         return true;
     }
 
+    // Xác nhận hoàn tất thanh toán SePay (bỏ qua nếu gửi lặp cùng mã giao dịch).
     private void confirmPayment(Booking booking, Payment payment, String transactionId) {
         if (payment.getCollectedAt() != null
                 && (payment.getCollectedBy() != null || transactionId.equals(payment.getTransactionId()))) return;
@@ -149,11 +158,13 @@ public class SepayService {
         payment.confirmSepay(transactionId, clock.instant());
     }
 
+    // Kiểm tra trạng thái đơn có cho phép thanh toán hay không.
     private static void requirePayable(Booking booking) {
         if (booking.getStatus() != BookingStatus.CONFIRMED && booking.getStatus() != BookingStatus.CHECKED_IN)
             throw ApiException.conflict("INVALID_STATE", "Trạng thái đơn không cho phép thanh toán.");
     }
 
+    // So sánh số tiền từ payload JSON với số tiền của đơn.
     private static boolean matchesAmount(JsonNode value, BigDecimal expected) {
         try {
             return new BigDecimal(value.asText()).compareTo(expected) == 0;

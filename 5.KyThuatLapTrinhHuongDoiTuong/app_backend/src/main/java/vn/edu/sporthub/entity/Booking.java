@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.*;
 
+// Thực thể đơn đặt sân và đơn thuê dụng cụ.
 @Entity
 @Table(name = "bookings")
 @Getter
@@ -68,7 +69,7 @@ public class Booking {
     @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL)
     private List<RentalAllocation> rentals = new ArrayList<>();
 
-    // Static factory: tạo đơn và chụp giá tại thời điểm đặt.
+    // Khởi tạo đơn mới, chụp tên/giá tại thời điểm đặt và tính tổng tiền.
     public static Booking confirm(
             Long customer,
             Court court,
@@ -102,16 +103,19 @@ public class Booking {
         return b;
     }
 
+    // Trả về danh sách dòng thuê dụng cụ dạng chỉ đọc.
     public List<RentalAllocation> getRentals() {
         return Collections.unmodifiableList(rentals);
     }
 
+    // Kiểm tra đơn có đang ở đúng trạng thái yêu cầu hay không.
     public void require(BookingStatus expected) {
         if (status != expected)
             throw ApiException.conflict(
                     "INVALID_STATE", "Trạng thái đơn không cho phép thao tác này.");
     }
 
+    // Hủy đơn khi đang ở trạng thái CONFIRMED.
     public void cancel(String reason, Instant now) {
         require(BookingStatus.CONFIRMED);
         status = BookingStatus.CANCELLED;
@@ -119,6 +123,7 @@ public class Booking {
         cancelledAt = now;
     }
 
+    // Xác nhận nhận sân và giao toàn bộ dụng cụ.
     public void checkIn(Instant now) {
         require(BookingStatus.CONFIRMED);
         rentals.forEach(RentalAllocation::handOver);
@@ -126,15 +131,18 @@ public class Booking {
         checkedInAt = now;
     }
 
+    // Đánh dấu đã nhận trả toàn bộ dụng cụ.
     public void returnEquipment() {
         require(BookingStatus.CHECKED_IN);
         rentals.forEach(RentalAllocation::returnAll);
     }
 
+    // Kiểm tra đã trả đủ mọi dụng cụ hay chưa.
     public boolean allReturned() {
         return rentals.stream().allMatch(RentalAllocation::isReturned);
     }
 
+    // Hoàn tất đơn khi đã thanh toán và trả đủ dụng cụ.
     public void complete(boolean paid, Instant now) {
         require(BookingStatus.CHECKED_IN);
         if (!paid || !allReturned())

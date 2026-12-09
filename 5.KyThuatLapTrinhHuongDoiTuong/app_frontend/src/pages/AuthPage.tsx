@@ -5,6 +5,7 @@ import {Notice} from "../components/Notice";
 import {useSession} from "../session";
 import type {User} from "../types";
 
+// Trang đăng nhập và đăng ký tài khoản khách hàng.
 export function AuthPage({register = false}: { register?: boolean }) {
     const {user, setUser} = useSession();
     const navigate = useNavigate();

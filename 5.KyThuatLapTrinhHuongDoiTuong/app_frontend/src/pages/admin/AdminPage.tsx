@@ -5,6 +5,7 @@ import { BookingTable } from "../../components/BookingTable";
 import { type BookingSummary, type Page, type Summary } from "../../types";
 import { AdminNav } from "./AdminNav";
 
+// Trang quản trị hiển thị thống kê ngày và danh sách đơn đặt/thuê.
 export function AdminPage({ rental = false }: { rental?: boolean }) {
     const [date, setDate] = useState(today()),
         [status, setStatus] = useState(""),

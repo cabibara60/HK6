@@ -1,12 +1,9 @@
 package vn.edu.sporthub.constant.enums;
 
-import lombok.Getter;
-
-@Getter
+// Phương thức thanh toán lưu trong bảng payment_records.
 public enum PaymentMethod {
-
     CASH,
     CREDIT,
     VNPAY,
-    SEPAY,
+    SEPAY
 }

@@ -30,6 +30,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Locale;
 
+// Service xử lý đăng ký, đổi mật khẩu và quên mật khẩu qua email.
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -55,6 +56,7 @@ public class AuthService {
     @Value("${sepay.public-base-url:http://localhost:8088}")
     private String publicBaseUrl;
 
+    // Đưa yêu cầu quên mật khẩu vào hàng đợi chạy nền.
     public void forgotPassword(String email) {
         var normalized = email.trim().toLowerCase(Locale.ROOT);
         try {
@@ -64,6 +66,7 @@ public class AuthService {
         }
     }
 
+    // Tạo mật khẩu ngẫu nhiên, cập nhật DB và gửi qua Gmail SMTP.
     private void sendGeneratedPassword(String email) {
         try {
             var transaction = new TransactionTemplate(transactions);
@@ -97,6 +100,7 @@ public class AuthService {
         }
     }
 
+    // Đổi mật khẩu cho người dùng hiện tại và hủy các phiên cũ.
     public void changePassword(Long userId, String currentPassword, String password) {
         if (password.getBytes(StandardCharsets.UTF_8).length > 72
                 || currentPassword.getBytes(StandardCharsets.UTF_8).length > 72)
@@ -112,6 +116,7 @@ public class AuthService {
         expireSessions(userId);
     }
 
+    // Đánh dấu hết hạn toàn bộ phiên đăng nhập của userId.
     private void expireSessions(Long userId) {
         for (var principal : sessions.getAllPrincipals()) {
             if (principal instanceof AccountPrincipal account && account.id().equals(userId))
@@ -119,6 +124,7 @@ public class AuthService {
         }
     }
 
+    // Đăng ký tài khoản khách hàng mới.
     @Transactional
     public AccountPrincipal.UserResponse register(String name, String email, String password) {
         if (password.getBytes(StandardCharsets.UTF_8).length > 72)

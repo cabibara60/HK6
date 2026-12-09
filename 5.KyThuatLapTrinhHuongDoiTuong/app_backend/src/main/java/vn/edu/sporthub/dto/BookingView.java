@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.*;
 
+// DTO chi tiết đơn đặt sân hoặc thuê dụng cụ.
 public record BookingView(
         Long id,
         String bookingCode,
@@ -35,6 +36,7 @@ public record BookingView(
             BigDecimal lineTotal) {
     }
 
+    // Chuyển đổi từ Booking sang BookingView và tính các thao tác hợp lệ.
     public static BookingView from(Booking b, boolean paid, boolean pending,
                                    AccountPrincipal actor, Instant now) {
         var actions = new ArrayList<String>();
@@ -83,6 +85,7 @@ public record BookingView(
                 actions);
     }
 
+    // DTO tóm tắt hiển thị trên danh sách đơn.
     public record Summary(
             Long id,
             boolean equipmentRental,

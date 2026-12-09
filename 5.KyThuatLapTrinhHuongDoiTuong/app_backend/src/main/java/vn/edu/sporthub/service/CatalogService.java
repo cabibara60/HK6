@@ -22,6 +22,7 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 
+// Service quản lý danh mục sân, dụng cụ và lịch đóng sân.
 @Service
 @RequiredArgsConstructor
 public class CatalogService {
@@ -56,24 +57,28 @@ public class CatalogService {
         }
     }
 
+    // Lấy danh sách sân (admin thấy tất cả, khách chỉ thấy sân đang mở).
     @Transactional(readOnly = true)
     public List<CourtView> courts(boolean admin) {
         return (admin ? courts.findAll(Sort.by("id")) : courts.findByActiveTrueOrderByIdAsc())
                 .stream().map(CourtView::from).toList();
     }
 
+    // Lấy thông tin chi tiết một sân đang hoạt động.
     @Transactional(readOnly = true)
     public CourtView court(Long id) {
         var c = courts.findById(id).filter(Court::isActive).orElseThrow(ApiException::notFound);
         return CourtView.from(c);
     }
 
+    // Lấy danh sách loại dụng cụ (admin thấy tất cả, khách chỉ thấy loại đang cho thuê).
     @Transactional(readOnly = true)
     public List<EquipmentView> equipment(boolean admin) {
         return (admin ? equipment.findAll(Sort.by("id")) : equipment.findByActiveTrueOrderByIdAsc())
                 .stream().map(EquipmentView::from).toList();
     }
 
+    // Thêm mới hoặc cập nhật thông tin sân (chặn tắt nếu sân còn đơn hiệu lực).
     @Transactional(timeout = 15)
     public CourtView saveCourt(Long id, CatalogInput.CourtInput r) {
         var c =
@@ -87,6 +92,7 @@ public class CatalogService {
         return CourtView.from(courts.save(c));
     }
 
+    // Thêm mới hoặc cập nhật dụng cụ (chặn giảm tồn/tắt nếu còn đơn hoặc chưa trả).
     @Transactional(timeout = 15)
     public EquipmentView saveEquipment(Long id, CatalogInput.EquipmentInput r) {
         var e =
@@ -102,6 +108,7 @@ public class CatalogService {
         return EquipmentView.from(equipment.save(e));
     }
 
+    // Lấy danh sách các khoảng đóng sân trong ngày.
     @Transactional(readOnly = true)
     public List<ClosureView> closures(Long courtId, LocalDate date) {
         return closures
@@ -114,6 +121,7 @@ public class CatalogService {
                 .toList();
     }
 
+    // Tạo khoảng tạm đóng sân mới nếu không trùng đơn đặt.
     @Transactional(timeout = 15)
     public ClosureView close(Long admin, CatalogInput.ClosureInput input) {
         courts.lockById(input.courtId()).orElseThrow(ApiException::notFound);
@@ -134,6 +142,7 @@ public class CatalogService {
                                 clock.instant())));
     }
 
+    // Gỡ bỏ một khoảng đóng sân theo ID.
     @Transactional(timeout = 15)
     public void open(Long id) {
         var closure = closures.findById(id).orElseThrow(ApiException::notFound);
