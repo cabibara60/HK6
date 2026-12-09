@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      SPRING_FLYWAY_ENABLED: "true"
+      SPORTHUB_DEMO_ENABLED: "false"
+    ports:
+      - "8088:8080"

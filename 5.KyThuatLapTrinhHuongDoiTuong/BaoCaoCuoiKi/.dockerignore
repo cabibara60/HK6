@@ -1,0 +1,10 @@
+.git
+.env
+app_backend/.gradle
+app_backend/build
+app_backend/target
+app_frontend/node_modules
+app_frontend/dist
+app_frontend/*.tsbuildinfo
+*.log
+*.docx
