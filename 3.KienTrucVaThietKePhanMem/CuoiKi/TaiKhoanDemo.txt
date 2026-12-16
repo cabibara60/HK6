@@ -1,0 +1,15 @@
+﻿Lịch Xưởng · Tài khoản quản trị
+Trang đăng nhập: http://127.0.0.1:8089
+Email: admin.lichxuong@example.test
+Mật khẩu: 1234567890
+
+User: template@gmail.com
+Mật khẩu: 1234567890
+
+--- Bộ tài khoản mẫu theo 4 vai trò (mật khẩu chung: Demo@12345) ---
+Khách hàng 1: customer@garage.test (Nguyễn Đức Anh · xe 30A12345, 30K56889)
+Khách hàng 2: customer2@garage.test (Phạm Minh Tuấn · xe 30G67890)
+Lễ tân:       reception@garage.test (Lễ tân Nguyễn Thu Hà)
+Kỹ thuật 1:   tech@garage.test (KTV Trần Văn Minh)
+Kỹ thuật 2:   tech2@garage.test (KTV Lê Hoàng Nam)
+Quản trị:     admin@garage.test (Quản trị gara)
